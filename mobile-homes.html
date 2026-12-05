@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#E9EAE7" />
     <title>流動住所 · Mobile Homes — NESTIR</title>
     <!-- seo:start -->
-    <meta name="description" content="NESTIR 流動住所企劃：由 18㎡ 到 60㎡ 的模組屋，設計、選型、生產、運輸、英國落地協調。附英國 caravan 尺寸定義與規劃注意。" />
+    <meta name="description" content="NESTIR 流動住所企劃：18㎡ 到 60㎡ 的模組屋，為偏遠地區、鄉郊與衛星城市而設。英國代理 EB Enterprise，附 caravan 尺寸與規劃注意。" />
     <link rel="canonical" href="https://world.studionestir.com/mobile-homes.html" />
     <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png" />
@@ -14,14 +14,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="NESTIR" />
     <meta property="og:title" content="流動住所 · Mobile Homes — NESTIR" />
-    <meta property="og:description" content="由 18㎡ 到 60㎡。設計、選型、生產、運輸、落地，我哋同你把圖則變成一個真正住得嘅空間。" />
+    <meta property="og:description" content="由 18㎡ 到 60㎡。可以住、可以租、可以搬 —— 為想住近土地、想喺偏遠地方都有好設計嘅人而設。" />
     <meta property="og:url" content="https://world.studionestir.com/mobile-homes.html" />
     <meta property="og:image" content="https://world.studionestir.com/assets/og/og-default.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="流動住所 · Mobile Homes — NESTIR" />
-    <meta name="twitter:description" content="由 18㎡ 到 60㎡。設計、選型、生產、運輸、落地。" />
+    <meta name="twitter:description" content="由 18㎡ 到 60㎡。可以住、可以租、可以搬。" />
     <meta name="twitter:image" content="https://world.studionestir.com/assets/og/og-default.png" />
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "10443b43f35b4bc6a87251984fc93068"}'></script>
     <!-- seo:end -->
@@ -59,6 +59,7 @@
       .mh-strip__inner { max-width: 1180px; margin: 0 auto; padding: 22px 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
       .mh-strip b { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 30px; font-weight: 500; line-height: 1; color: #fff; }
       .mh-strip span { display: block; margin-top: 7px; font-size: 11.5px; letter-spacing: .1em; color: rgba(234,241,244,.5); text-transform: uppercase; }
+      .mh-strip b span { display: inline; margin: 0; font: inherit; letter-spacing: inherit; color: inherit; text-transform: none; }
 
       .mh-section { max-width: 1080px; margin: 0 auto; padding: 96px 22px 40px; }
       .mh-section--tight { padding-top: 64px; }
@@ -113,6 +114,19 @@
       .mh-specs dd { margin: 5px 0 0; font-size: 15px; font-weight: 600; }
       .mh-model-note { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: rgba(20,46,71,.66); }
       .mh-model-fine { margin-top: 22px; font-size: 13px; line-height: 1.6; color: rgba(20,46,71,.55); }
+
+      .mh-benefits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 38px; }
+      .mh-benefit { background: var(--surface); border-radius: var(--card-r); padding: 26px 26px 24px; box-shadow: var(--matte-shadow); }
+      .mh-benefit__n { font-family: "Cormorant Garamond", Georgia, serif; font-size: 12.5px; letter-spacing: .2em; color: var(--orange); margin-bottom: 14px; }
+      .mh-benefit h3 { margin: 0 0 8px; font-size: 18px; font-weight: 650; }
+      .mh-benefit p { margin: 0; font-size: 14px; line-height: 1.65; color: rgba(20,46,71,.66); }
+      .mh-benefits--comfort .mh-benefit { background: linear-gradient(160deg, #FFFFFF, #F4F7F7); }
+      .mh-source { margin-top: 20px; font-size: 12.5px; line-height: 1.6; color: rgba(20,46,71,.5); }
+      .mh-story { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+      .mh-story__panel { background: var(--surface); border-radius: var(--card-r); padding: 30px 30px 28px; box-shadow: var(--matte-shadow); border-top: 3px solid var(--orange); }
+      .mh-story__tag { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; }
+      .mh-story__panel h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 26px; font-weight: 500; margin: 0 0 12px; }
+      .mh-story__panel p { margin: 0; font-size: 14.5px; line-height: 1.75; color: rgba(20,46,71,.7); }
 
       .mh-timeline { position: relative; margin: 46px 0 0 12px; padding-left: 34px; display: grid; gap: 34px; }
       .mh-timeline:before { content: ""; position: absolute; left: 5px; top: 14px; height: var(--tl-h, 100%); width: 1px; background: rgba(20,46,71,.14); -webkit-mask-image: linear-gradient(180deg, transparent, #000 16px); mask-image: linear-gradient(180deg, transparent, #000 16px); }
@@ -201,7 +215,7 @@
         .mh-hero__photo { margin: 18px 0 0; }
         .mh-hero__photo img { height: clamp(260px, 56vw, 430px); }
         .mh-strip__inner { grid-template-columns: repeat(2, 1fr); }
-        .mh-principles, .mh-rules__grid, .mh-scenes, .mh-gallery { grid-template-columns: 1fr; }
+        .mh-principles, .mh-rules__grid, .mh-scenes, .mh-gallery, .mh-benefits, .mh-story { grid-template-columns: 1fr; }
         .mh-gal img { aspect-ratio: 16 / 10; }
         .mh-models { grid-template-columns: 1fr; gap: 20px; }
         .mh-tabs { position: static; grid-template-columns: repeat(2, 1fr); gap: 2px 16px; }
@@ -248,12 +262,12 @@
         <div>
           <p class="mh-eyebrow">NESTIR · Mobile Living</p>
           <h1>一個可以<br /><em>搬走嘅家</em></h1>
-          <p class="mh-hero__sub">由 18㎡ 到 60㎡。設計、選型、生產、運輸、落地 —— 我哋同你把一張圖則，變成一個真正住得、<span style="white-space:nowrap">搬得走</span>嘅空間。</p>
+          <p class="mh-hero__sub">由 18㎡ 到 60㎡。可以住、可以租、可以搬 —— 為想住近土地、想喺偏遠地方都有好設計嘅人而設。</p>
           <div class="mh-hero__cta">
             <a class="btn btn--gold" href="mailto:support@studionestir.com?subject=%E6%B5%81%E5%8B%95%E4%BD%8F%E6%89%80%E6%9F%A5%E8%A9%A2">預約諮詢</a>
             <a class="btn btn--ghost" href="#models">睇四個尺寸 →</a>
           </div>
-          <div class="mh-hero__meta"><span>英國 · UK</span><span>香港 · HK</span><span>出口 · Export</span><span>製造 · EB Enterprise</span></div>
+          <div class="mh-hero__meta"><span>英國 · UK</span><span>香港 · HK</span><span>出口 · Export</span><span>代理 · EB Enterprise</span></div>
         </div>
         <figure class="mh-hero__photo" data-depth="8">
           <img src="assets/mobile-homes/eb-i-shape-exterior-1600.webp"
@@ -269,9 +283,9 @@
     <section class="mh-strip" aria-label="快速規格">
       <div class="mh-strip__inner">
         <div><b><span data-count="18">18</span>–<span data-count="60">60</span>㎡</b><span>四款可選尺寸</span></div>
-        <div><b><span data-count="4">4</span>–<span data-count="10">10</span> 日</b><span>現場安裝（廠方資料）</span></div>
+        <div><b><span data-count="50">50</span> 年</b><span>設計壽命（廠方規格）</span></div>
         <div><b>≤ 6.8 m</b><span>合英國 caravan 闊度</span></div>
-        <div><b><span data-count="1">1</span> 個 40HQ</b><span>每櫃 1.5–5 套</span></div>
+        <div><b>A 級</b><span>防火 / 120 分鐘（廠方規格）</span></div>
       </div>
     </section>
 
@@ -283,7 +297,7 @@
       <div class="mh-principles">
         <article class="mh-card reveal"><div class="mh-card__n">01 / MOVE</div><h3>搬得走</h3><p>單層、符合英國 caravan 尺寸嘅單位，可以用低平板拖車運送，唔綁死喺一塊地上面。</p></article>
         <article class="mh-card reveal"><div class="mh-card__n">02 / DESIGN</div><h3>設計得</h3><p>間隔、物料、色系、傢俬、燈光都可以改。我哋由平面圖開始，同你一齊定配置。</p></article>
-        <article class="mh-card reveal"><div class="mh-card__n">03 / LAND</div><h3>落得到地</h3><p>由工廠圖紙、運輸尺寸、吊裝、水電接駁到現場驗收，逐項有人跟，唔係交低個箱就算。</p></article>
+        <article class="mh-card reveal"><div class="mh-card__n">03 / LIVE</div><h3>住得好</h3><p>鋼結構、保溫牆、Low-E 玻璃。由海岸到內陸，都要住得暖、住得靜、住得安心。</p></article>
       </div>
     </section>
 
@@ -306,7 +320,7 @@
     <section class="mh-section" id="models">
       <p class="mh-kicker reveal">The range</p>
       <h2 class="mh-h2 reveal">四個<em>過得關</em>嘅尺寸。</h2>
-      <p class="mh-lead reveal">廠方目錄有 22 款，我哋只會由符合英國尺寸嘅 9 款開始揀。以下四款都符合 caravan 定義（單層、闊 ≤6.8 m、長 ≤20 m）；揀一個睇立面比例同規格 —— 圖中橙色人形係 1.8 m 高。</p>
+      <p class="mh-lead reveal">四個最適合英國場地嘅尺寸。全部單層、符合 caravan 定義；由 18㎡ 嘅一人工作室，到 60㎡ 嘅兩房家庭單位。揀一個，睇比例同規格。</p>
 
       <div class="mh-models">
         <div class="mh-tabs" role="tablist" aria-label="型號">
@@ -326,94 +340,97 @@
             <div><dt>裝櫃量</dt><dd data-m-per>5 套 / 40HQ</dd></div>
           </dl>
           <p class="mh-model-note" data-m-note>最細可以獨立放嘅單位；單人、工作室、後園 annexe。</p>
-          <p class="mh-model-fine">規格整理自廠方公開資料（2026-10），未經工廠書面確認；實際尺寸、重量、裝櫃量按散件（knock-down）計，以正式報價同 loading plan 為準。運送屬 abnormal load，需逐單安排。</p>
+          <p class="mh-model-fine">規格以廠方公開資料為準；正式報價會確認最終尺寸、配置同交期。</p>
         </div>
       </div>
     </section>
 
-    <!-- ================= PROCESS ================= -->
+    <!-- ================= WHY EB ================= -->
     <section class="mh-section mh-section--tight">
-      <p class="mh-kicker reveal">How it works</p>
-      <h2 class="mh-h2 reveal">由一句需求，<br />到一條鎖匙。</h2>
-      <div class="mh-timeline">
-        <span class="mh-timeline__fill" aria-hidden="true"></span>
-        <div class="mh-step reveal"><b>STEP 01</b><h3>場地與需求</h3><p>你提供地塊位置、用途、人數、預算、時間表。我哋先判斷尺寸上限同法規路線（<span style="white-space:nowrap">caravan 定建築物</span>），避免設計完先發現放唔落。</p></div>
-        <div class="mh-step reveal"><b>STEP 02</b><h3>設計與配置</h3><p>平面間隔、物料、色系、廚廁、電力、冷氣、傢俬。出圖、出 3D、出報價，改到啱為止。</p></div>
-        <div class="mh-step reveal"><b>STEP 03</b><h3>生產與運輸</h3><p>落廠生產（一般 45–55 日，視排期），安排 40HQ 或散件裝櫃、英國清關（HS 9406，第三方國家關稅 2%）、內陸運輸同吊裝。</p></div>
-        <div class="mh-step reveal"><b>STEP 04</b><h3>現場落地</h3><p>基礎、水電接駁、安裝、收邊、驗收。廠方稱 18–78㎡ 現場 4–10 日；英國天氣同場地條件通常會拉長實際工期。</p></div>
+      <p class="mh-kicker reveal">Why EB</p>
+      <h2 class="mh-h2 reveal">廿五年經驗，<br />換來一個<em>住得安樂</em>嘅單位。</h2>
+      <p class="mh-lead reveal">EB Enterprise 累積超過廿五年產品設計同製造經驗，走到今日嘅模組住宅。佢哋做過 1,100 幾個電競同沉浸式空間項目，理念一直冇變：智能、可訂造、可負擔、安裝快，而且令人啟發。</p>
+      <div class="mh-benefits">
+        <article class="mh-benefit reveal"><div class="mh-benefit__n">01 / EXPERIENCE</div><h3>唔係第一次起屋</h3><p>由電子產品、電競場館到模組住宅，廿五年來累積嘅工程與設計經驗，唔係包裝，係少走冤枉路。</p></article>
+        <article class="mh-benefit reveal"><div class="mh-benefit__n">02 / QUALITY</div><h3>廠房做好，品質穩定</h3><p>組件喺受控環境完成，唔受落雨、潮濕同趕工影響。ISO 9001、14001、45001 三重認證，品質同安全都有國際標準跟。</p></article>
+        <article class="mh-benefit reveal"><div class="mh-benefit__n">03 / SPEED</div><h3>以星期計，唔係以年計</h3><p>印度 42㎡ 單位 10 日完成；波多黎各 7 日組裝好主體。傳統建築要幾個月嘅事，可以壓縮到一個星期。</p></article>
+        <article class="mh-benefit reveal"><div class="mh-benefit__n">04 / FREEDOM</div><h3>你嘅生活方式，你話事</h3><p>1 至 5 房（視型號），外觀、內裝、傢俬、露台、按摩池都可以配。標準型號只係起點。</p></article>
       </div>
+      <p class="mh-source reveal">品牌資料及案例：EB Enterprise 官方網站。</p>
     </section>
 
-    <!-- ================= CONSTRUCTION ================= -->
+    <!-- ================= COMFORT ================= -->
     <section class="mh-section mh-section--tight">
-      <p class="mh-kicker reveal">Built, not painted</p>
-      <h2 class="mh-h2 reveal">睇得到嘅外殼，<br />睇唔到嘅<em>構造</em>。</h2>
-      <p class="mh-lead reveal">同廠方規格一致：方管鋼框、夾芯板牆、雙層 Low-E 玻璃。呢啲係耐用度嘅基礎，也係我哋會同你逐項覆核嘅地方。</p>
-      <div class="mh-axo">
-        <div class="mh-axo__stage reveal">
-          <div data-axo-stage aria-label="模組屋構造分解圖"></div>
-          <p class="mh-axo__cap">最大型號 12.5 × 6.1 × 3.3 m · 每 40HQ 1.5–5 套（按型號）</p>
-        </div>
-        <div class="mh-layers">
-        <div class="mh-layer reveal"><b>結構框架</b><span>3 mm 方管鋼結構，出廠前焊接、防鏽處理。</span></div>
-        <div class="mh-layer reveal"><b>牆體</b><span>75 mm EPS 或岩棉夾芯板；防火、隔音、保溫一體。</span></div>
-        <div class="mh-layer reveal"><b>玻璃</b><span>6 mm 玻璃 ＋ 12 mm 空氣層（12A）＋ 6 mm 玻璃，雙層 Low-E 強化，鋁合金框。</span></div>
-        <div class="mh-layer reveal"><b>屋頂</b><span>3 mm 鋼板 ＋ 50 mm EPS 保溫。</span></div>
-        <div class="mh-layer reveal"><b>地板</b><span>3 mm 鋼板 ＋ 18 mm 纖維水泥板 ＋ 地毯。</span></div>
-        </div>
+      <p class="mh-kicker reveal">Comfort, engineered</p>
+      <h2 class="mh-h2 reveal">好住，<br />係由<em>外殼</em>開始。</h2>
+      <p class="mh-lead reveal">唔需要識睇圖紙，都感受到分別：冬天冇咁凍、外面冇咁吵、落雨冇咁擔心。呢啲係結構同外殼嘅功勞。</p>
+      <div class="mh-benefits mh-benefits--comfort">
+        <article class="mh-benefit reveal"><div class="mh-benefit__n">01 / WARMTH</div><h3>冬暖夏涼</h3><p>75 mm 夾芯保溫牆配雙層 Low-E 玻璃，冬天留住暖氣，夏天擋住西斜，也減少冷凝。</p></article>
+        <article class="mh-benefit reveal"><div class="mh-benefit__n">02 / QUIET</div><h3>住得靜</h3><p>夾芯板同雙層玻璃，把風聲、雨聲、路面聲擋在外面。住近馬路或者海岸，分別會好明顯。</p></article>
+        <article class="mh-benefit reveal"><div class="mh-benefit__n">03 / STRENGTH</div><h3>企得穩</h3><p>3 mm 方管鋼結構，廠方規格抗風 0.6 kN/㎡、抗震 7 度。結構有數得計，唔係靠感覺。</p></article>
+        <article class="mh-benefit reveal"><div class="mh-benefit__n">04 / ENDURE</div><h3>耐用</h3><p>設計壽命 50 年，防火 A 級 / 120 分鐘。唔係用完即棄嘅臨時屋。</p></article>
       </div>
-      <div class="mh-callout reveal"><b>英國冬天，保溫要加碼。</b> 75 mm EPS 牆嘅 U 值大約 0.47–0.51 W/m²K，而英格蘭新建住宅 notional 值係 0.18。作為 caravan 唔受 Part L 管，但供暖成本同冷凝風險係真實嘅。我哋報價時會列明保溫升級選項，唔會用「合規」兩個字帶過。</div>
+      <p class="mh-source reveal">以上為廠方公開規格；英國場地嘅風荷載、保溫升級同固定方式，會按位置再覆核。</p>
     </section>
 
     <!-- ================= GALLERY ================= -->
     <section class="mh-section mh-section--tight">
-      <p class="mh-kicker reveal">Official product images</p>
-      <h2 class="mh-h2 reveal">廠方官方圖片，<br />睇清每個細節。</h2>
-      <p class="mh-lead reveal">以下三張選自 EB Enterprise 嘅 I-Shape 官方產品頁：外觀、玻璃立面、空間剖面。保留廠方原貌，只做尺寸裁切，冇自行加插圖。</p>
+      <p class="mh-kicker reveal">Life inside</p>
+      <h2 class="mh-h2 reveal">由海邊到山林，<br />同一個<em>可以帶走</em>嘅空間。</h2>
+      <p class="mh-lead reveal">同一個 I-Shape，可以係海邊嘅 retreat、山上嘅工作室、或者屋企後面嘅客房。你嘅場地，決定佢嘅性格。</p>
       <div class="mh-gallery">
         <figure class="mh-gal reveal">
           <img src="assets/mobile-homes/eb-i-shape-solar-1600.webp"
                srcset="assets/mobile-homes/eb-i-shape-solar-800.webp 800w, assets/mobile-homes/eb-i-shape-solar-1600.webp 1600w"
                sizes="(max-width: 900px) 92vw, 33vw" width="1600" height="852"
                alt="EB I-Shape 外觀，深灰金屬外殼、玻璃窗及頂部太陽能板" loading="lazy" decoding="async" />
-          <figcaption><b>01 · 外觀</b>深灰金屬外殼、大面積玻璃、頂部太陽能板；廠方 3D 示意。</figcaption>
+          <figcaption><b>01 · 日照</b>深灰外殼、大面玻璃、屋頂太陽能板；低調，但一眼認得出。</figcaption>
         </figure>
         <figure class="mh-gal reveal">
           <img src="assets/mobile-homes/eb-i-shape-interior-1600.webp"
                srcset="assets/mobile-homes/eb-i-shape-interior-800.webp 800w, assets/mobile-homes/eb-i-shape-interior-1600.webp 1600w"
                sizes="(max-width: 900px) 92vw, 33vw" width="1600" height="851"
                alt="EB I-Shape 玻璃立面，從外望入一房佈局、餐桌及廚房" loading="lazy" decoding="async" />
-          <figcaption><b>02 · 玻璃立面</b>大面積玻璃令內外連成一體；圖中可見睡床、餐桌同控制面板。</figcaption>
+          <figcaption><b>02 · 通透</b>落地玻璃令室內外界線消失；起身就見到天氣，唔需要先開窗。</figcaption>
         </figure>
         <figure class="mh-gal reveal">
           <img src="assets/mobile-homes/eb-i-shape-cutaway-1600.webp"
                srcset="assets/mobile-homes/eb-i-shape-cutaway-800.webp 800w, assets/mobile-homes/eb-i-shape-cutaway-1600.webp 1600w"
                sizes="(max-width: 900px) 92vw, 33vw" width="1600" height="855"
                alt="EB I-Shape 空間剖面，顯示睡房、客廳、廚房及衛浴分區" loading="lazy" decoding="async" />
-          <figcaption><b>03 · 空間剖面</b>切開外殼睇清分區同走線；實際間隔可按場地同用途調整。</figcaption>
+          <figcaption><b>03 · 分區</b>25㎡ 之內，睡房、客廳、廚房、衛浴各有位置；細，但唔亂。</figcaption>
         </figure>
       </div>
-      <p class="mh-fine reveal">圖片：EB Enterprise 官方網站 I-Shape 產品頁（已授權使用）。3D 渲染示意，實際交付尺寸、配置以合約圖紙為準。</p>
+      <p class="mh-source reveal">圖片：EB Enterprise 官方產品頁。</p>
     </section>
 
     <!-- ================= SCENES ================= -->
     <section class="mh-section mh-section--tight">
       <p class="mh-kicker reveal">Where it works</p>
-      <h2 class="mh-h2 reveal">三種最常見嘅<em>落地方式</em>。</h2>
+      <h2 class="mh-h2 reveal">由後園到偏遠社區，<br />都有它嘅<em>位置</em>。</h2>
       <div class="mh-scenes">
         <article class="mh-scene mh-scene--1 reveal"><div class="mh-scene__tag">01 · Annexe</div><h3>後園延伸</h3><p>家人同住、工作室、客房。唔動主屋結構，日後可以拆走或搬遷。</p></article>
         <article class="mh-scene mh-scene--2 reveal"><div class="mh-scene__tag">02 · Retreat</div><h3>度假出租</h3><p>農地、林地、海岸邊嘅 glamping 單位。先做一兩部試市場，再決定加唔加。</p></article>
-        <article class="mh-scene mh-scene--3 reveal"><div class="mh-scene__tag">03 · Staff</div><h3>員工 / 工地宿舍</h3><p>農場、莊園、建築項目嘅臨時住宿。可重複使用，項目完結可以搬去下一個場。</p></article>
+        <article class="mh-scene mh-scene--3 reveal"><div class="mh-scene__tag">03 · Community</div><h3>偏遠社區 / 衛星城市</h3><p>農場、莊園、建築項目同鄉郊社區嘅員工或項目宿舍。地方偏遠，唔代表要住得將就。</p></article>
       </div>
     </section>
 
-    <!-- ================= SCOPE ================= -->
+    <!-- ================= MISSION ================= -->
     <section class="mh-section mh-section--tight">
-      <p class="mh-kicker reveal">Scope</p>
-      <h2 class="mh-h2 reveal">我哋做咩，<br />唔做咩。</h2>
-      <div class="mh-split">
-        <div class="mh-list mh-list--yes reveal"><h3>✓ 我哋負責</h3><ul><li>需求分析、尺寸與法規路線判斷</li><li>平面圖、立面圖、物料與色系設計</li><li>3D 預覽、配置與報價整理</li><li>工廠對接、生產跟進、裝櫃與運輸安排</li><li>英國清關、內陸運輸、吊裝與現場協調</li><li>安裝後驗收清單與保養說明</li></ul></div>
-        <div class="mh-list mh-list--no reveal"><h3>— 我哋唔代替</h3><ul><li>律師、測量師、規劃顧問嘅專業意見</li><li>地主／地方議會嘅規劃許可申請（可轉介）</li><li>地基、水電、排污嘅持牌承辦商工程</li><li>任何未經書面確認嘅認證或測試報告</li></ul></div>
+      <p class="mh-kicker reveal">Our why</p>
+      <h2 class="mh-h2 reveal">地方偏遠，<br />唔應該等於<em>住得差</em>。</h2>
+      <p class="mh-lead reveal">我哋揀 EB，唔只因為佢哋做得出，更因為佢哋相信同一件事：好設計應該負擔得起，也應該去到更遠嘅地方。</p>
+      <div class="mh-story">
+        <article class="mh-story__panel reveal">
+          <div class="mh-story__tag">EB 嘅哲學</div>
+          <h3>智能、可負擔、令人啟發。</h3>
+          <p>EB 相信居住空間應該智能、可訂造、可負擔、安裝快，而且令人啟發。由電子產品走到模組住宅，佢哋一直做同一件事：用設計同工程，令更多人有能力擁有一個好空間。</p>
+        </article>
+        <article class="mh-story__panel reveal">
+          <div class="mh-story__tag">NESTIR 嘅角色</div>
+          <h3>把好設計，帶到更遠的地方。</h3>
+          <p>我哋相信，好設計唔應該只留喺大城市。偏遠地區、鄉郊、衛星城市嘅人，都值得有光線、有尊嚴、有溫度嘅居所。NESTIR 作為英國代理，負責揀適合嘅型號、幫你搞清楚法規同運輸安排，把 EB 嘅技術帶到你塊地。</p>
+        </article>
       </div>
     </section>
 
@@ -424,9 +441,11 @@
       <div class="mh-faq reveal">
         <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">放喺後園，要唔要規劃許可？</button><div class="mh-faq__a"><p>大多數情況要。Caravan 嘅尺寸豁免只係講「佢喺法律上係咩」，唔等於豁免規劃。少數情況（例如同主屋共用花園、少於 3 部、每年不超過 28 日）可能落入 1960 Act Schedule 1 嘅附帶用途，但每個個案都要向地方議會確認。我哋會幫你整理圖則同尺寸，方便你或顧問去問。</p></div></div>
         <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">可唔可以全年住人？</button><div class="mh-faq__a"><p>技術上可以，法律上視乎場地。住宅用途、場地牌照、council tax、污水處理都要一併處理。度假出租就要另外看 short-term let 規定（蘇格蘭 2022 年起要牌照；英格蘭 2027 年起有登記制度）。</p></div></div>
-        <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">點運去英國？會唔會好貴？</button><div class="mh-faq__a"><p>40HQ 海運，或平板包裝散件。到英國後屬於 abnormal load，需要低平板拖車、可能護送車同吊車，逐單報價。關稅方面，HS 9406 第三方國家稅率 2%，入口 VAT 20%（可申請 postponed VAT accounting）。正式落單前建議申請 ATaR 確認稅號。</p></div></div>
+        <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">送唔送到偏遠地方？</button><div class="mh-faq__a"><p>送到。我哋安排門到門運輸，會先確認通道、吊裝同擺位；偏遠地區一樣可以安排。運費按地點同型號逐單計，報價會分開列明。</p></div></div>
         <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">英國冬天保暖夠唔夠？</button><div class="mh-faq__a"><p>標準 75 mm EPS 牆大約 U 0.47–0.51，屋頂 50 mm EPS 大約 0.70–0.76，同英國新建住宅標準有距離。可以加厚牆身、換岩棉、升級玻璃或加地暖。我哋會按你所在地區（海岸、蘇格蘭、內陸）同能源方案計一次運行成本，再決定升級到咩程度。</p></div></div>
-        <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">可唔可以自己設計間隔？</button><div class="mh-faq__a"><p>可以，但受結構同運輸限制。廚房、廁所同濕區位置通常要貼近原有管井；改動越大，圖紙同生產時間越長。我哋會先出兩三個可行方案，連同成本差異一齊給你揀。</p></div></div>
+        <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">可唔可以自己設計間隔？</button><div class="mh-faq__a"><p>可以，但受結構限制。廚房、廁所同濕區通常要貼近原有管位；改動越大，成本同交期都會增加。我哋會先出兩三個可行方案，連同成本差異一齊給你揀。</p></div></div>
+        <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">可唔可以搬走？</button><div class="mh-faq__a"><p>可以。單層單位符合英國 caravan 尺寸，設計上可以再用低平板拖車運送；實際要視乎型號、現場通道同固定方式。</p></div></div>
+        <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">同傳統建築比，有咩好處？</button><div class="mh-faq__a"><p>時間同預算較易控制：組件喺廠房完成，現場功夫少，受天氣影響也少。日後土地用途改變，單位可以搬走，唔會綁死喺一塊地。</p></div></div>
         <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">保養點計？</button><div class="mh-faq__a"><p>廠方公開資料係結構 10 年、其他部件 1 年，一般只包零件、不包人工。實際條款以合約為準；我哋會要求廠方書面確認，並同你講清楚邊啲項目由邊一方負責。</p></div></div>
       </div>
     </section>
