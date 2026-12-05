@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#E9EAE7" />
+    <title>AIA 技能分享 · NESTIR — 我哋每日真係用嘅工具</title>
+    <!-- seo:start -->
+    <meta name="description" content="NESTIR AIA 技能分享 —— 把日常真係用嘅 AI 技能原樣公開：腳本、提示、做法。第一個開放：錄音筆整理（複製、轉文字稿、語音提示，永不刪除錄音筆內檔案）。" />
+    <link rel="canonical" href="https://world.studionestir.com/skills.html" />
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NESTIR" />
+    <meta property="og:title" content="AIA 技能分享 · NESTIR" />
+    <meta property="og:description" content="把日常真係用嘅 AI 技能原樣公開：腳本、提示、做法。第一個開放：錄音筆整理。" />
+    <meta property="og:url" content="https://world.studionestir.com/skills.html" />
+    <meta property="og:image" content="https://world.studionestir.com/assets/og/og-default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AIA 技能分享 · NESTIR" />
+    <meta name="twitter:description" content="把日常真係用嘅 AI 技能原樣公開：腳本、提示、做法。" />
+    <meta name="twitter:image" content="https://world.studionestir.com/assets/og/og-default.png" />
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "10443b43f35b4bc6a87251984fc93068"}'></script>
+    <!-- seo:end -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="src/site.css?v=20260901-3" />
+    <style>
+      .skill-flow { display: grid; gap: 12px; margin-top: 28px; }
+      .skill-step { display: flex; gap: 16px; align-items: flex-start; background: var(--surface); border-radius: var(--card-r); padding: 18px 22px; box-shadow: var(--matte-shadow); }
+      .skill-step__n { flex: 0 0 30px; height: 30px; border-radius: 999px; display: grid; place-items: center; background: var(--brand); color: var(--onblue); font-size: 13px; font-weight: 700; }
+      .skill-step h4 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+      .skill-step p { margin: 0; color: rgba(20,46,71,.68); font-size: 14px; line-height: 1.5; }
+      .skill-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 26px; }
+      .skill-panel { background: var(--surface); border-radius: var(--card-r); padding: 22px 24px; box-shadow: var(--matte-shadow); }
+      .skill-panel h4 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+      .skill-panel ul { margin: 0; padding-left: 18px; color: rgba(20,46,71,.72); font-size: 14px; line-height: 1.65; }
+      .skill-panel--accent { box-shadow: var(--matte-shadow), inset 0 0 0 1px rgba(204,122,0,.28); }
+      .skill-code { background: #142E47; color: #E9EAE7; border-radius: 18px; padding: 18px 20px; overflow-x: auto; font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 18px 0 6px; }
+      .skill-code .c { color: #9DB2C2; }
+      .skill-note { color: rgba(20,46,71,.6); font-size: 13px; margin-top: 10px; }
+      .skill-spec { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; font-size: 14px; margin-top: 18px; }
+      .skill-spec dt { color: var(--brand); font-weight: 600; }
+      .skill-spec dd { margin: 0; color: rgba(20,46,71,.72); }
+      .skill-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    </style>
+  </head>
+  <body>
+    <nav class="site-nav">
+      <a class="site-nav__brand" href="index.html"><span class="site-nav__compass" aria-hidden="true"><i></i></span><span>NESTIR</span></a>
+      <div class="site-nav__links">
+        <a class="site-nav__link" href="index.html">Home</a>
+        <a class="site-nav__link" href="scenes.html">世界場景</a>
+        <a class="site-nav__link" href="story.html">Story</a>
+        <a class="site-nav__link" href="source.html">Source Share</a>
+        <a class="site-nav__link is-active" href="skills.html">AIA 技能</a>
+        <a class="site-nav__link" href="myroom.html">My Room</a>
+        <a class="site-nav__link" href="printshop.html">3D Print Shop</a>
+        <a class="site-nav__link" href="wealth.html">全智言</a>
+        <a class="site-nav__link" href="words.html">Words</a>
+        <a class="site-nav__link site-nav__link--acct" href="account.html">帳戶 <span aria-hidden="true">︿</span></a>
+      </div>
+    </nav>
+
+    <section class="section" style="padding-top:70px">
+      <div class="section__inner center">
+        <p class="eyebrow">AIA · Skills We Use Daily</p>
+        <h1 class="section-title" style="font-size:clamp(40px,6.4vw,70px)">把日常的 AI 技能<br /><em style="color:var(--brand);font-style:italic">交到你手上</em></h1>
+        <p class="lead">AIA 技能分享 —— 這裡放的是我哋自己每日真係用嘅工具：腳本、提示、做法，原樣公開。你可以下載、改、自己跑，不需要訂閱，也不需要把資料交給第三方。</p>
+        <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a class="btn" href="#voice">看第一個技能</a>
+          <a class="btn btn--ghost" href="skills/voice-recorder-transcript.zip" download>直接下載</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--warm">
+      <div class="section__inner">
+        <p class="eyebrow">Available Skills</p>
+        <h2 class="section-title">先開放一個，因為它最常用</h2>
+        <p class="lead">技能會逐個整理、逐個開放。下面標「準備中」的，係已經喺日常用緊、但未整理到可以交給你嘅版本。</p>
+        <div class="card-grid">
+          <a class="card" href="#voice">
+            <div class="card__media card__media--warm"><span class="card__media-icon">🎙️</span></div>
+            <div class="card__body">
+              <span class="card__kicker">Voice → Text · v1.0.0</span>
+              <h3 class="card__title">錄音筆整理</h3>
+              <p class="card__excerpt">插上錄音筆，自動複製、轉文字稿，仲會出聲提你「可以拔筆」。公開版永不刪除筆內錄音。</p>
+              <span class="card__meta">macOS · Python · 可離線 ASR</span>
+            </div>
+          </a>
+          <div class="card">
+            <div class="card__media"><span class="card__media-icon">🧾</span></div>
+            <div class="card__body">
+              <span class="card__kicker">Receipts · BYOM</span>
+              <h3 class="card__title">單據整理</h3>
+              <p class="card__excerpt">掃描、改名、分類、出報表；用你自己的模型，成本由你控制。</p>
+              <span class="card__meta">準備中</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__media card__media--cool"><span class="card__media-icon">🖼️</span></div>
+            <div class="card__body">
+              <span class="card__kicker">Files · Naming</span>
+              <h3 class="card__title">圖片批次改名</h3>
+              <p class="card__excerpt">按內容、日期、類別自動命名，整理相簿唔再靠人手。</p>
+              <span class="card__meta">準備中</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="voice">
+      <div class="section__inner">
+        <p class="eyebrow">Skill 01 · Voice Recorder → Transcript</p>
+        <h2 class="section-title">錄音筆整理</h2>
+        <p class="lead">錄完音，插上電腦，跑一個指令。它會把錄音複製到電腦、核對檔案大小、轉成文字稿，並用語音提示你：<b>「可以拔掉錄音筆」</b>、<b>「錄音整理完成」</b>。</p>
+
+        <div class="skill-flow">
+          <div class="skill-step">
+            <span class="skill-step__n">1</span>
+            <div><h4>偵測錄音筆</h4><p>自動掃 <code>/Volumes/*/RECORD</code>；也可以 <code>--source</code> 指定任何資料夾。</p></div>
+          </div>
+          <div class="skill-step">
+            <span class="skill-step__n">2</span>
+            <div><h4>複製 + 核對</h4><p>先寫 <code>.part</code>，大小一致才改名。不一致即報錯，不會靜靜當成功。</p></div>
+          </div>
+          <div class="skill-step">
+            <span class="skill-step__n">3</span>
+            <div><h4>語音提示：可以拔筆</h4><p>「錄音資料 N 個已經複製到電腦，可以拔掉錄音筆。」</p></div>
+          </div>
+          <div class="skill-step">
+            <span class="skill-step__n">4</span>
+            <div><h4>轉錄 + 完成提示</h4><p>16 kHz 單聲道 → 你的 ASR 端點 → Markdown 文字稿；最後一句：「錄音整理完成。」</p></div>
+          </div>
+        </div>
+
+        <div class="skill-cols">
+          <div class="skill-panel">
+            <h4>公開版會做</h4>
+            <ul>
+              <li>複製錄音到電腦，逐個核對大小</li>
+              <li>產生 Markdown 文字稿（含來源、時間、長度）</li>
+              <li>兩句語音提示：可以拔筆 / 整理完成</li>
+              <li>跳過已處理的錄音，不重複打擾</li>
+            </ul>
+          </div>
+          <div class="skill-panel skill-panel--accent">
+            <h4>公開版刻意不做</h4>
+            <ul>
+              <li><b>不刪除</b>錄音筆內任何檔案</li>
+              <li>不覆寫已有文字稿（除非 <code>--force</code>）</li>
+              <li>不上傳文字到第三方（語音提示只用本機 <code>say</code>）</li>
+            </ul>
+            <p class="skill-note">我哋內部版有「確認備份後自動清空錄音筆」，但一次錯誤刪除救不回來，所以唔放入公開版。</p>
+          </div>
+        </div>
+
+        <h3 class="section-title" style="font-size:26px;margin-top:44px">需要什麼</h3>
+        <dl class="skill-spec">
+          <dt>系統</dt><dd>macOS（語音提示）；Linux 可用，只會印文字提示</dd>
+          <dt>Python</dt><dd>3.9 或以上</dd>
+          <dt>ffmpeg</dt><dd>轉 16 kHz 單聲道（<code>brew install ffmpeg</code>）</dd>
+          <dt>ASR</dt><dd>任何 OpenAI 相容 <code>/v1/audio/transcriptions</code>；本機 Whisper / llama.cpp / LM Studio 均可</dd>
+        </dl>
+
+        <h3 class="section-title" style="font-size:26px;margin-top:44px">安裝 &amp; 跑</h3>
+        <div class="skill-code"><span class="c"># 解壓後進入資料夾</span>
+cd voice-recorder-transcript
+
+<span class="c"># 先看會處理什麼（不寫入任何東西）</span>
+python3 transcribe.py --dry-run
+
+<span class="c"># 正式跑；粵英混雜建議指定語言</span>
+python3 transcribe.py --language yue --hotwords "NESTIR,Studio Nestir"</div>
+        <p class="skill-note">輸出位置：<code>~/Recordings/pen-transcripts/&lt;錄音ID&gt;/</code>（完整錄音 + 文字稿 .md + .json）</p>
+
+        <div class="skill-actions">
+          <a class="btn" href="skills/voice-recorder-transcript.zip" download>⬇ 下載技能包（zip）</a>
+          <a class="btn btn--ghost" href="skills/voice-recorder-transcript/SKILL.md">看完整說明</a>
+          <a class="btn btn--ghost" href="skills/manifest.json">skills/manifest.json</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--warm">
+      <div class="section__inner">
+        <p class="eyebrow">How It's Stored</p>
+        <h2 class="section-title">技能怎樣存放在網站</h2>
+        <p class="lead">這個網站是 Cloudflare Workers 的靜態資產：技能檔與網站一起版本化，沒有資料庫、沒有月費，也不需要登入。</p>
+        <div class="skill-cols">
+          <div class="skill-panel">
+            <h4>現在（零成本）</h4>
+            <ul>
+              <li>每個技能一個資料夾：<code>skills/&lt;slug&gt;/</code></li>
+              <li>一份 <code>manifest.json</code> 做目錄</li>
+              <li>一個 <code>.zip</code> 供一鍵下載</li>
+              <li>全部跟網站同一個 git repo，改動有記錄</li>
+            </ul>
+          </div>
+          <div class="skill-panel">
+            <h4>將來（有需要才加）</h4>
+            <ul>
+              <li>用戶上載 / 評分 → Cloudflare R2（檔案）＋ D1（資料）</li>
+              <li>付費技能 → Stripe / Lemon Squeezy</li>
+              <li>私人技能 → Cloudflare Access（email OTP）</li>
+            </ul>
+            <p class="skill-note">現階段唔加，避免為咗「可能有」而付費。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="band__inner">
+        <p class="eyebrow" style="color:rgba(20,46,71,.6)">Request a Skill</p>
+        <h2 class="band__title">想我哋開放邊個技能？</h2>
+        <p class="band__sub">話我知你日常最想自動化嘅一步，我哋會優先整理。</p>
+        <div style="margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn--amber" href="mailto:support@studionestir.com?subject=AIA%20%E6%8A%80%E8%83%BD%E8%A8%B1%E9%A1%98">✉ 提出技能許願</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span class="site-footer__brand">NESTIR</span>
+      <span class="site-footer__copy">© 2024 by <b>Astro Journey to Satellite</b>. 一個安放身心、仍保有人類溫度的空間。</span>
+      <a class="site-footer__home" href="mailto:support@studionestir.com">✉ support@studionestir.com</a>
+      <a class="site-footer__home" href="index.html">⌂ HOME</a>
+    </footer>
+  </body>
+</html>
