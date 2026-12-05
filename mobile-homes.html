@@ -46,12 +46,10 @@
       .mh-hero .btn--gold { background: #E9B36A; color: #201913; }
       .mh-hero .btn--ghost { background: transparent; color: #EAF1F4; border-color: rgba(234,241,244,.34); }
       .mh-hero__meta { margin-top: 34px; display: flex; gap: 20px; flex-wrap: wrap; font-size: 12px; letter-spacing: .12em; color: rgba(234,241,244,.5); text-transform: uppercase; }
-      .mh-hero__art { position: relative; min-height: 360px; margin-right: -30px; }
-      .mh-hero__art svg { width: 100%; height: auto; overflow: visible; }
-      .mh-hero__art .mh-line { stroke: rgba(196,224,238,.95); stroke-width: 1.5; fill: none; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: mh-draw 2.2s .15s cubic-bezier(.4,0,.2,1) forwards; }
-      .mh-hero__art .mh-face { fill: rgba(180,212,228,.05); stroke: rgba(196,224,238,.55); stroke-width: 1.2; }
-      .mh-hero__art .mh-accent { stroke: #E9B36A; stroke-width: 1.6; fill: none; opacity: .0; animation: mh-fade 1s 1.5s forwards; }
-      .mh-hero__art .mh-label { fill: rgba(234,241,244,.82); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: 0; animation: mh-fade 1s 1.6s forwards; }
+      .mh-hero__photo { position: relative; margin: 0 -30px 0 0; border-radius: 18px; overflow: hidden; box-shadow: 0 34px 90px rgba(0,0,0,.45); }
+      .mh-hero__photo img { display: block; width: 100%; height: clamp(380px, 44vw, 500px); object-fit: cover; }
+      .mh-hero__photo:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,34,51,0) 52%, rgba(14,34,51,.62)); pointer-events: none; }
+      .mh-hero__photo figcaption { position: absolute; left: 20px; right: 20px; bottom: 16px; z-index: 1; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(234,241,244,.78); }
       .mh-hero__scroll { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 10.5px; letter-spacing: .3em; color: rgba(234,241,244,.45); text-transform: uppercase; }
       .mh-hero__scroll:after { content: ""; display: block; width: 1px; height: 34px; margin: 10px auto 0; background: linear-gradient(rgba(234,241,244,.5), transparent); }
       @keyframes mh-draw { to { stroke-dashoffset: 0; } }
@@ -151,6 +149,13 @@
       .mh-callout { margin-top: 24px; padding: 20px 22px; border-radius: 18px; background: rgba(204,122,0,.10); border: 1px solid rgba(204,122,0,.22); font-size: 14px; line-height: 1.65; color: rgba(20,46,71,.78); }
       .mh-callout b { color: var(--orange); }
 
+      .mh-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 38px; align-items: start; }
+      .mh-gal { margin: 0; background: var(--surface); border-radius: var(--card-r); overflow: hidden; box-shadow: var(--matte-shadow); }
+      .mh-gal img { display: block; width: 100%; height: auto; object-fit: cover; aspect-ratio: 16 / 11; }
+      .mh-gal figcaption { padding: 16px 18px 19px; font-size: 13.5px; line-height: 1.62; color: rgba(20,46,71,.66); }
+      .mh-gal figcaption b { display: block; margin-bottom: 5px; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
+      .mh-gallery + .mh-fine { color: rgba(20,46,71,.55); }
+
       .mh-scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 38px; }
       .mh-scene { position: relative; border-radius: var(--card-r); overflow: hidden; min-height: 280px; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end; color: #EAF1F4; box-shadow: var(--matte-shadow); background: #142E47; }
       .mh-scene:before { content: ""; position: absolute; inset: 0; opacity: .9; transition: transform .6s cubic-bezier(.215,.61,.355,1); }
@@ -193,9 +198,11 @@
 
       @media (max-width: 900px) {
         .mh-hero__inner { grid-template-columns: 1fr; padding-top: 64px; }
-        .mh-hero__art { order: -1; min-height: 0; max-width: 520px; }
+        .mh-hero__photo { margin: 18px 0 0; }
+        .mh-hero__photo img { height: clamp(260px, 56vw, 430px); }
         .mh-strip__inner { grid-template-columns: repeat(2, 1fr); }
-        .mh-principles, .mh-rules__grid, .mh-scenes { grid-template-columns: 1fr; }
+        .mh-principles, .mh-rules__grid, .mh-scenes, .mh-gallery { grid-template-columns: 1fr; }
+        .mh-gal img { aspect-ratio: 16 / 10; }
         .mh-models { grid-template-columns: 1fr; gap: 20px; }
         .mh-tabs { position: static; grid-template-columns: repeat(2, 1fr); gap: 2px 16px; }
         .mh-specs { grid-template-columns: repeat(2, 1fr); }
@@ -209,7 +216,6 @@
         .mh-axo { grid-template-columns: 1fr; gap: 22px; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .mh-hero__art .mh-line, .mh-hero__art .mh-accent, .mh-hero__art .mh-label { animation: none; opacity: 1; stroke-dashoffset: 0; }
         .reveal { opacity: 1; transform: none; transition: none; }
       }
     </style>
@@ -247,40 +253,15 @@
             <a class="btn btn--gold" href="mailto:support@studionestir.com?subject=%E6%B5%81%E5%8B%95%E4%BD%8F%E6%89%80%E6%9F%A5%E8%A9%A2">預約諮詢</a>
             <a class="btn btn--ghost" href="#models">睇四個尺寸 →</a>
           </div>
-          <div class="mh-hero__meta"><span>英國 · UK</span><span>香港 · HK</span><span>出口 · Export</span></div>
+          <div class="mh-hero__meta"><span>英國 · UK</span><span>香港 · HK</span><span>出口 · Export</span><span>製造 · EB Enterprise</span></div>
         </div>
-        <div class="mh-hero__art" data-depth="14" aria-hidden="true">
-          <svg viewBox="0 0 640 420" role="presentation">
-            <g class="mh-line">
-              <polygon class="mh-face" points="90,180 420,180 420,300 90,300" />
-              <polygon class="mh-face" points="420,180 585,120 585,240 420,300" />
-              <polygon class="mh-face" points="90,180 255,120 585,120 420,180" />
-              <line x1="100" y1="192" x2="410" y2="192" />
-              <line x1="100" y1="288" x2="410" y2="288" />
-              <line x1="100" y1="192" x2="100" y2="288" />
-              <line x1="410" y1="192" x2="410" y2="288" />
-              <line x1="162" y1="192" x2="162" y2="288" />
-              <line x1="224" y1="192" x2="224" y2="288" />
-              <line x1="286" y1="192" x2="286" y2="288" />
-              <line x1="348" y1="192" x2="348" y2="288" />
-              <line x1="430" y1="186" x2="572" y2="130" />
-              <line x1="430" y1="240" x2="572" y2="184" />
-              <line x1="430" y1="294" x2="572" y2="238" />
-              <line x1="90" y1="300" x2="90" y2="318" />
-              <line x1="420" y1="300" x2="420" y2="318" />
-              <line x1="585" y1="240" x2="585" y2="258" />
-            </g>
-            <g class="mh-accent">
-              <line x1="60" y1="352" x2="610" y2="352" />
-              <line x1="90" y1="344" x2="90" y2="360" />
-              <line x1="420" y1="344" x2="420" y2="360" />
-              <path d="M604 352 l-8 -4 v8 z" fill="#E9B36A" stroke="none" />
-            </g>
-            <text class="mh-label" x="255" y="378">12.5 m · 60㎡ · 1 個 40HQ</text>
-            <text class="mh-label" x="452" y="96">3.3 m</text>
-            <text class="mh-label" x="96" y="332">glass · low-e</text>
-          </svg>
-        </div>
+        <figure class="mh-hero__photo" data-depth="8">
+          <img src="assets/mobile-homes/hero-project-1600.webp"
+               srcset="assets/mobile-homes/hero-project-800.webp 800w, assets/mobile-homes/hero-project-1600.webp 1600w"
+               sizes="(max-width: 900px) 92vw, 46vw"
+               width="1600" height="900" alt="E-BLUE 廠方流動住宅項目，黃昏時分亮燈的單層模組單位" loading="eager" decoding="async" />
+          <figcaption>廠方 OEM 項目相片 · EB Enterprise 提供</figcaption>
+        </figure>
       </div>
       <div class="mh-hero__scroll" aria-hidden="true">Scroll</div>
     </header>
@@ -325,7 +306,7 @@
     <section class="mh-section" id="models">
       <p class="mh-kicker reveal">The range</p>
       <h2 class="mh-h2 reveal">四個<em>過得關</em>嘅尺寸。</h2>
-      <p class="mh-lead reveal">以下四款都符合英國 caravan 尺寸定義（單層、闊 ≤6.8 m、長 ≤20 m）。揀一個睇立面比例同規格 —— 圖中橙色人形係 1.8 m 高，用嚟做比例參考。</p>
+      <p class="mh-lead reveal">廠方目錄有 22 款，我哋只會由符合英國尺寸嘅 9 款開始揀。以下四款都符合 caravan 定義（單層、闊 ≤6.8 m、長 ≤20 m）；揀一個睇立面比例同規格 —— 圖中橙色人形係 1.8 m 高。</p>
 
       <div class="mh-models">
         <div class="mh-tabs" role="tablist" aria-label="型號">
@@ -371,7 +352,7 @@
       <div class="mh-axo">
         <div class="mh-axo__stage reveal">
           <div data-axo-stage aria-label="模組屋構造分解圖"></div>
-          <p class="mh-axo__cap">12.5 × 3.5 × 3.3 m · 40HQ 可裝 1–2 套</p>
+          <p class="mh-axo__cap">最大型號 12.5 × 6.1 × 3.3 m · 每 40HQ 1.5–5 套（按型號）</p>
         </div>
         <div class="mh-layers">
         <div class="mh-layer reveal"><b>結構框架</b><span>3 mm 方管鋼結構，出廠前焊接、防鏽處理。</span></div>
@@ -382,6 +363,30 @@
         </div>
       </div>
       <div class="mh-callout reveal"><b>英國冬天，保溫要加碼。</b> 75 mm EPS 牆嘅 U 值大約 0.47–0.51 W/m²K，而英格蘭新建住宅 notional 值係 0.18。作為 caravan 唔受 Part L 管，但供暖成本同冷凝風險係真實嘅。我哋報價時會列明保溫升級選項，唔會用「合規」兩個字帶過。</div>
+    </section>
+
+    <!-- ================= GALLERY ================= -->
+    <section class="mh-section mh-section--tight">
+      <p class="mh-kicker reveal">From factory to site</p>
+      <h2 class="mh-h2 reveal">廠房做好，<br />現場接上。</h2>
+      <p class="mh-lead reveal">相片由 EB Enterprise 提供：廠內完成外殼同內裝，到現場鋼架、吊裝、接駁。我哋用同一組圖紙對廠、對運輸、對現場，唔會交低個箱就算。</p>
+      <div class="mh-gallery">
+        <figure class="mh-gal reveal">
+          <img src="assets/mobile-homes/factory-capsule-1448.webp"
+               srcset="assets/mobile-homes/factory-capsule-800.webp 800w, assets/mobile-homes/factory-capsule-1448.webp 1448w"
+               sizes="(max-width: 900px) 92vw, 52vw" width="1448" height="1086"
+               alt="廠房內的白色模組單位，弧形玻璃幕牆及燈帶已完成" loading="lazy" decoding="async" />
+          <figcaption><b>01 · 廠內預製</b>外殼、門窗、燈帶、內裝喺廠房完成，出廠前通電測試，減少現場工序。</figcaption>
+        </figure>
+        <figure class="mh-gal reveal">
+          <img src="assets/mobile-homes/site-steel-frame-1200.webp"
+               srcset="assets/mobile-homes/site-steel-frame-800.webp 800w, assets/mobile-homes/site-steel-frame-1200.webp 1200w"
+               sizes="(max-width: 900px) 92vw, 38vw" width="1200" height="1200"
+               alt="現場已組裝的鋼框架，等待模組單元吊裝" loading="lazy" decoding="async" />
+          <figcaption><b>02 · 現場鋼架</b>模組單元吊裝前嘅鋼框架狀態；基礎、水平、接駁位要喺吊裝前覆核。</figcaption>
+        </figure>
+      </div>
+      <p class="mh-fine reveal">相片：EB Enterprise 提供，已授權使用。部分為廠方 OEM／客戶項目，未必與上述型號完全相同；實際交付尺寸、配置以合約圖紙為準。</p>
     </section>
 
     <!-- ================= SCENES ================= -->
