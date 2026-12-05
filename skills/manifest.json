@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "updated": "2026-12-05",
+  "skills": [
+    {
+      "slug": "voice-recorder-transcript",
+      "name": "錄音筆整理",
+      "name_en": "Voice Recorder → Transcript",
+      "status": "available",
+      "version": "1.0.0",
+      "summary": "插上錄音筆，自動複製錄音、轉成文字稿，並用語音提示幾時可以拔筆。公開版永不刪除錄音筆內檔案。",
+      "tags": ["語音", "轉錄", "macOS", "Python", "隱私"],
+      "requires": ["macOS", "Python 3.9+", "ffmpeg", "OpenAI 相容 ASR 端點"],
+      "entry": "transcribe.py",
+      "docs": "skills/voice-recorder-transcript/SKILL.md",
+      "download": "skills/voice-recorder-transcript.zip",
+      "license": "MIT"
+    }
+  ]
+}
