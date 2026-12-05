@@ -27,8 +27,8 @@
     <!-- seo:end -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="src/site.css?v=20261205-3" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="src/site.css?v=20261205-4" />
     <style>
       /* ---------- 流動住所頁 ---------- */
       .mh-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--orange); transform: scaleX(0); transform-origin: 0 50%; z-index: 90; }
@@ -39,7 +39,7 @@
       .mh-hero__inner { position: relative; z-index: 2; width: 100%; max-width: 1180px; margin: 0 auto; padding: 84px 24px 70px; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 30px; align-items: center; }
       .mh-eyebrow { font-size: 11.5px; letter-spacing: .28em; text-transform: uppercase; color: #9EC0D2; margin: 0 0 22px; }
       .mh-hero h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(44px, 7vw, 84px); line-height: .98; letter-spacing: -.015em; margin: 0 0 24px; }
-      .mh-hero h1 em { font-style: italic; color: #E9B36A; }
+      .mh-hero h1 em { font-style: normal; color: #E9B36A; }
       .mh-hero__sub { color: rgba(234,241,244,.74); font-size: clamp(15px, 1.6vw, 17.5px); line-height: 1.65; max-width: 460px; margin: 0 0 30px; }
       .mh-hero__cta { display: flex; gap: 12px; flex-wrap: wrap; }
       .mh-hero .btn { background: #EAF1F4; color: #0E2233; }
@@ -66,7 +66,7 @@
       .mh-section--tight { padding-top: 64px; }
       .mh-kicker { font-size: 11.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--brand); opacity: .8; margin: 0 0 16px; }
       .mh-h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(32px, 4.6vw, 54px); line-height: 1.06; margin: 0 0 18px; letter-spacing: -.01em; }
-      .mh-h2 em { font-style: italic; color: var(--brand); }
+      .mh-h2 em { font-style: normal; color: var(--brand); }
       .mh-lead { color: rgba(20,46,71,.68); font-size: 16.5px; line-height: 1.7; max-width: 640px; margin: 0; }
 
       .mh-principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 42px; }
@@ -217,7 +217,7 @@
   <body>
     <div class="mh-progress" aria-hidden="true"></div>
     <nav class="site-nav">
-      <a class="site-nav__brand" href="index.html"><span class="site-nav__compass" aria-hidden="true"><i></i></span><span>NESTIR</span></a>
+      <a class="site-nav__brand" href="index.html"><img class="site-nav__logo" src="assets/brand/nestir-wordmark.svg" alt="NESTIR" width="100" height="25" /></a>
       <div class="site-nav__links" id="siteNavLinks">
         <a class="site-nav__link" href="index.html">Home</a>
         <a class="site-nav__link" href="scenes.html">世界場景</a>
