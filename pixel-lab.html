@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#080D12" />
+    <title>像素電影感 · Pixel Cinematic — NESTIR</title>
+    <!-- seo:start -->
+    <meta name="description" content="NESTIR 像素實驗室：用衞星城市室內六個角度，研究 cfenghub《RSA-2048》嘅 3D 像素電影感 —— 低解像度、Bayer dither、菲林顆粒、慢速鏡頭。" />
+    <link rel="canonical" href="https://world.studionestir.com/pixel-lab.html" />
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NESTIR" />
+    <meta property="og:title" content="像素電影感 · Pixel Cinematic — NESTIR" />
+    <meta property="og:description" content="六個衞星城市室內角度，同一套 3D 像素電影語言：低解像度、ordered dither、菲林顆粒、慢速鏡頭呼吸。" />
+    <meta property="og:url" content="https://world.studionestir.com/pixel-lab.html" />
+    <meta property="og:image" content="https://world.studionestir.com/assets/og/og-pixel-lab.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="像素電影感 · Pixel Cinematic — NESTIR" />
+    <meta name="twitter:description" content="六個衞星城市室內角度，同一套 3D 像素電影語言。" />
+    <meta name="twitter:image" content="https://world.studionestir.com/assets/og/og-pixel-lab.jpg" />
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "10443b43f35b4bc6a87251984fc93068"}'></script>
+    <!-- seo:end -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="src/site.css?v=20261205-4" />
+    <style>
+      /* ---------- Pixel Lab ---------- */
+      .pxl-page {
+        --pxl-bg: #080D12;
+        --pxl-panel: #0D151D;
+        --pxl-panel-2: #111C26;
+        --pxl-ink: #E6EEF2;
+        --pxl-dim: rgba(230, 238, 242, .68);
+        --pxl-faint: rgba(230, 238, 242, .46);
+        --pxl-line: rgba(157, 195, 211, .18);
+        --pxl-cyan: #8FD3E8;
+        --pxl-amber: #E9B36A;
+        background: var(--pxl-bg);
+        color: var(--pxl-ink);
+      }
+      .pxl-page main { overflow: clip; }
+      .pxl-page .site-nav { position: sticky; }
+
+      .pxl-kicker {
+        margin: 0 0 16px;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 10.5px;
+        line-height: 1.4;
+        letter-spacing: .22em;
+        text-transform: uppercase;
+        color: var(--pxl-cyan);
+      }
+      .pxl-kicker--dim { color: var(--pxl-faint); }
+      .pxl-dot {
+        display: inline-block;
+        width: 6px; height: 6px;
+        margin-right: 8px;
+        border-radius: 50%;
+        background: #E9735A;
+        box-shadow: 0 0 0 3px rgba(233, 115, 90, .12);
+        vertical-align: 1px;
+        animation: pxl-blink 1.6s steps(1) infinite;
+      }
+      @keyframes pxl-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: .25; } }
+
+      /* Hero */
+      .pxl-hero {
+        position: relative;
+        min-height: min(90vh, 900px);
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
+        background: #05080B;
+        isolation: isolate;
+      }
+      .pxl-hero__img {
+        position: absolute;
+        inset: -2%;
+        width: 104%;
+        height: 104%;
+        object-fit: cover;
+        object-position: 50% 48%;
+        image-rendering: pixelated;
+        z-index: 0;
+        animation: pxl-drift 28s ease-in-out infinite alternate;
+      }
+      @keyframes pxl-drift {
+        0% { transform: translate3d(-.6%, -.3%, 0) scale(1.02); }
+        100% { transform: translate3d(.6%, .4%, 0) scale(1.06); }
+      }
+      .pxl-grain {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        opacity: .13;
+        mix-blend-mode: soft-light;
+        pointer-events: none;
+        image-rendering: pixelated;
+      }
+      .pxl-hero__scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          linear-gradient(90deg, rgba(5,8,11,.96) 0%, rgba(5,8,11,.86) 34%, rgba(5,8,11,.30) 64%, rgba(5,8,11,.10) 100%),
+          linear-gradient(0deg, rgba(5,8,11,.94) 0%, rgba(5,8,11,.52) 28%, rgba(5,8,11,0) 62%);
+      }
+      .pxl-hero__inner {
+        position: relative;
+        z-index: 3;
+        width: min(1180px, 100%);
+        margin: 0 auto;
+        padding: 130px 24px 64px;
+      }
+      .pxl-hero__copy { max-width: 690px; }
+      .pxl-hero h1 {
+        margin: 0 0 24px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(54px, 8.4vw, 108px);
+        line-height: .92;
+        letter-spacing: -.025em;
+        color: #F4F8F9;
+        text-wrap: balance;
+      }
+      .pxl-hero h1 span {
+        display: block;
+        color: var(--pxl-amber);
+        letter-spacing: -.01em;
+      }
+      .pxl-lede {
+        max-width: 520px;
+        margin: 0 0 30px;
+        font-size: clamp(15px, 1.55vw, 17.5px);
+        line-height: 1.72;
+        color: rgba(230, 238, 242, .92);
+        text-shadow: 0 1px 18px rgba(5, 8, 11, .55);
+        text-wrap: pretty;
+      }
+      .pxl-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .pxl-page .btn {
+        background: var(--pxl-ink);
+        color: #081016;
+        font-weight: 650;
+      }
+      .pxl-page .btn--amber { background: var(--pxl-amber); color: #1A1208; }
+      .pxl-page .btn--ghost {
+        background: rgba(8, 13, 18, .28);
+        color: var(--pxl-ink);
+        border-color: rgba(230, 238, 242, .28);
+        backdrop-filter: blur(8px);
+      }
+      .pxl-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0;
+        margin: 38px 0 0;
+        border-top: 1px solid rgba(230, 238, 242, .16);
+        max-width: 640px;
+      }
+      .pxl-stats div {
+        padding: 14px 22px 0 0;
+        margin-right: 22px;
+        border-right: 1px solid rgba(230, 238, 242, .12);
+      }
+      .pxl-stats div:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+      .pxl-stats dt {
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 9.5px;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: rgba(230, 238, 242, .58);
+      }
+      .pxl-stats dd {
+        margin: 5px 0 0;
+        font-size: 14px;
+        font-weight: 550;
+        color: rgba(230, 238, 242, .88);
+        white-space: nowrap;
+      }
+      .pxl-hud {
+        position: absolute;
+        top: 92px;
+        right: 28px;
+        z-index: 4;
+        display: grid;
+        gap: 8px;
+        padding: 12px 14px;
+        border: 1px solid rgba(230, 238, 242, .14);
+        background: rgba(5, 8, 11, .34);
+        backdrop-filter: blur(8px);
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 9.5px;
+        line-height: 1.3;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: rgba(230, 238, 242, .62);
+      }
+      .pxl-hud b { color: var(--pxl-amber); font-weight: 500; }
+      .pxl-hud__row { display: flex; justify-content: space-between; gap: 22px; }
+      .pxl-hud__rec { color: #E9735A; }
+
+      /* Section shell */
+      .pxl-section {
+        position: relative;
+        padding: 96px 24px;
+      }
+      .pxl-section__inner { width: min(1180px, 100%); margin: 0 auto; }
+      .pxl-section__head { max-width: 760px; margin-bottom: 38px; }
+      .pxl-section h2 {
+        margin: 0 0 18px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(36px, 5vw, 64px);
+        line-height: 1.02;
+        letter-spacing: -.015em;
+        color: #F4F8F9;
+        text-wrap: balance;
+      }
+      .pxl-section h2 span { color: var(--pxl-amber); }
+      .pxl-section h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+        line-height: 1.35;
+        font-weight: 650;
+        color: #F4F8F9;
+      }
+      .pxl-lead {
+        max-width: 650px;
+        margin: 0;
+        font-size: 15.5px;
+        line-height: 1.75;
+        color: var(--pxl-dim);
+        text-wrap: pretty;
+      }
+      .pxl-fine {
+        margin: 18px 0 0;
+        font-size: 12.5px;
+        line-height: 1.65;
+        color: var(--pxl-faint);
+        text-wrap: pretty;
+      }
+      .pxl-fine a { color: rgba(230, 238, 242, .78); }
+
+      /* Plates */
+      .pxl-plates { display: grid; gap: 14px; }
+      .pxl-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .pxl-card {
+        position: relative;
+        margin: 0;
+        background: var(--pxl-panel);
+        border: 1px solid var(--pxl-line);
+        overflow: hidden;
+        border-radius: 3px;
+      }
+      .pxl-card__media {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: #05080B;
+      }
+      .pxl-card--full .pxl-card__media { aspect-ratio: 16 / 9; }
+      .pxl-card--portrait .pxl-card__media { aspect-ratio: 3 / 4; }
+      .pxl-card__img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        image-rendering: pixelated;
+        transition: opacity .45s ease, transform .8s cubic-bezier(.215, .61, .355, 1);
+      }
+      .pxl-card__img--src { opacity: 0; }
+      .pxl-card.is-src .pxl-card__img--src { opacity: 1; }
+      .pxl-card.is-src .pxl-card__img--grade { opacity: 0; }
+      .pxl-card:hover .pxl-card__img { transform: scale(1.015); }
+      .pxl-card__index {
+        position: absolute;
+        top: 12px;
+        left: 13px;
+        z-index: 2;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 10px;
+        letter-spacing: .18em;
+        color: rgba(244, 248, 249, .66);
+        text-shadow: 0 1px 8px rgba(0, 0, 0, .8);
+      }
+      .pxl-card__toggle {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 3;
+        appearance: none;
+        border: 1px solid rgba(244, 248, 249, .26);
+        background: rgba(5, 8, 11, .42);
+        color: rgba(244, 248, 249, .86);
+        border-radius: 999px;
+        padding: 7px 11px;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 9.5px;
+        letter-spacing: .12em;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        transition: background .2s, color .2s, border-color .2s;
+      }
+      .pxl-card__toggle:hover { background: rgba(244, 248, 249, .16); }
+      .pxl-card__toggle[aria-pressed="true"] {
+        background: var(--pxl-amber);
+        color: #1A1208;
+        border-color: var(--pxl-amber);
+      }
+      .pxl-card__cap {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 15px 16px 16px;
+        border-top: 1px solid rgba(157, 195, 211, .13);
+      }
+      .pxl-card__title {
+        font-size: 14.5px;
+        font-weight: 650;
+        color: #F4F8F9;
+        white-space: nowrap;
+      }
+      .pxl-card__desc {
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: var(--pxl-dim);
+        text-align: right;
+        text-wrap: pretty;
+      }
+
+      /* Window split */
+      .pxl-split {
+        display: grid;
+        grid-template-columns: .86fr 1.14fr;
+        gap: 42px;
+        align-items: center;
+        margin-top: 14px;
+      }
+      .pxl-split__copy { max-width: 480px; }
+      .pxl-split__copy h3 {
+        margin: 0 0 14px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(30px, 3.6vw, 46px);
+        font-weight: 500;
+        line-height: 1.04;
+        color: #F4F8F9;
+        text-wrap: balance;
+      }
+      .pxl-split__copy p {
+        margin: 0 0 18px;
+        font-size: 15px;
+        line-height: 1.78;
+        color: var(--pxl-dim);
+        text-wrap: pretty;
+      }
+      .pxl-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 0;
+        border-top: 1px solid var(--pxl-line);
+      }
+      .pxl-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--pxl-line);
+        font-size: 12.5px;
+        color: var(--pxl-dim);
+      }
+      .pxl-list b { color: rgba(230, 238, 242, .86); font-weight: 550; }
+
+      /* Compare */
+      .pxl-compare-wrap { margin-top: 8px; }
+      .pxl-compare {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border: 1px solid var(--pxl-line);
+        background: #05080B;
+        user-select: none;
+        touch-action: pan-y;
+        --pos: 52%;
+      }
+      .pxl-compare img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        image-rendering: pixelated;
+        pointer-events: none;
+      }
+      .pxl-compare__clip {
+        position: absolute;
+        inset: 0;
+        clip-path: inset(0 0 0 var(--pos));
+        z-index: 2;
+      }
+      .pxl-compare__line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--pos);
+        z-index: 3;
+        width: 1px;
+        background: rgba(244, 248, 249, .92);
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, .58), 0 0 18px rgba(0, 0, 0, .32);
+        transform: translateX(-.5px);
+        pointer-events: none;
+      }
+      .pxl-compare__line:after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 38px;
+        height: 38px;
+        transform: translate(-50%, -50%);
+        border: 1px solid rgba(244, 248, 249, .92);
+        border-radius: 50%;
+        background: rgba(5, 8, 11, .64);
+        box-shadow: 0 0 0 2px rgba(0, 0, 0, .28);
+        backdrop-filter: blur(5px);
+      }
+      .pxl-compare__line:before {
+        content: "‹ ›";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 1;
+        transform: translate(-50%, -50%);
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 13px;
+        letter-spacing: .04em;
+        color: rgba(244, 248, 249, .92);
+      }
+      .pxl-compare__label {
+        position: absolute;
+        bottom: 14px;
+        z-index: 4;
+        padding: 7px 10px;
+        background: rgba(5, 8, 11, .64);
+        border: 1px solid rgba(244, 248, 249, .22);
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 10px;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: rgba(244, 248, 249, .76);
+        backdrop-filter: blur(6px);
+        pointer-events: none;
+      }
+      .pxl-compare__label--l { left: 14px; }
+      .pxl-compare__label--r { right: 14px; color: var(--pxl-amber); border-color: rgba(233, 179, 106, .3); }
+      .pxl-compare input[type="range"] {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: ew-resize;
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+      }
+      .pxl-compare input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px; }
+
+      /* Deconstruct */
+      .pxl-notes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--pxl-line);
+        border: 1px solid var(--pxl-line);
+      }
+      .pxl-note {
+        background: var(--pxl-panel);
+        padding: 22px 22px 24px;
+      }
+      .pxl-note__n {
+        display: block;
+        margin-bottom: 20px;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 10px;
+        letter-spacing: .2em;
+        color: var(--pxl-amber);
+      }
+      .pxl-note h3 { margin-bottom: 7px; font-size: 15.5px; }
+      .pxl-note p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--pxl-dim);
+        text-wrap: pretty;
+      }
+      .pxl-params {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 1px;
+        margin-top: 18px;
+        background: var(--pxl-line);
+        border: 1px solid var(--pxl-line);
+      }
+      .pxl-params div { background: var(--pxl-panel-2); padding: 14px 14px 15px; }
+      .pxl-params span {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 8.5px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--pxl-faint);
+      }
+      .pxl-params b {
+        display: block;
+        margin-top: 6px;
+        font-size: 13px;
+        font-weight: 550;
+        color: rgba(230, 238, 242, .88);
+        white-space: nowrap;
+      }
+
+      /* 3D reference shelf */
+      .pxl-refs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .pxl-ref {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background: var(--pxl-panel);
+        border: 1px solid var(--pxl-line);
+        border-radius: 3px;
+        color: inherit;
+        text-decoration: none;
+        overflow: hidden;
+        transition: border-color .25s ease, transform .35s cubic-bezier(.215, .61, .355, 1);
+      }
+      .pxl-ref:hover { border-color: rgba(233, 179, 106, .55); transform: translateY(-2px); }
+      .pxl-ref__thumb {
+        display: block;
+        aspect-ratio: 1 / 1;
+        padding: 10px;
+        background: #22262B;
+      }
+      .pxl-ref__thumb img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: brightness(1.06);
+      }
+      .pxl-ref__body {
+        display: block;
+        padding: 11px 12px 13px;
+        border-top: 1px solid rgba(157, 195, 211, .13);
+      }
+      .pxl-ref__zh {
+        display: block;
+        font-size: 13.5px;
+        line-height: 1.35;
+        font-weight: 650;
+        color: #F4F8F9;
+      }
+      .pxl-ref__id {
+        display: block;
+        margin-top: 4px;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 8.5px;
+        line-height: 1.4;
+        letter-spacing: .02em;
+        color: var(--pxl-faint);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .pxl-ref__go {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: rgba(8, 13, 18, .82);
+        border: 1px solid rgba(244, 248, 249, .38);
+        color: #F4F8F9;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 11px;
+        backdrop-filter: blur(4px);
+      }
+      .pxl-ref-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px solid var(--pxl-line);
+      }
+      .pxl-ref-foot .pxl-fine { max-width: 680px; margin: 0; }
+      .pxl-ref-foot .btn { flex: 0 0 auto; }
+
+      /* Research log on paper */
+      .pxl-paper {
+        background: #E9EAE7;
+        color: #142E47;
+      }
+      .pxl-paper .pxl-kicker { color: #496576; }
+      .pxl-paper h2 { color: #142E47; }
+      .pxl-paper h2 span { color: #A85F00; }
+      .pxl-paper .pxl-lead { color: rgba(20, 46, 71, .68); }
+      .pxl-attempts {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 14px;
+        margin-top: 32px;
+      }
+      .pxl-attempt {
+        background: #F4F7F7;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 6px 14px rgba(20, 46, 71, .09), inset -1px -1px 0 rgba(255, 255, 255, .85);
+        display: flex;
+        flex-direction: column;
+      }
+      .pxl-attempt img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        image-rendering: pixelated;
+        display: block;
+        border-bottom: 1px solid rgba(20, 46, 71, .08);
+      }
+      .pxl-attempt__body { padding: 18px 18px 20px; }
+      .pxl-attempt__tag {
+        display: inline-block;
+        margin-bottom: 12px;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 9px;
+        letter-spacing: .18em;
+        color: #A85F00;
+      }
+      .pxl-attempt h3 { color: #142E47; font-size: 17px; margin-bottom: 6px; }
+      .pxl-attempt p { margin: 0; font-size: 13px; line-height: 1.65; color: rgba(20, 46, 71, .68); text-wrap: pretty; }
+      .pxl-attempt--text {
+        background: transparent;
+        border: 1px dashed rgba(20, 46, 71, .28);
+        box-shadow: none;
+      }
+      .pxl-attempt--text .pxl-attempt__body { padding: 24px 22px; }
+      .pxl-attempt--text .pxl-attempt__tag { color: #496576; }
+      .pxl-attempt--text h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 27px; font-weight: 500; line-height: 1.05; }
+      .pxl-next {
+        display: grid;
+        grid-template-columns: 1.1fr .9fr;
+        gap: 40px;
+        align-items: start;
+        margin-top: 44px;
+        padding-top: 34px;
+        border-top: 1px solid rgba(20, 46, 71, .14);
+      }
+      .pxl-next h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(28px, 3.4vw, 42px);
+        font-weight: 500;
+        line-height: 1.05;
+        color: #142E47;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .pxl-next ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: pxl-next;
+      }
+      .pxl-next li {
+        counter-increment: pxl-next;
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(20, 46, 71, .12);
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: rgba(20, 46, 71, .72);
+      }
+      .pxl-next li:before {
+        content: counter(pxl-next, decimal-leading-zero);
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 9px;
+        letter-spacing: .12em;
+        color: #A85F00;
+        padding-top: 3px;
+      }
+
+      /* Reveal */
+      .pxl-reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.215, .61, .355, 1); }
+      .pxl-reveal.is-in { opacity: 1; transform: none; }
+
+      @media (max-width: 980px) {
+        .pxl-hero { min-height: 84vh; }
+        .pxl-hero__inner { padding: 110px 20px 48px; }
+        .pxl-hud { display: none; }
+        .pxl-section { padding: 76px 20px; }
+        .pxl-split { grid-template-columns: 1fr; gap: 24px; }
+        .pxl-split__copy { max-width: 620px; }
+        .pxl-notes { grid-template-columns: 1fr 1fr; }
+        .pxl-params { grid-template-columns: repeat(3, 1fr); }
+        .pxl-attempts { grid-template-columns: 1fr 1fr; }
+        .pxl-refs { grid-template-columns: repeat(3, 1fr); }
+        .pxl-next { grid-template-columns: 1fr; gap: 20px; }
+      }
+      @media (max-width: 720px) {
+        .pxl-grid { grid-template-columns: 1fr; }
+        .pxl-card__cap { display: block; }
+        .pxl-card__desc { display: block; margin-top: 4px; text-align: left; }
+        .pxl-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+        .pxl-stats div { border-right: 0; margin-right: 0; padding: 12px 0 0; border-top: 1px solid rgba(230, 238, 242, .10); }
+        .pxl-stats div:nth-child(-n+2) { border-top: 0; }
+        .pxl-notes { grid-template-columns: 1fr; }
+        .pxl-note { min-height: 0; }
+        .pxl-params { grid-template-columns: 1fr 1fr; }
+        .pxl-attempts { grid-template-columns: 1fr; }
+        .pxl-refs { grid-template-columns: 1fr 1fr; }
+        .pxl-compare { aspect-ratio: 4 / 3; }
+        .pxl-compare__label { font-size: 8px; bottom: 10px; }
+        .pxl-compare__label--l { left: 10px; }
+        .pxl-compare__label--r { right: 10px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pxl-hero__img { animation: none; }
+        .pxl-dot { animation: none; }
+        .pxl-reveal { opacity: 1; transform: none; transition: none; }
+        .pxl-card__img { transition: none; }
+      }
+    </style>
+  </head>
+  <body class="pxl-page">
+    <nav class="site-nav">
+      <a class="site-nav__brand" href="index.html"><img class="site-nav__logo" src="assets/brand/nestir-wordmark.svg" alt="NESTIR" width="100" height="25" /></a>
+      <div class="site-nav__links" id="siteNavLinks">
+        <a class="site-nav__link" href="index.html">Home</a>
+        <a class="site-nav__link" href="scenes.html">世界場景</a>
+        <a class="site-nav__link" href="story.html">Story</a>
+        <a class="site-nav__link" href="source.html">Source Share</a>
+        <a class="site-nav__link" href="skills.html">AI 技能</a>
+        <a class="site-nav__link" href="myroom.html">My Room</a>
+        <a class="site-nav__link" href="printshop.html">3D Print Shop</a>
+        <a class="site-nav__link" href="mobile-homes.html">流動住所</a>
+        <a class="site-nav__link" href="wealth.html">全智言</a>
+        <a class="site-nav__link" href="words.html">Words</a>
+        <a class="site-nav__link site-nav__link--acct" href="account.html">帳戶</a>
+      </div>
+      <button class="site-nav__toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="siteNavLinks">☰</button>
+    </nav>
+
+    <main>
+      <section class="pxl-hero" aria-labelledby="pxl-title">
+        <img class="pxl-hero__img" src="assets/pixel-lab/grade-living-night.webp" alt="衞星城市室內夜景：圓角大窗、城市燈光、沙發與控制台，以像素電影感處理" width="1680" height="939" fetchpriority="high" />
+        <canvas class="pxl-grain" aria-hidden="true"></canvas>
+        <div class="pxl-hero__scrim" aria-hidden="true"></div>
+        <div class="pxl-hero__inner">
+          <div class="pxl-hero__copy">
+            <p class="pxl-kicker"><span class="pxl-dot"></span>NESTIR PIXEL LAB / STUDY 01</p>
+            <h1 id="pxl-title">衞星城市<span>像素電影感</span></h1>
+            <p class="pxl-lede">六個室內角度，同一套 cfenghub《RSA-2048》語言：低解像度、Bayer dither、菲林顆粒、慢速鏡頭呼吸。呢頁係嘗試紀錄，亦係我哋對「衞星城市生活」嘅視覺筆記。</p>
+            <div class="pxl-actions">
+              <a class="btn btn--amber" href="#plates">睇六個角度</a>
+              <a class="btn btn--ghost" href="#notes">效果拆解</a>
+            </div>
+            <dl class="pxl-stats">
+              <div><dt>Angles</dt><dd>6 個角度</dd></div>
+              <div><dt>Source</dt><dd>560 → 384 px</dd></div>
+              <div><dt>Palette</dt><dd>48 colours</dd></div>
+              <div><dt>Study</dt><dd>2026.12</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="pxl-hud" aria-hidden="true">
+          <div class="pxl-hud__row"><span class="pxl-hud__rec">● REC</span><b id="pxl-frame">FRAME 0001</b></div>
+          <div class="pxl-hud__row"><span>384 px</span><span>48 COL</span></div>
+          <div class="pxl-hud__row"><span>BAYER 4×4</span><span>GRAIN 1.6</span></div>
+        </div>
+      </section>
+
+      <section class="pxl-section" id="plates">
+        <div class="pxl-section__inner">
+          <div class="pxl-section__head pxl-reveal">
+            <p class="pxl-kicker">01 / SIX PLATES</p>
+            <h2>六個角度，<span>同一種光</span></h2>
+            <p class="pxl-lead">全部由你提供嘅衞星城市室內圖出發。構圖、傢俬、窗外城市都保留；只換渲染語言。每張卡都可以切換「原圖 / 電影感」，睇清楚分別。</p>
+          </div>
+
+          <div class="pxl-plates">
+            <figure class="pxl-card pxl-card--full pxl-reveal" data-card>
+              <div class="pxl-card__media">
+                <img class="pxl-card__img pxl-card__img--grade" src="assets/pixel-lab/grade-living-night.webp" alt="客廳夜景，電影感版本" width="1680" height="939" loading="lazy" />
+                <img class="pxl-card__img pxl-card__img--src" src="assets/pixel-lab/src-living-night.webp" alt="" width="1680" height="939" loading="lazy" aria-hidden="true" />
+                <span class="pxl-card__index">01 / LIVING · NIGHT</span>
+                <button class="pxl-card__toggle" type="button" aria-pressed="false">原圖</button>
+              </div>
+              <figcaption class="pxl-card__cap">
+                <span class="pxl-card__title">客廳・夜</span>
+                <span class="pxl-card__desc">城市熄燈之後，室內仍然亮住。呢個角度係全組嘅 hero。</span>
+              </figcaption>
+            </figure>
+
+            <div class="pxl-grid">
+              <figure class="pxl-card pxl-reveal" data-card>
+                <div class="pxl-card__media">
+                  <img class="pxl-card__img pxl-card__img--grade" src="assets/pixel-lab/grade-living-day.webp" alt="客廳日景，電影感版本" width="1680" height="960" loading="lazy" />
+                  <img class="pxl-card__img pxl-card__img--src" src="assets/pixel-lab/src-living-day.webp" alt="" width="1680" height="939" loading="lazy" aria-hidden="true" />
+                  <span class="pxl-card__index">02 / LIVING · DAY</span>
+                  <button class="pxl-card__toggle" type="button" aria-pressed="false">原圖</button>
+                </div>
+                <figcaption class="pxl-card__cap">
+                  <span class="pxl-card__title">客廳・日</span>
+                  <span class="pxl-card__desc">同一個窗口，日光把城市洗白。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="pxl-card pxl-reveal" data-card>
+                <div class="pxl-card__media">
+                  <img class="pxl-card__img pxl-card__img--grade" src="assets/pixel-lab/grade-kitchen.webp" alt="廚房，電影感版本" width="1680" height="960" loading="lazy" />
+                  <img class="pxl-card__img pxl-card__img--src" src="assets/pixel-lab/src-kitchen.webp" alt="" width="1680" height="939" loading="lazy" aria-hidden="true" />
+                  <span class="pxl-card__index">03 / KITCHEN</span>
+                  <button class="pxl-card__toggle" type="button" aria-pressed="false">原圖</button>
+                </div>
+                <figcaption class="pxl-card__cap">
+                  <span class="pxl-card__title">廚房</span>
+                  <span class="pxl-card__desc">一個人食飯，都要有風景。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="pxl-card pxl-reveal" data-card>
+                <div class="pxl-card__media">
+                  <img class="pxl-card__img pxl-card__img--grade" src="assets/pixel-lab/grade-bedroom.webp" alt="睡房，電影感版本" width="1680" height="960" loading="lazy" />
+                  <img class="pxl-card__img pxl-card__img--src" src="assets/pixel-lab/src-bedroom.webp" alt="" width="1680" height="939" loading="lazy" aria-hidden="true" />
+                  <span class="pxl-card__index">04 / BEDROOM</span>
+                  <button class="pxl-card__toggle" type="button" aria-pressed="false">原圖</button>
+                </div>
+                <figcaption class="pxl-card__cap">
+                  <span class="pxl-card__title">睡房</span>
+                  <span class="pxl-card__desc">睡喺城市上方，聲音留喺窗外。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="pxl-card pxl-reveal" data-card>
+                <div class="pxl-card__media">
+                  <img class="pxl-card__img pxl-card__img--grade" src="assets/pixel-lab/grade-green-wall.webp" alt="植物牆，電影感版本" width="1680" height="960" loading="lazy" />
+                  <img class="pxl-card__img pxl-card__img--src" src="assets/pixel-lab/src-green-wall.webp" alt="" width="1680" height="939" loading="lazy" aria-hidden="true" />
+                  <span class="pxl-card__index">05 / GREEN WALL</span>
+                  <button class="pxl-card__toggle" type="button" aria-pressed="false">原圖</button>
+                </div>
+                <figcaption class="pxl-card__cap">
+                  <span class="pxl-card__title">植物牆</span>
+                  <span class="pxl-card__desc">喺金屬同混凝土之間，養活一排綠。</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="pxl-split">
+              <figure class="pxl-card pxl-card--portrait pxl-reveal" data-card>
+                <div class="pxl-card__media">
+                  <img class="pxl-card__img pxl-card__img--grade" src="assets/pixel-lab/grade-window.webp" alt="窗台人物，電影感版本" width="1227" height="1680" loading="lazy" />
+                  <img class="pxl-card__img pxl-card__img--src" src="assets/pixel-lab/src-window.webp" alt="" width="1227" height="1680" loading="lazy" aria-hidden="true" />
+                  <span class="pxl-card__index">06 / WINDOW</span>
+                  <button class="pxl-card__toggle" type="button" aria-pressed="false">原圖</button>
+                </div>
+                <figcaption class="pxl-card__cap">
+                  <span class="pxl-card__title">窗台・人物</span>
+                  <span class="pxl-card__desc">望住個城市，唔急住講嘢。</span>
+                </figcaption>
+              </figure>
+              <div class="pxl-split__copy pxl-reveal">
+                <p class="pxl-kicker pxl-kicker--dim">06 / THE HUMAN ANCHOR</p>
+                <h3>一個人物，<br />一個窗口</h3>
+                <p>參考片最厲害嘅唔係像素有幾粗，而係畫面入面有一個人。個城市好大，間房好細，人物只係一個背影 —— 但成個故事就係由呢個背影開始。</p>
+                <p>所以呢組圖入面，窗台孕婦唔係配角。佢係我哋做「衞星城市」系列時，最想保留嘅情緒：一個人望住個城市，知道自己喺邊。</p>
+                <ul class="pxl-list">
+                  <li><b>構圖</b><span>人物置中偏左，窗口做框</span></li>
+                  <li><b>光</b><span>逆光、地板長影、城市過曝</span></li>
+                  <li><b>像素</b><span>560px 原稿，96 色</span></li>
+                  <li><b>電影感</b><span>局部 bloom、vignette、grain</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pxl-section" id="compare" style="padding-top:20px">
+        <div class="pxl-section__inner">
+          <div class="pxl-section__head pxl-reveal">
+            <p class="pxl-kicker">02 / BEFORE · AFTER</p>
+            <h2>同一張圖，<span>只換一層光</span></h2>
+            <p class="pxl-lead">左邊係你原本嘅 560px / 96 色版本，右邊係電影感 grade。構圖、人物、傢俬、窗外城市完全冇改；只加對比、局部 bloom、vignette 同極細 grain。</p>
+          </div>
+          <div class="pxl-compare-wrap pxl-reveal">
+            <div class="pxl-compare" data-compare style="--pos:52%">
+              <img src="assets/pixel-lab/src-living-night.webp" alt="客廳夜景原圖" width="1680" height="939" loading="lazy" />
+              <div class="pxl-compare__clip">
+                <img src="assets/pixel-lab/grade-living-night.webp" alt="客廳夜景電影感版本" width="1680" height="939" loading="lazy" />
+              </div>
+              <div class="pxl-compare__line" aria-hidden="true"></div>
+              <span class="pxl-compare__label pxl-compare__label--l">原圖 / 560px</span>
+              <span class="pxl-compare__label pxl-compare__label--r">電影感 / GRADE</span>
+              <input type="range" min="0" max="100" value="52" aria-label="比較原圖同電影感版本" />
+            </div>
+            <p class="pxl-fine">拖動分界線。呢個比較係同一張圖、同一個裁切，冇用 AI 重繪，所以構圖唔會漂移。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pxl-section" id="notes">
+        <div class="pxl-section__inner">
+          <div class="pxl-section__head pxl-reveal">
+            <p class="pxl-kicker">03 / DECONSTRUCT</p>
+            <h2>效果，拆成<span>六層</span></h2>
+            <p class="pxl-lead">參考片係 Astra 6.2 + Three.js + 3DGS 嘅實時渲染，真正嘅難度喺 3D 同實時。呢頁先做靜態版本：保留你嘅構圖，將像素電影語言拆成六個可調參數。</p>
+          </div>
+          <div class="pxl-notes pxl-reveal">
+            <article class="pxl-note"><span class="pxl-note__n">01 / RESOLUTION</span><h3>低解像度</h3><p>先喺 384 像素寬決定每一粒像素，再用 nearest-neighbour 放大。唔係把大圖模糊，而係由細尺寸開始畫。</p></article>
+            <article class="pxl-note"><span class="pxl-note__n">02 / PALETTE</span><h3>48 色</h3><p>由原圖抽取 48 色，保留暖木、冷金屬、霓虹藍同城市暖光。色少，但每一格都要有用。</p></article>
+            <article class="pxl-note"><span class="pxl-note__n">03 / DITHER</span><h3>Bayer 4×4</h3><p>gradient 用 ordered dither，唔用隨機 noise。規律嘅棋盤點，令天空、金屬同暗位有層次，但唔會變雪花。</p></article>
+            <article class="pxl-note"><span class="pxl-note__n">04 / BLOOM</span><h3>局部光暈</h3><p>只喺窗、燈、城市光源附近加 bloom。光暈要跟光源走，唔係全畫面加一層霧。</p></article>
+            <article class="pxl-note"><span class="pxl-note__n">05 / GRAIN</span><h3>菲林顆粒</h3><p>全畫面加極細 grain，令數碼像素唔會太乾淨。grain 要細過一粒邏輯像素，先會有菲林感。</p></article>
+            <article class="pxl-note"><span class="pxl-note__n">06 / VIGNETTE</span><h3>壓暗四角</h3><p>四角慢慢壓暗，將視線推返去窗口同人物。唔好壓到黑，保留房間邊緣嘅細節。</p></article>
+          </div>
+          <div class="pxl-params pxl-reveal" aria-label="電影感參數">
+            <div><span>Resolution</span><b>384 px wide</b></div>
+            <div><span>Palette</span><b>48 colours</b></div>
+            <div><span>Dither</span><b>Bayer 4×4 · 12</b></div>
+            <div><span>Bloom</span><b>212 · r14 · 16%</b></div>
+            <div><span>Grain</span><b>σ 1.6 px</b></div>
+            <div><span>Vignette</span><b>10%</b></div>
+          </div>
+          <p class="pxl-fine">註：以上係靜態圖嘅參數；網頁版嘅 grain 係即時 canvas 動畫，所以睇落會有輕微呼吸。真正 3DGS 版本嘅相機移動、景深同實時光影，係下一步。</p>
+        </div>
+      </section>
+
+      <section class="pxl-section" id="reference">
+        <div class="pxl-section__inner">
+          <div class="pxl-section__head pxl-reveal">
+            <p class="pxl-kicker">05 / 3D REFERENCE</p>
+            <h2>外型參考，<span>唔係裝飾</span></h2>
+            <p class="pxl-lead">由 Nvidia SimReady 2,919 件入面，揀咗 12 件外型清晰、同衞星城市室內／工業區有關嘅資產。全部 USD 格式，CC BY 4.0；撳卡去 Hugging Face 睇原檔。我哋唔重複托管 3D 檔，只留低外型參考。</p>
+          </div>
+          <div class="pxl-refs pxl-reveal">
+            <a class="pxl-ref" href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/furniture_couch_a01" target="_blank" rel="noopener">
+              <span class="pxl-ref__thumb"><img src="assets/pixel-lab/simready/furniture_couch_a01.webp" alt="深色雙座梳化 3D 外型" width="512" height="512" loading="lazy" /></span>
+              <span class="pxl-ref__body"><span class="pxl-ref__zh">梳化</span><span class="pxl-ref__id">furniture_couch_a01</span></span>
+              <span class="pxl-ref__go" aria-hidden="true">↗</span>
+            </a>
+            <a class="pxl-ref" href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/furniture_coffeeTable_a01" target="_blank" rel="noopener">
+              <span class="pxl-ref__thumb"><img src="assets/pixel-lab/simready/furniture_coffeeTable_a01.webp" alt="木面茶几 3D 外型" width="512" height="512" loading="lazy" /></span>
+              <span class="pxl-ref__body"><span class="pxl-ref__zh">茶几</span><span class="pxl-ref__id">furniture_coffeeTable_a01</span></span>
+              <span class="pxl-ref__go" aria-hidden="true">↗</span>
+            </a>
+            <a class="pxl-ref" href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/chair_office_amf_black_a01" target="_blank" rel="noopener">
+              <span class="pxl-ref__thumb"><img src="assets/pixel-lab/simready/chair_office_amf_black_a01.webp" alt="黑色辦公椅 3D 外型" width="512" height="512" loading="lazy" /></span>
+              <span class="pxl-ref__body"><span class="pxl-ref__zh">辦公椅</span><span class="pxl-ref__id">chair_office_amf_black_a01</span></span>
+              <span class="pxl-ref__go" aria-hidden="true">↗</span>
+            </a>
+            <a class="pxl-ref" href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/desk_a01" target="_blank" rel="noopener">
+              <span class="pxl-ref__thumb"><img src="assets/pixel-lab/simready/desk_a01.webp" alt="白色工作枱 3D 外型" width="512" height="512" loading="lazy" /></span>
+              <span class="pxl-ref__body"><span class="pxl-ref__zh">工作枱</span><span class="pxl-ref__id">desk_a01</span></span>
+              <span class="pxl-ref__go" aria-hidden="true">↗</span>
+            </a>
+            <a class="pxl-ref" href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/appliance_refrigerator_twoDoor_a01" target="_blank" rel="noopener">
+              <span class="pxl-ref__thumb"><img src="assets/pixel-lab/simready/appliance_refrigerator_twoDoor_a01.webp" alt="雙門雪櫃 3D 外型" width="512" height="512" loading="lazy" /></span>
+              <span class="pxl-ref__body"><span class="pxl-ref__zh">雙門雪櫃</span><span class="pxl-ref__id">appliance_refrigerator_twoDoor_a01</span></span>
+              <span class="pxl-ref__go" aria-hidden="true">↗</span>
+            </a>
+            <a class="pxl-ref" href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/blinds_window_2m_open_a01" target="_blank" rel="noopener">
+              <span class="pxl-ref__thumb"><img src="assets/pixel-lab/simready/blinds_window_2m_open_a01.webp" alt="兩米窗簾 3D 外型" width="512" height="512" loading="lazy" /></span>
+              <span class="pxl-ref__body"><span class="pxl-ref__zh">窗簾</span><span class="pxl-ref__id">blinds_window_2m_open_a01</span></span>
+              <span class="pxl-ref__go" aria-hidden="true">↗</span>
+            </a>
+            <a class="pxl-ref" href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/computer_monitor_office_a01" target="_blank" rel="noopener">
+              <span class="pxl-ref__thumb"><img src="assets/pixel-lab/simready/computer_monitor_office_a01.webp" alt="辦公室螢幕 3D 外型" width="512" height="512" loading="lazy" /></span>
+              <span class="pxl-ref__body"><span class="pxl-ref__zh">螢幕</span><span class="pxl-ref__id">computer_monitor_office_a01</span></span>
+              <span class="pxl-ref__go" aria-hidden="true">↗</span>
+            </a>
+            <a class="pxl-ref" href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/ladder_step_aluminium_a06" target="_blank" rel="noopener">
+              <span class="pxl-ref__thumb"><img src="assets/pixel-lab/simready/ladder_step_aluminium_a06.webp" alt="鋁製摺梯 3D 外型" width="512" height="512" loading="lazy" /></span>
+              <span class="pxl-ref__body"><span class="pxl-ref__zh">鋁梯</span><span class="pxl-ref__id">ladder_step_aluminium_a06</span></span>
+              <span class="pxl-ref__go" aria-hidden="true">↗</span>
+            </a>
+            <a class="pxl-ref" href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/vehicle_forklift_orange_a01" target="_blank" rel="noopener">
+              <span class="pxl-ref__thumb"><img src="assets/pixel-lab/simready/vehicle_forklift_orange_a01.webp" alt="橙色叉車 3D 外型" width="512" height="512" loading="lazy" /></span>
+              <span class="pxl-ref__body"><span class="pxl-ref__zh">叉車</span><span class="pxl-ref__id">vehicle_forklift_orange_a01</span></span>
+              <span class="pxl-ref__go" aria-hidden="true">↗</span>
+            </a>
+            <a class="pxl-ref" href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/container_black_c04" target="_blank" rel="noopener">
+              <span class="pxl-ref__thumb"><img src="assets/pixel-lab/simready/container_black_c04.webp" alt="黑色貨櫃 3D 外型" width="512" height="512" loading="lazy" /></span>
+              <span class="pxl-ref__body"><span class="pxl-ref__zh">貨櫃</span><span class="pxl-ref__id">container_black_c04</span></span>
+              <span class="pxl-ref__go" aria-hidden="true">↗</span>
+            </a>
+            <a class="pxl-ref" href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/sign_floor_movable_a01" target="_blank" rel="noopener">
+              <span class="pxl-ref__thumb"><img src="assets/pixel-lab/simready/sign_floor_movable_a01.webp" alt="流動警告指示牌 3D 外型" width="512" height="512" loading="lazy" /></span>
+              <span class="pxl-ref__body"><span class="pxl-ref__zh">流動指示牌</span><span class="pxl-ref__id">sign_floor_movable_a01</span></span>
+              <span class="pxl-ref__go" aria-hidden="true">↗</span>
+            </a>
+            <a class="pxl-ref" href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/modular_warehouse_h10m_center_a01" target="_blank" rel="noopener">
+              <span class="pxl-ref__thumb"><img src="assets/pixel-lab/simready/modular_warehouse_h10m_center_a01.webp" alt="模組倉庫 3D 外型" width="512" height="512" loading="lazy" /></span>
+              <span class="pxl-ref__body"><span class="pxl-ref__zh">模組倉庫</span><span class="pxl-ref__id">modular_warehouse_h10m_center_a01</span></span>
+              <span class="pxl-ref__go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="pxl-ref-foot pxl-reveal">
+            <p class="pxl-fine">NVIDIA SimReady · CC BY 4.0 · USD。比例只供外型參考，落場前要對實際尺寸。完整 2,919 件目錄由 <a href="https://ccconan.github.io/simready-index/" target="_blank" rel="noopener">SimReady 資產目錄</a> 提供。</p>
+            <a class="btn btn--ghost" href="https://ccconan.github.io/simready-index/" target="_blank" rel="noopener">睇全部 2,919 件 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pxl-section pxl-paper" id="attempts">
+        <div class="pxl-section__inner">
+          <div class="pxl-section__head pxl-reveal">
+            <p class="pxl-kicker">04 / RESEARCH LOG</p>
+            <h2>試過嘅版本，<span>同未做嘅版本</span></h2>
+            <p class="pxl-lead">唔係每次嘗試都要出街。呢度照實記錄三個方向：保留原稿、壓到更粗、同真正 3D。畀你睇到取捨。</p>
+          </div>
+          <div class="pxl-attempts">
+            <article class="pxl-attempt pxl-reveal">
+              <img src="assets/pixel-lab/src-living-night.webp" alt="原始 560px 版本" loading="lazy" />
+              <div class="pxl-attempt__body">
+                <span class="pxl-attempt__tag">A / ADOPTED</span>
+                <h3>原始 560px</h3>
+                <p>你提供嘅版本，96 色，細節最多。構圖、城市燈光同室內雜物都保留得最好，所以網頁主線用呢個。</p>
+              </div>
+            </article>
+            <article class="pxl-attempt pxl-reveal">
+              <img src="assets/pixel-lab/px-living-night.webp" alt="384px demake 版本" loading="lazy" />
+              <div class="pxl-attempt__body">
+                <span class="pxl-attempt__tag">B / NOT ADOPTED</span>
+                <h3>384px demake</h3>
+                <p>壓到 384 × 215、48 色再加 Bayer dither。像素密度更接近參考片，但城市細節同控制台文字流失，暫時唔做主線。</p>
+              </div>
+            </article>
+            <article class="pxl-attempt pxl-attempt--text pxl-reveal">
+              <div class="pxl-attempt__body">
+                <span class="pxl-attempt__tag">C / NEXT</span>
+                <h3>3DGS<br />實時箱庭</h3>
+                <p>真正嘅《RSA-2048》係 3DGS 實時渲染，可以自由移動相機。下一步要為場景估 depth、做 2.5D parallax，或者直接建一個等角 3D 箱庭。</p>
+              </div>
+            </article>
+          </div>
+          <div class="pxl-next pxl-reveal">
+            <h3>下一步，<br />想試三樣嘢。</h3>
+            <ol>
+              <li>用 depth map 做 2.5D 相機移動，令靜態圖有空氣感。</li>
+              <li>加雨、霧、窗面反光同城市燈光閃爍，令畫面有時間感。</li>
+              <li>建一個等角 3D 箱庭，將六個角度變成一個可以漫遊嘅衞星城市單位。</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="site-footer__brand">NESTIR</span>
+      <span class="site-footer__copy">© 2024 by <b>Astro Journey to Satellite</b>. 一個安放身心、仍保有人類溫度的空間。</span>
+      <a class="site-footer__home" href="mailto:support@studionestir.com">✉ support@studionestir.com</a>
+      <a class="site-footer__home" href="index.html">⌂ HOME</a>
+    </footer>
+
+    <script src="src/nav.js" defer></script>
+    <script>
+      (() => {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* Film grain: tiny canvas, nearest-neighbour upscaled by CSS. */
+        const canvas = document.querySelector(".pxl-grain");
+        if (canvas) {
+          const ctx = canvas.getContext("2d", { alpha: true });
+          const W = 180, H = 100;
+          canvas.width = W;
+          canvas.height = H;
+          const image = ctx.createImageData(W, H);
+          let last = 0;
+          const draw = (now) => {
+            if (!reduce && now - last < 90) {
+              requestAnimationFrame(draw);
+              return;
+            }
+            last = now;
+            const data = image.data;
+            for (let i = 0; i < data.length; i += 4) {
+              const v = Math.random() * 255;
+              data[i] = v;
+              data[i + 1] = v;
+              data[i + 2] = v;
+              data[i + 3] = 255;
+            }
+            ctx.putImageData(image, 0, 0);
+            if (!reduce) requestAnimationFrame(draw);
+          };
+          requestAnimationFrame(draw);
+        }
+
+        /* HUD frame counter. */
+        const frame = document.getElementById("pxl-frame");
+        if (frame && !reduce) {
+          let n = 1;
+          setInterval(() => {
+            n += 1;
+            frame.textContent = "FRAME " + String(n).padStart(4, "0");
+          }, 1000);
+        }
+
+        /* Card toggles. */
+        document.querySelectorAll("[data-card]").forEach((card) => {
+          const button = card.querySelector(".pxl-card__toggle");
+          if (!button) return;
+          button.addEventListener("click", () => {
+            const showingSource = card.classList.toggle("is-src");
+            button.setAttribute("aria-pressed", String(showingSource));
+            button.textContent = showingSource ? "電影感" : "原圖";
+          });
+        });
+
+        /* Before / after slider. */
+        document.querySelectorAll("[data-compare]").forEach((compare) => {
+          const range = compare.querySelector('input[type="range"]');
+          if (!range) return;
+          const set = () => compare.style.setProperty("--pos", range.value + "%");
+          range.addEventListener("input", set);
+          set();
+        });
+
+        /* Scroll reveal. */
+        const items = document.querySelectorAll(".pxl-reveal");
+        if (!("IntersectionObserver" in window) || reduce) {
+          items.forEach((el) => el.classList.add("is-in"));
+          return;
+        }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        items.forEach((el) => io.observe(el));
+      })();
+    </script>
+  </body>
+</html>
