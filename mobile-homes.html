@@ -36,7 +36,7 @@
       .mh-hero { position: relative; overflow: hidden; background: #0E2233; color: #EAF1F4; min-height: min(80vh, 780px); display: grid; align-items: center; }
       .mh-hero__grid { position: absolute; inset: -10%; background-image: linear-gradient(rgba(143,180,201,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(143,180,201,.10) 1px, transparent 1px); background-size: 64px 64px; will-change: transform; }
       .mh-hero__glow { position: absolute; right: -10%; top: 8%; width: 62vw; height: 62vw; max-width: 820px; max-height: 820px; background: radial-gradient(circle at 50% 50%, rgba(204,122,0,.22), rgba(73,101,118,.10) 45%, transparent 68%); filter: blur(10px); }
-      .mh-hero__inner { position: relative; z-index: 2; width: 100%; max-width: 1180px; margin: 0 auto; padding: 84px 24px 70px; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 30px; align-items: center; }
+      .mh-hero__inner { position: relative; z-index: 2; width: 100%; max-width: 1180px; margin: 0 auto; padding: 84px 24px 70px; display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.15fr); gap: 30px; align-items: center; }
       .mh-eyebrow { font-size: 11.5px; letter-spacing: .28em; text-transform: uppercase; color: #9EC0D2; margin: 0 0 22px; }
       .mh-hero h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(44px, 7vw, 84px); line-height: .98; letter-spacing: -.015em; margin: 0 0 24px; }
       .mh-hero h1 em { font-style: normal; color: #E9B36A; }
@@ -47,7 +47,7 @@
       .mh-hero .btn--ghost { background: transparent; color: #EAF1F4; border-color: rgba(234,241,244,.34); }
       .mh-hero__meta { margin-top: 34px; display: flex; gap: 20px; flex-wrap: wrap; font-size: 12px; letter-spacing: .12em; color: rgba(234,241,244,.5); text-transform: uppercase; }
       .mh-hero__photo { position: relative; margin: 0 -30px 0 0; border-radius: 18px; overflow: hidden; box-shadow: 0 34px 90px rgba(0,0,0,.45); }
-      .mh-hero__photo img { display: block; width: 100%; height: clamp(380px, 44vw, 500px); object-fit: cover; }
+      .mh-hero__photo img { display: block; width: 100%; height: clamp(340px, 27vw, 400px); object-fit: cover; object-position: 50% 50%; }
       .mh-hero__photo:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,34,51,0) 52%, rgba(14,34,51,.62)); pointer-events: none; }
       .mh-hero__photo figcaption { position: absolute; left: 20px; right: 20px; bottom: 16px; z-index: 1; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(234,241,244,.78); }
       .mh-hero__scroll { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 10.5px; letter-spacing: .3em; color: rgba(234,241,244,.45); text-transform: uppercase; }
@@ -149,9 +149,9 @@
       .mh-callout { margin-top: 24px; padding: 20px 22px; border-radius: 18px; background: rgba(204,122,0,.10); border: 1px solid rgba(204,122,0,.22); font-size: 14px; line-height: 1.65; color: rgba(20,46,71,.78); }
       .mh-callout b { color: var(--orange); }
 
-      .mh-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 38px; align-items: start; }
+      .mh-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 38px; align-items: start; }
       .mh-gal { margin: 0; background: var(--surface); border-radius: var(--card-r); overflow: hidden; box-shadow: var(--matte-shadow); }
-      .mh-gal img { display: block; width: 100%; height: auto; object-fit: cover; aspect-ratio: 16 / 11; }
+      .mh-gal img { display: block; width: 100%; height: auto; object-fit: cover; aspect-ratio: 16 / 10; }
       .mh-gal figcaption { padding: 16px 18px 19px; font-size: 13.5px; line-height: 1.62; color: rgba(20,46,71,.66); }
       .mh-gal figcaption b { display: block; margin-bottom: 5px; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
       .mh-gallery + .mh-fine { color: rgba(20,46,71,.55); }
@@ -256,11 +256,11 @@
           <div class="mh-hero__meta"><span>英國 · UK</span><span>香港 · HK</span><span>出口 · Export</span><span>製造 · EB Enterprise</span></div>
         </div>
         <figure class="mh-hero__photo" data-depth="8">
-          <img src="assets/mobile-homes/hero-project-1600.webp"
-               srcset="assets/mobile-homes/hero-project-800.webp 800w, assets/mobile-homes/hero-project-1600.webp 1600w"
+          <img src="assets/mobile-homes/eb-i-shape-exterior-1600.webp"
+               srcset="assets/mobile-homes/eb-i-shape-exterior-800.webp 800w, assets/mobile-homes/eb-i-shape-exterior-1600.webp 1600w"
                sizes="(max-width: 900px) 92vw, 46vw"
-               width="1600" height="900" alt="E-BLUE 廠方流動住宅項目，黃昏時分亮燈的單層模組單位" loading="eager" decoding="async" />
-          <figcaption>廠方 OEM 項目相片 · EB Enterprise 提供</figcaption>
+               width="1600" height="853" alt="EB Enterprise I-Shape 25 平方米單層模組屋，海邊露台外觀" loading="eager" decoding="async" />
+          <figcaption>EB Enterprise 官方產品圖 · I-Shape 25㎡</figcaption>
         </figure>
       </div>
       <div class="mh-hero__scroll" aria-hidden="true">Scroll</div>
@@ -367,26 +367,33 @@
 
     <!-- ================= GALLERY ================= -->
     <section class="mh-section mh-section--tight">
-      <p class="mh-kicker reveal">From factory to site</p>
-      <h2 class="mh-h2 reveal">廠房做好，<br />現場接上。</h2>
-      <p class="mh-lead reveal">相片由 EB Enterprise 提供：廠內完成外殼同內裝，到現場鋼架、吊裝、接駁。我哋用同一組圖紙對廠、對運輸、對現場，唔會交低個箱就算。</p>
+      <p class="mh-kicker reveal">Official product images</p>
+      <h2 class="mh-h2 reveal">廠方官方圖片，<br />睇清每個細節。</h2>
+      <p class="mh-lead reveal">以下三張選自 EB Enterprise 嘅 I-Shape 官方產品頁：外觀、玻璃立面、空間剖面。保留廠方原貌，只做尺寸裁切，冇自行加插圖。</p>
       <div class="mh-gallery">
         <figure class="mh-gal reveal">
-          <img src="assets/mobile-homes/factory-capsule-1448.webp"
-               srcset="assets/mobile-homes/factory-capsule-800.webp 800w, assets/mobile-homes/factory-capsule-1448.webp 1448w"
-               sizes="(max-width: 900px) 92vw, 52vw" width="1448" height="1086"
-               alt="廠房內的白色模組單位，弧形玻璃幕牆及燈帶已完成" loading="lazy" decoding="async" />
-          <figcaption><b>01 · 廠內預製</b>外殼、門窗、燈帶、內裝喺廠房完成，出廠前通電測試，減少現場工序。</figcaption>
+          <img src="assets/mobile-homes/eb-i-shape-solar-1600.webp"
+               srcset="assets/mobile-homes/eb-i-shape-solar-800.webp 800w, assets/mobile-homes/eb-i-shape-solar-1600.webp 1600w"
+               sizes="(max-width: 900px) 92vw, 33vw" width="1600" height="852"
+               alt="EB I-Shape 外觀，深灰金屬外殼、玻璃窗及頂部太陽能板" loading="lazy" decoding="async" />
+          <figcaption><b>01 · 外觀</b>深灰金屬外殼、大面積玻璃、頂部太陽能板；廠方 3D 示意。</figcaption>
         </figure>
         <figure class="mh-gal reveal">
-          <img src="assets/mobile-homes/site-steel-frame-1200.webp"
-               srcset="assets/mobile-homes/site-steel-frame-800.webp 800w, assets/mobile-homes/site-steel-frame-1200.webp 1200w"
-               sizes="(max-width: 900px) 92vw, 38vw" width="1200" height="1200"
-               alt="現場已組裝的鋼框架，等待模組單元吊裝" loading="lazy" decoding="async" />
-          <figcaption><b>02 · 現場鋼架</b>模組單元吊裝前嘅鋼框架狀態；基礎、水平、接駁位要喺吊裝前覆核。</figcaption>
+          <img src="assets/mobile-homes/eb-i-shape-interior-1600.webp"
+               srcset="assets/mobile-homes/eb-i-shape-interior-800.webp 800w, assets/mobile-homes/eb-i-shape-interior-1600.webp 1600w"
+               sizes="(max-width: 900px) 92vw, 33vw" width="1600" height="851"
+               alt="EB I-Shape 玻璃立面，從外望入一房佈局、餐桌及廚房" loading="lazy" decoding="async" />
+          <figcaption><b>02 · 玻璃立面</b>大面積玻璃令內外連成一體；圖中可見睡床、餐桌同控制面板。</figcaption>
+        </figure>
+        <figure class="mh-gal reveal">
+          <img src="assets/mobile-homes/eb-i-shape-cutaway-1600.webp"
+               srcset="assets/mobile-homes/eb-i-shape-cutaway-800.webp 800w, assets/mobile-homes/eb-i-shape-cutaway-1600.webp 1600w"
+               sizes="(max-width: 900px) 92vw, 33vw" width="1600" height="855"
+               alt="EB I-Shape 空間剖面，顯示睡房、客廳、廚房及衛浴分區" loading="lazy" decoding="async" />
+          <figcaption><b>03 · 空間剖面</b>切開外殼睇清分區同走線；實際間隔可按場地同用途調整。</figcaption>
         </figure>
       </div>
-      <p class="mh-fine reveal">相片：EB Enterprise 提供，已授權使用。部分為廠方 OEM／客戶項目，未必與上述型號完全相同；實際交付尺寸、配置以合約圖紙為準。</p>
+      <p class="mh-fine reveal">圖片：EB Enterprise 官方網站 I-Shape 產品頁（已授權使用）。3D 渲染示意，實際交付尺寸、配置以合約圖紙為準。</p>
     </section>
 
     <!-- ================= SCENES ================= -->
