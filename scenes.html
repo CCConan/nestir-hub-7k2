@@ -45,6 +45,15 @@
       .prog th,.prog td{text-align:left;padding:9px 10px;border-bottom:1px solid #D7DCDD}
       .prog th{color:#496576;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
       .seq{margin-top:18px;font-size:14px;line-height:1.8;color:#142E47}
+      .pxl-teaser{display:grid;grid-template-columns:.9fr 1.1fr;background:#0E2233;border-radius:26px;overflow:hidden;text-decoration:none;color:#EAF1F4;box-shadow:0 6px 16px #47000000}
+      .pxl-teaser img{width:100%;height:100%;min-height:240px;object-fit:cover;display:block}
+      .pxl-teaser__b{padding:30px 32px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+      .pxl-teaser__k{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#E9B36A;font-weight:700}
+      .pxl-teaser__t{font-size:clamp(24px,3.2vw,34px);line-height:1.15;color:#EAF1F4;text-wrap:balance}
+      .pxl-teaser__d{font-size:14px;line-height:1.7;color:#C9D6DC;text-wrap:pretty}
+      .pxl-teaser__m{font-size:12px;letter-spacing:.06em;color:#8FA6B2}
+      .pxl-teaser__cta{margin-top:6px;font-size:13px;font-weight:700;color:#E9B36A}
+      @media(max-width:720px){.pxl-teaser{grid-template-columns:1fr}.pxl-teaser img{min-height:200px;aspect-ratio:16/9}.pxl-teaser__b{padding:24px}}
     </style>
   </head>
   <body>
@@ -89,6 +98,21 @@
           <a class="sc" href="scene-street.html"><img src="assets/scenes/street.jpg" alt="大街" /><span class="sc__b"><span class="sc__k">3 / 7 · 中繼／交流</span><span class="sc__t">大街 Street</span><span class="sc__d">由家走出去嘅第一條街；EXPLORE：你嘅目標、你嘅停留、你要去邊。</span><span class="sc__s">概念圖 ✅ · 3D ⏳ · 工具按鈕 ⏳</span></span></a>
           <a class="sc" href="scene-cafe.html"><img src="assets/scenes/cafe.jpg" alt="咖啡廳" /><span class="sc__b"><span class="sc__k">4 / 7 · 社交／內容</span><span class="sc__t">咖啡廳 Café</span><span class="sc__d">坐低傾偈嘅地方；RELOAD CAFE（+ STORE）：連住店舖。</span><span class="sc__s">概念圖 ✅ · 3D ⏳</span></span></a>
         </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;padding-bottom:10px">
+      <div class="section__inner">
+        <a class="pxl-teaser" href="pixel-lab.html">
+          <img src="assets/pixel-lab/grade-living-night.webp" alt="像素電影感實驗室：衞星城市客廳夜景" loading="lazy" />
+          <span class="pxl-teaser__b">
+            <span class="pxl-teaser__k">Side Lab · 視覺研究</span>
+            <span class="pxl-teaser__t">像素電影感實驗室</span>
+            <span class="pxl-teaser__d">用六個衞星城市室內角度，拆解 cfenghub《RSA-2048》嘅像素電影語言：低解像度、有限色板、局部光暈。下面仲有一櫃 3D 外型參考。</span>
+            <span class="pxl-teaser__m">六個角度 · 12 件 3D 外型參考</span>
+            <span class="pxl-teaser__cta">入實驗室 →</span>
+          </span>
+        </a>
       </div>
     </section>
 
