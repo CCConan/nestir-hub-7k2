@@ -106,6 +106,7 @@
       '<g class="mh-dim"><text x="' + humanX + '" y="' + (ground - 78) + '" text-anchor="middle">1.8 m</text></g>';
     var svg = '' +
       '<svg viewBox="0 0 640 360" role="img" aria-label="' + m.name + ' 立面示意圖">' +
+      '<text class="mh-stage__tag" x="32" y="30">側立面 · LONG SIDE</text>' +
       '<line class="mh-ground" x1="30" y1="' + ground + '" x2="610" y2="' + ground + '" />' +
       '<g class="mh-house">' +
         '<rect class="mh-body" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" />' +
