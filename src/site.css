@@ -276,3 +276,30 @@ img { max-width: 100%; display: block; }
   .card, .product, .btn, .site-nav__link { transition: none; }
   .btn:active { transform: none; }
 }
+
+/* ---- 手機版導航：漢堡選單 ---- */
+.site-nav__toggle { display: none; }
+
+@media (max-width: 760px) {
+  .site-nav { padding: 10px 16px; gap: 10px; }
+  .site-nav__toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-left: auto; width: 40px; height: 40px; flex: 0 0 40px;
+    border-radius: var(--pill); border: 1px solid rgba(20,46,71,.16);
+    background: var(--surface); color: var(--ink);
+    font-size: 18px; line-height: 1; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  }
+  .site-nav__toggle:active { transform: scale(.94); }
+  .site-nav__links {
+    display: none; position: absolute; left: 12px; right: 12px; top: calc(100% + 8px);
+    flex-direction: column; align-items: stretch; gap: 2px; flex-wrap: nowrap;
+    padding: 10px; border-radius: 20px;
+    background: rgba(244,247,247,.98); box-shadow: var(--matte-shadow);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    max-height: min(70vh, 520px); overflow-y: auto;
+  }
+  .site-nav.is-open .site-nav__links { display: flex; }
+  .site-nav__link { width: 100%; padding: 11px 14px; font-size: 15px; }
+  .site-nav__link--acct { justify-content: space-between; }
+}
