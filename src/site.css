@@ -52,18 +52,10 @@ img { max-width: 100%; display: block; }
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   border-bottom: 1px solid rgba(20,46,71,.08);
 }
-.site-nav__brand {
-  display: flex; align-items: center; gap: 11px; text-decoration: none;
-  font-weight: 750; letter-spacing: .17em; font-size: 15px; color: var(--ink);
-}
-.site-nav__compass {
-  position: relative; display: inline-grid; place-items: center;
-  width: 32px; height: 32px; border: 1.5px solid var(--brand); border-radius: 50%;
-}
-.site-nav__compass:before, .site-nav__compass:after { content: ""; position: absolute; background: var(--brand); }
-.site-nav__compass:before { width: 1px; height: calc(100% + 6px); }
-.site-nav__compass:after { height: 1px; width: calc(100% + 6px); }
-.site-nav__compass i { width: 8px; height: 12px; background: var(--green); clip-path: polygon(50% 0,88% 50%,50% 100%,12% 50%); transform: rotate(26deg); }
+.site-nav__brand { display: flex; align-items: center; text-decoration: none; color: var(--ink); }
+.site-nav__logo { display: block; height: 20px; width: auto; }
+/* 全站禁斜體（Conan 硬規則）：任何 em／i 一律正體 */
+em, i, cite, dfn { font-style: normal; }
 .site-nav__links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .site-nav__link {
   text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 500;
@@ -76,7 +68,7 @@ img { max-width: 100%; display: block; }
 @media (max-width: 1240px) {
   .site-nav { gap: 10px; padding: 12px 14px; }
   .site-nav__link { font-size: 13px; padding: 7px 9px; }
-  .site-nav__brand { font-size: 14px; letter-spacing: .14em; }
+  .site-nav__logo { height: 20px; }
 }
 
 /* ---- 沉浸式英雄：另一個空間（SN 淺色氛圍） ---- */
