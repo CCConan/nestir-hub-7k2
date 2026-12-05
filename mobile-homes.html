@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#E9EAE7" />
+    <title>流動住所 · Mobile Homes — NESTIR</title>
+    <!-- seo:start -->
+    <meta name="description" content="NESTIR 流動住所企劃：由 18㎡ 到 60㎡ 的模組屋，設計、選型、生產、運輸、英國落地協調。附英國 caravan 尺寸定義與規劃注意。" />
+    <link rel="canonical" href="https://world.studionestir.com/mobile-homes.html" />
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NESTIR" />
+    <meta property="og:title" content="流動住所 · Mobile Homes — NESTIR" />
+    <meta property="og:description" content="由 18㎡ 到 60㎡。設計、選型、生產、運輸、落地，我哋同你把圖則變成一個真正住得嘅空間。" />
+    <meta property="og:url" content="https://world.studionestir.com/mobile-homes.html" />
+    <meta property="og:image" content="https://world.studionestir.com/assets/og/og-default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="流動住所 · Mobile Homes — NESTIR" />
+    <meta name="twitter:description" content="由 18㎡ 到 60㎡。設計、選型、生產、運輸、落地。" />
+    <meta name="twitter:image" content="https://world.studionestir.com/assets/og/og-default.png" />
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "10443b43f35b4bc6a87251984fc93068"}'></script>
+    <!-- seo:end -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="src/site.css?v=20261205-3" />
+    <style>
+      /* ---------- 流動住所頁 ---------- */
+      .mh-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--orange); transform: scaleX(0); transform-origin: 0 50%; z-index: 90; }
+
+      .mh-hero { position: relative; overflow: hidden; background: #0E2233; color: #EAF1F4; min-height: min(80vh, 780px); display: grid; align-items: center; }
+      .mh-hero__grid { position: absolute; inset: -10%; background-image: linear-gradient(rgba(143,180,201,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(143,180,201,.10) 1px, transparent 1px); background-size: 64px 64px; will-change: transform; }
+      .mh-hero__glow { position: absolute; right: -10%; top: 8%; width: 62vw; height: 62vw; max-width: 820px; max-height: 820px; background: radial-gradient(circle at 50% 50%, rgba(204,122,0,.22), rgba(73,101,118,.10) 45%, transparent 68%); filter: blur(10px); }
+      .mh-hero__inner { position: relative; z-index: 2; width: 100%; max-width: 1180px; margin: 0 auto; padding: 84px 24px 70px; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 30px; align-items: center; }
+      .mh-eyebrow { font-size: 11.5px; letter-spacing: .28em; text-transform: uppercase; color: #9EC0D2; margin: 0 0 22px; }
+      .mh-hero h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(44px, 7vw, 84px); line-height: .98; letter-spacing: -.015em; margin: 0 0 24px; }
+      .mh-hero h1 em { font-style: italic; color: #E9B36A; }
+      .mh-hero__sub { color: rgba(234,241,244,.74); font-size: clamp(15px, 1.6vw, 17.5px); line-height: 1.65; max-width: 460px; margin: 0 0 30px; }
+      .mh-hero__cta { display: flex; gap: 12px; flex-wrap: wrap; }
+      .mh-hero .btn { background: #EAF1F4; color: #0E2233; }
+      .mh-hero .btn--gold { background: #E9B36A; color: #201913; }
+      .mh-hero .btn--ghost { background: transparent; color: #EAF1F4; border-color: rgba(234,241,244,.34); }
+      .mh-hero__meta { margin-top: 34px; display: flex; gap: 20px; flex-wrap: wrap; font-size: 12px; letter-spacing: .12em; color: rgba(234,241,244,.5); text-transform: uppercase; }
+      .mh-hero__art { position: relative; min-height: 360px; margin-right: -30px; }
+      .mh-hero__art svg { width: 100%; height: auto; overflow: visible; }
+      .mh-hero__art .mh-line { stroke: rgba(196,224,238,.95); stroke-width: 1.5; fill: none; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: mh-draw 2.2s .15s cubic-bezier(.4,0,.2,1) forwards; }
+      .mh-hero__art .mh-face { fill: rgba(180,212,228,.05); stroke: rgba(196,224,238,.55); stroke-width: 1.2; }
+      .mh-hero__art .mh-accent { stroke: #E9B36A; stroke-width: 1.6; fill: none; opacity: .0; animation: mh-fade 1s 1.5s forwards; }
+      .mh-hero__art .mh-label { fill: rgba(234,241,244,.82); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: 0; animation: mh-fade 1s 1.6s forwards; }
+      .mh-hero__scroll { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 10.5px; letter-spacing: .3em; color: rgba(234,241,244,.45); text-transform: uppercase; }
+      .mh-hero__scroll:after { content: ""; display: block; width: 1px; height: 34px; margin: 10px auto 0; background: linear-gradient(rgba(234,241,244,.5), transparent); }
+      @keyframes mh-draw { to { stroke-dashoffset: 0; } }
+      @keyframes mh-fade { to { opacity: 1; } }
+
+      .mh-strip { background: #0E2233; color: #EAF1F4; border-top: 1px solid rgba(234,241,244,.10); }
+      .mh-strip__inner { max-width: 1180px; margin: 0 auto; padding: 22px 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .mh-strip b { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 30px; font-weight: 500; line-height: 1; color: #fff; }
+      .mh-strip span { display: block; margin-top: 7px; font-size: 11.5px; letter-spacing: .1em; color: rgba(234,241,244,.5); text-transform: uppercase; }
+
+      .mh-section { max-width: 1080px; margin: 0 auto; padding: 96px 22px 40px; }
+      .mh-section--tight { padding-top: 64px; }
+      .mh-kicker { font-size: 11.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--brand); opacity: .8; margin: 0 0 16px; }
+      .mh-h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(32px, 4.6vw, 54px); line-height: 1.06; margin: 0 0 18px; letter-spacing: -.01em; }
+      .mh-h2 em { font-style: italic; color: var(--brand); }
+      .mh-lead { color: rgba(20,46,71,.68); font-size: 16.5px; line-height: 1.7; max-width: 640px; margin: 0; }
+
+      .mh-principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 42px; }
+      .mh-card { background: var(--surface); border-radius: var(--card-r); padding: 26px 26px 24px; box-shadow: var(--matte-shadow); position: relative; overflow: hidden; }
+      .mh-card__n { font-family: "Cormorant Garamond", Georgia, serif; font-size: 13px; letter-spacing: .2em; color: var(--orange); margin-bottom: 18px; }
+      .mh-card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 650; }
+      .mh-card p { margin: 0; font-size: 14px; line-height: 1.62; color: rgba(20,46,71,.66); }
+
+      .mh-rules { background: #142E47; color: #EAF1F4; max-width: none; }
+      .mh-rules .mh-section { padding-top: 88px; padding-bottom: 88px; }
+      .mh-rules .mh-h2 { color: #fff; }
+      .mh-rules .mh-lead { color: rgba(234,241,244,.66); }
+      .mh-rules__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+      .mh-rule { border-top: 1px solid rgba(234,241,244,.22); padding-top: 18px; }
+      .mh-rule b { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(42px, 5vw, 62px); font-weight: 400; line-height: 1; display: block; color: #E9B36A; }
+      .mh-rule h3 { font-size: 14px; font-weight: 600; margin: 12px 0 6px; letter-spacing: .02em; }
+      .mh-rule p { margin: 0; font-size: 14px; line-height: 1.62; color: rgba(234,241,244,.72); }
+      .mh-fine { margin-top: 34px; font-size: 13.5px; line-height: 1.7; color: rgba(234,241,244,.6); max-width: 780px; }
+      .mh-fine a { color: rgba(234,241,244,.82); }
+
+      .mh-models { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; margin-top: 40px; align-items: start; }
+      .mh-tabs { display: grid; gap: 4px; position: sticky; top: 84px; }
+      .mh-tab { appearance: none; text-align: left; background: transparent; border: 0; border-bottom: 1px solid rgba(20,46,71,.12); border-left: 3px solid transparent; padding: 14px 4px 14px 10px; cursor: pointer; font: inherit; color: rgba(20,46,71,.66); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; transition: color .2s, padding .2s, background .2s; }
+      .mh-tab:hover { color: var(--ink); padding-left: 14px; }
+      .mh-tab.is-active { color: var(--ink); font-weight: 650; border-bottom-color: var(--ink); border-left-color: var(--orange); background: rgba(204,122,0,.06); }
+      .mh-tab.is-active .mh-tab__area { color: var(--orange); }
+      .mh-tab span:first-child { font-size: 15px; font-weight: 550; }
+      .mh-tab__area { font-family: "Cormorant Garamond", Georgia, serif; font-size: 18px; }
+      .mh-stage { background: var(--surface); border-radius: var(--card-r); box-shadow: var(--matte-shadow); padding: 20px 18px 10px; }
+      .mh-stage svg { width: 100%; height: auto; display: block; }
+      .mh-stage .mh-body { fill: rgba(73,101,118,.06); stroke: var(--ink); stroke-width: 1.4; }
+      .mh-stage .mh-glass { fill: rgba(73,101,118,.10); stroke: var(--brand); stroke-width: 1; }
+      .mh-stage .mh-mullions line { stroke: var(--brand); stroke-width: .8; opacity: .7; }
+      .mh-stage .mh-roof { fill: var(--ink); opacity: .85; }
+      .mh-stage .mh-stilt { stroke: var(--ink); stroke-width: 2.4; }
+      .mh-stage .mh-deck { fill: rgba(204,122,0,.22); stroke: var(--orange); stroke-width: 1; }
+      .mh-stage .mh-ground { stroke: rgba(20,46,71,.3); stroke-width: 1; stroke-dasharray: 3 5; }
+      .mh-stage .mh-human { stroke: var(--orange); stroke-width: 1.6; fill: none; opacity: .85; }
+      .mh-stage .mh-human circle { fill: var(--orange); stroke: none; }
+      .mh-stage .mh-dim line { stroke: rgba(20,46,71,.45); stroke-width: .9; }
+      .mh-stage .mh-dim text { fill: rgba(20,46,71,.62); font-size: 11px; letter-spacing: .06em; }
+      .mh-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(20,46,71,.10); border-radius: 18px; overflow: hidden; margin-top: 22px; }
+      .mh-specs div { background: var(--bg); padding: 14px 16px; }
+      .mh-specs dt { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(20,46,71,.45); }
+      .mh-specs dd { margin: 5px 0 0; font-size: 15px; font-weight: 600; }
+      .mh-model-note { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: rgba(20,46,71,.66); }
+      .mh-model-fine { margin-top: 22px; font-size: 13px; line-height: 1.6; color: rgba(20,46,71,.55); }
+
+      .mh-timeline { position: relative; margin: 46px 0 0 12px; padding-left: 34px; display: grid; gap: 34px; }
+      .mh-timeline:before { content: ""; position: absolute; left: 5px; top: 14px; height: var(--tl-h, 100%); width: 1px; background: rgba(20,46,71,.14); -webkit-mask-image: linear-gradient(180deg, transparent, #000 16px); mask-image: linear-gradient(180deg, transparent, #000 16px); }
+      .mh-timeline__fill { position: absolute; left: 5px; top: 14px; height: var(--tl-h, 100%); width: 1px; background: var(--orange); transform: scaleY(0); transform-origin: 50% 0; }
+      .mh-step { position: relative; }
+      .mh-step:before { content: ""; position: absolute; left: -34px; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--brand); }
+      .mh-step.is-in:before { background: var(--orange); border-color: var(--orange); }
+      .mh-step b { display: block; font-size: 11px; letter-spacing: .2em; color: var(--orange); margin-bottom: 6px; }
+      .mh-step h3 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
+      .mh-step p { margin: 0; font-size: 14.5px; line-height: 1.68; color: rgba(20,46,71,.66); max-width: 640px; text-wrap: pretty; }
+
+      .mh-axo { display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,.96fr); gap: 40px; align-items: center; margin-top: 34px; }
+      .mh-axo__stage { background: linear-gradient(158deg,#F8F9F9,#E9EEF0); border-radius: 22px; box-shadow: var(--matte-shadow); padding: 12px 10px; }
+      .mh-axo__stage svg { width: 100%; height: auto; display: block; }
+      .axo-top { fill: #E4EBED; stroke: rgba(20,46,71,.28); stroke-width: 1; }
+      .axo-left { fill: #C7D5DA; stroke: rgba(20,46,71,.22); stroke-width: 1; }
+      .axo-right { fill: #B3C6CD; stroke: rgba(20,46,71,.22); stroke-width: 1; }
+      .axo-roof .axo-top { fill: #1E3B52; stroke: #1E3B52; }
+      .axo-roof .axo-left { fill: #163044; stroke: #163044; }
+      .axo-roof .axo-right { fill: #0F2434; stroke: #0F2434; }
+      .axo-spine { stroke: rgba(20,46,71,.22); stroke-width: 1; stroke-dasharray: 3 5; }
+      .axo-glass { fill: rgba(150,205,229,.55); stroke: rgba(20,46,71,.25); stroke-width: 1; }
+      .axo-mull { stroke: rgba(20,46,71,.22); stroke-width: .9; }
+      .mh-axo__cap { margin: 8px 0 4px; text-align: center; font-size: 12px; letter-spacing: .08em; color: rgba(20,46,71,.5); }
+      .axo-l { transition: transform .1s linear; }
+      .mh-axo__stage:hover .axo-roof { transform: translate(0,-16px); }
+      .mh-axo__stage:hover .axo-floor { transform: translate(0,16px); }
+      .mh-axo__stage:hover .axo-l { transition: transform .5s cubic-bezier(.215,.61,.355,1); }
+      .mh-layers { display: grid; gap: 8px; }
+      .mh-layer { display: grid; grid-template-columns: 160px 1fr; gap: 18px; align-items: center; padding: 16px 18px; border-radius: 16px; background: var(--surface); box-shadow: var(--matte-shadow); transition: transform .3s cubic-bezier(.215,.61,.355,1); }
+      .mh-layer:hover { transform: translateX(6px); }
+      .mh-layer b { font-size: 14px; font-weight: 650; }
+      .mh-layer span { font-size: 13.5px; line-height: 1.55; color: rgba(20,46,71,.62); }
+      .mh-callout { margin-top: 24px; padding: 20px 22px; border-radius: 18px; background: rgba(204,122,0,.10); border: 1px solid rgba(204,122,0,.22); font-size: 14px; line-height: 1.65; color: rgba(20,46,71,.78); }
+      .mh-callout b { color: var(--orange); }
+
+      .mh-scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 38px; }
+      .mh-scene { position: relative; border-radius: var(--card-r); overflow: hidden; min-height: 280px; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end; color: #EAF1F4; box-shadow: var(--matte-shadow); background: #142E47; }
+      .mh-scene:before { content: ""; position: absolute; inset: 0; opacity: .9; transition: transform .6s cubic-bezier(.215,.61,.355,1); }
+      .mh-scene:hover:before { transform: scale(1.05); }
+      .mh-scene--1:before { background: radial-gradient(120% 90% at 20% 10%, #4E7185 0%, #1B3547 55%, #0E2233 100%); }
+      .mh-scene--2:before { background: radial-gradient(120% 90% at 80% 10%, #8A6A3E 0%, #4A3A2A 50%, #201913 100%); }
+      .mh-scene--3:before { background: radial-gradient(120% 90% at 50% 0%, #46615A 0%, #243B36 55%, #101E1B 100%); }
+      .mh-scene:after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 36px 36px; opacity: .5; }
+      .mh-scene > * { position: relative; z-index: 1; }
+      .mh-scene__tag { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: rgba(234,241,244,.6); margin-bottom: 10px; }
+      .mh-scene h3 { margin: 0 0 8px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; font-weight: 500; }
+      .mh-scene p { margin: 0; font-size: 13.5px; line-height: 1.6; color: rgba(234,241,244,.72); }
+
+      .mh-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+      .mh-list { background: var(--surface); border-radius: var(--card-r); padding: 24px 26px; box-shadow: var(--matte-shadow); }
+      .mh-list h3 { margin: 0 0 14px; font-size: 15px; letter-spacing: .02em; }
+      .mh-list ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+      .mh-list li { position: relative; padding-left: 24px; font-size: 14px; line-height: 1.55; color: rgba(20,46,71,.72); }
+      .mh-list--yes li:before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--green); font-weight: 700; }
+      .mh-list--no li:before { content: "—"; position: absolute; left: 0; top: 0; color: rgba(20,46,71,.35); }
+
+      .mh-faq { margin-top: 34px; border-top: 1px solid rgba(20,46,71,.12); }
+      .mh-faq__item { border-bottom: 1px solid rgba(20,46,71,.12); }
+      .mh-faq__q { width: 100%; background: none; border: 0; padding: 20px 40px 20px 0; text-align: left; font: inherit; font-size: 16px; font-weight: 550; color: var(--ink); cursor: pointer; position: relative; }
+      .mh-faq__q:after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 20px; font-weight: 300; color: var(--brand); transition: transform .3s; }
+      .mh-faq__item.is-open .mh-faq__q:after { transform: translateY(-50%) rotate(45deg); }
+      .mh-faq__a { max-height: 0; overflow: hidden; transition: max-height .38s cubic-bezier(.215,.61,.355,1); }
+      .mh-faq__a p { margin: 0 0 20px; font-size: 14.5px; line-height: 1.7; color: rgba(20,46,71,.68); max-width: 720px; }
+      .mh-faq__item.is-open .mh-faq__a { max-height: 320px; }
+
+      .mh-cta { background: #0E2233; color: #EAF1F4; border-radius: 30px; padding: 54px 40px; margin: 80px auto 40px; max-width: 1080px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; align-items: center; }
+      .mh-cta h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; margin: 0 0 14px; }
+      .mh-cta p { margin: 0; color: rgba(234,241,244,.76); font-size: 14.5px; line-height: 1.65; max-width: 440px; }
+      .mh-cta .btn { background: #E9B36A; color: #201913; }
+      .mh-cta small { display: block; margin-top: 14px; font-size: 12.5px; color: rgba(234,241,244,.6); }
+      .mh-cta small a { color: #EAF1F4; text-decoration: underline; text-underline-offset: 3px; }
+
+      .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.215,.61,.355,1), transform .8s cubic-bezier(.215,.61,.355,1); }
+      .reveal.is-in { opacity: 1; transform: none; }
+
+      @media (max-width: 900px) {
+        .mh-hero__inner { grid-template-columns: 1fr; padding-top: 64px; }
+        .mh-hero__art { order: -1; min-height: 0; max-width: 520px; }
+        .mh-strip__inner { grid-template-columns: repeat(2, 1fr); }
+        .mh-principles, .mh-rules__grid, .mh-scenes { grid-template-columns: 1fr; }
+        .mh-models { grid-template-columns: 1fr; gap: 20px; }
+        .mh-tabs { position: static; grid-template-columns: repeat(2, 1fr); gap: 2px 16px; }
+        .mh-specs { grid-template-columns: repeat(2, 1fr); }
+        .mh-split { grid-template-columns: 1fr; }
+        .mh-cta { grid-template-columns: 1fr; padding: 40px 26px; border-radius: 24px; }
+        .mh-section { padding-top: 70px; }
+      }
+      @media (max-width: 520px) {
+        .mh-hero h1 { font-size: 46px; }
+        .mh-layer { grid-template-columns: 1fr; gap: 6px; }
+        .mh-axo { grid-template-columns: 1fr; gap: 22px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mh-hero__art .mh-line, .mh-hero__art .mh-accent, .mh-hero__art .mh-label { animation: none; opacity: 1; stroke-dashoffset: 0; }
+        .reveal { opacity: 1; transform: none; transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mh-progress" aria-hidden="true"></div>
+    <nav class="site-nav">
+      <a class="site-nav__brand" href="index.html"><span class="site-nav__compass" aria-hidden="true"><i></i></span><span>NESTIR</span></a>
+      <div class="site-nav__links" id="siteNavLinks">
+        <a class="site-nav__link" href="index.html">Home</a>
+        <a class="site-nav__link" href="scenes.html">世界場景</a>
+        <a class="site-nav__link" href="story.html">Story</a>
+        <a class="site-nav__link" href="source.html">Source Share</a>
+        <a class="site-nav__link" href="skills.html">AI 技能</a>
+        <a class="site-nav__link" href="myroom.html">My Room</a>
+        <a class="site-nav__link" href="printshop.html">3D Print Shop</a>
+        <a class="site-nav__link is-active" href="mobile-homes.html">流動住所</a>
+        <a class="site-nav__link" href="wealth.html">全智言</a>
+        <a class="site-nav__link" href="words.html">Words</a>
+        <a class="site-nav__link site-nav__link--acct" href="account.html">帳戶 <span aria-hidden="true">︿</span></a>
+      </div>
+      <button class="site-nav__toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="siteNavLinks">☰</button>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <header class="mh-hero">
+      <div class="mh-hero__grid" data-depth="10" aria-hidden="true"></div>
+      <div class="mh-hero__glow" data-depth="24" aria-hidden="true"></div>
+      <div class="mh-hero__inner">
+        <div>
+          <p class="mh-eyebrow">NESTIR · Mobile Living</p>
+          <h1>一個可以<br /><em>搬走嘅家</em></h1>
+          <p class="mh-hero__sub">由 18㎡ 到 60㎡。設計、選型、生產、運輸、落地 —— 我哋同你把一張圖則，變成一個真正住得、<span style="white-space:nowrap">搬得走</span>嘅空間。</p>
+          <div class="mh-hero__cta">
+            <a class="btn btn--gold" href="mailto:support@studionestir.com?subject=%E6%B5%81%E5%8B%95%E4%BD%8F%E6%89%80%E6%9F%A5%E8%A9%A2">預約諮詢</a>
+            <a class="btn btn--ghost" href="#models">睇四個尺寸 →</a>
+          </div>
+          <div class="mh-hero__meta"><span>英國 · UK</span><span>香港 · HK</span><span>出口 · Export</span></div>
+        </div>
+        <div class="mh-hero__art" data-depth="14" aria-hidden="true">
+          <svg viewBox="0 0 640 420" role="presentation">
+            <g class="mh-line">
+              <polygon class="mh-face" points="90,180 420,180 420,300 90,300" />
+              <polygon class="mh-face" points="420,180 585,120 585,240 420,300" />
+              <polygon class="mh-face" points="90,180 255,120 585,120 420,180" />
+              <line x1="100" y1="192" x2="410" y2="192" />
+              <line x1="100" y1="288" x2="410" y2="288" />
+              <line x1="100" y1="192" x2="100" y2="288" />
+              <line x1="410" y1="192" x2="410" y2="288" />
+              <line x1="162" y1="192" x2="162" y2="288" />
+              <line x1="224" y1="192" x2="224" y2="288" />
+              <line x1="286" y1="192" x2="286" y2="288" />
+              <line x1="348" y1="192" x2="348" y2="288" />
+              <line x1="430" y1="186" x2="572" y2="130" />
+              <line x1="430" y1="240" x2="572" y2="184" />
+              <line x1="430" y1="294" x2="572" y2="238" />
+              <line x1="90" y1="300" x2="90" y2="318" />
+              <line x1="420" y1="300" x2="420" y2="318" />
+              <line x1="585" y1="240" x2="585" y2="258" />
+            </g>
+            <g class="mh-accent">
+              <line x1="60" y1="352" x2="610" y2="352" />
+              <line x1="90" y1="344" x2="90" y2="360" />
+              <line x1="420" y1="344" x2="420" y2="360" />
+              <path d="M604 352 l-8 -4 v8 z" fill="#E9B36A" stroke="none" />
+            </g>
+            <text class="mh-label" x="255" y="378">12.5 m · 60㎡ · 1 個 40HQ</text>
+            <text class="mh-label" x="452" y="96">3.3 m</text>
+            <text class="mh-label" x="96" y="332">glass · low-e</text>
+          </svg>
+        </div>
+      </div>
+      <div class="mh-hero__scroll" aria-hidden="true">Scroll</div>
+    </header>
+
+    <section class="mh-strip" aria-label="快速規格">
+      <div class="mh-strip__inner">
+        <div><b><span data-count="18">18</span>–<span data-count="60">60</span>㎡</b><span>四款可選尺寸</span></div>
+        <div><b><span data-count="4">4</span>–<span data-count="10">10</span> 日</b><span>現場安裝（廠方資料）</span></div>
+        <div><b>≤ 6.8 m</b><span>合英國 caravan 闊度</span></div>
+        <div><b><span data-count="1">1</span> 個 40HQ</b><span>每櫃 1.5–5 套</span></div>
+      </div>
+    </section>
+
+    <!-- ================= MANIFESTO ================= -->
+    <section class="mh-section">
+      <p class="mh-kicker reveal">Why mobile</p>
+      <h2 class="mh-h2 reveal">唔係貨櫃。<br />係一個<em>按你場地設計</em>嘅空間。</h2>
+      <p class="mh-lead reveal">流動住所嘅價值，唔在於「便宜」或「快」，而在於它可以配合一塊地、一段時間、一個未確定嘅計劃。可以住、可以租、可以搬，也可以先放著，等下一步。</p>
+      <div class="mh-principles">
+        <article class="mh-card reveal"><div class="mh-card__n">01 / MOVE</div><h3>搬得走</h3><p>單層、符合英國 caravan 尺寸嘅單位，可以用低平板拖車運送，唔綁死喺一塊地上面。</p></article>
+        <article class="mh-card reveal"><div class="mh-card__n">02 / DESIGN</div><h3>設計得</h3><p>間隔、物料、色系、傢俬、燈光都可以改。我哋由平面圖開始，同你一齊定配置。</p></article>
+        <article class="mh-card reveal"><div class="mh-card__n">03 / LAND</div><h3>落得到地</h3><p>由工廠圖紙、運輸尺寸、吊裝、水電接駁到現場驗收，逐項有人跟，唔係交低個箱就算。</p></article>
+      </div>
+    </section>
+
+    <!-- ================= RULES ================= -->
+    <section class="mh-rules">
+      <div class="mh-section">
+        <p class="mh-kicker reveal" style="color:#E9B36A">UK · First three numbers</p>
+        <h2 class="mh-h2 reveal">先量三個數，<br />再講設計。</h2>
+        <p class="mh-lead reveal">英國法律對「caravan」有明確尺寸定義。過得呢三關，單位先可以用流動住所嘅身份落地；過唔到，就要當建築物處理，成本同時間完全唔同。</p>
+        <div class="mh-rules__grid">
+          <div class="mh-rule reveal"><b>20<span style="font-size:.4em"> m</span></b><h3>長度上限</h3><p>唔計拖車桿。大部分 12.5 m 以下嘅型號都有充足餘裕。</p></div>
+          <div class="mh-rule reveal"><b>6.8<span style="font-size:.4em"> m</span></b><h3>闊度上限</h3><p>最常見嘅「出局位」。7 m 闊嘅雙艙單位已經超標。</p></div>
+          <div class="mh-rule reveal"><b>3.05<span style="font-size:.4em"> m</span></b><h3>內部淨高</h3><p>由最低層地板量到最高層天花。單層 2.5 m 淨高無問題；兩層一定超。</p></div>
+        </div>
+        <p class="mh-fine reveal">依據：Caravan Sites Act 1968 s.13(2)（<a href="https://www.legislation.gov.uk/ukpga/1968/52/section/13" target="_blank" rel="noopener">legislation.gov.uk</a>）；caravan 定義見 Caravan Sites and Control of Development Act 1960 s.29(1)。符合尺寸≠自動可以放：仍然需要規劃許可、場地牌照（超過 3 部或每年超過 28 日通常要）、同地區嘅 short-term let 規定。以上係一般資訊，唔構成法律意見。</p>
+      </div>
+    </section>
+
+    <!-- ================= MODELS ================= -->
+    <section class="mh-section" id="models">
+      <p class="mh-kicker reveal">The range</p>
+      <h2 class="mh-h2 reveal">四個<em>過得關</em>嘅尺寸。</h2>
+      <p class="mh-lead reveal">以下四款都符合英國 caravan 尺寸定義（單層、闊 ≤6.8 m、長 ≤20 m）。揀一個睇立面比例同規格 —— 圖中橙色人形係 1.8 m 高，用嚟做比例參考。</p>
+
+      <div class="mh-models">
+        <div class="mh-tabs" role="tablist" aria-label="型號">
+          <button class="mh-tab is-active" role="tab" aria-selected="true" data-model="mini"><span>I-Shape Mini</span><span class="mh-tab__area">18㎡</span></button>
+          <button class="mh-tab" role="tab" aria-selected="false" data-model="i25"><span>I-Shape</span><span class="mh-tab__area">25㎡</span></button>
+          <button class="mh-tab" role="tab" aria-selected="false" data-model="plus"><span>I-Shape Plus</span><span class="mh-tab__area">36㎡</span></button>
+          <button class="mh-tab" role="tab" aria-selected="false" data-model="ext2"><span>I-Shape Ext. 2</span><span class="mh-tab__area">60㎡</span></button>
+        </div>
+        <div>
+          <div class="mh-stage" data-model-stage></div>
+          <dl class="mh-specs">
+            <div><dt>型號</dt><dd data-m-name>I-Shape Mini</dd></div>
+            <div><dt>面積（內部）</dt><dd data-m-area>18㎡</dd></div>
+            <div><dt>外部尺寸 L×W×H</dt><dd data-m-size>6.5 × 3.5 × 3.3 m</dd></div>
+            <div><dt>間隔</dt><dd data-m-bed>1 房</dd></div>
+            <div><dt>重量</dt><dd data-m-kg>2,800 kg</dd></div>
+            <div><dt>裝櫃量</dt><dd data-m-per>5 套 / 40HQ</dd></div>
+          </dl>
+          <p class="mh-model-note" data-m-note>最細可以獨立放嘅單位；單人、工作室、後園 annexe。</p>
+          <p class="mh-model-fine">規格整理自廠方公開資料（2026-10），未經工廠書面確認；實際尺寸、重量、裝櫃量按散件（knock-down）計，以正式報價同 loading plan 為準。運送屬 abnormal load，需逐單安排。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section class="mh-section mh-section--tight">
+      <p class="mh-kicker reveal">How it works</p>
+      <h2 class="mh-h2 reveal">由一句需求，<br />到一條鎖匙。</h2>
+      <div class="mh-timeline">
+        <span class="mh-timeline__fill" aria-hidden="true"></span>
+        <div class="mh-step reveal"><b>STEP 01</b><h3>場地與需求</h3><p>你提供地塊位置、用途、人數、預算、時間表。我哋先判斷尺寸上限同法規路線（<span style="white-space:nowrap">caravan 定建築物</span>），避免設計完先發現放唔落。</p></div>
+        <div class="mh-step reveal"><b>STEP 02</b><h3>設計與配置</h3><p>平面間隔、物料、色系、廚廁、電力、冷氣、傢俬。出圖、出 3D、出報價，改到啱為止。</p></div>
+        <div class="mh-step reveal"><b>STEP 03</b><h3>生產與運輸</h3><p>落廠生產（一般 45–55 日，視排期），安排 40HQ 或散件裝櫃、英國清關（HS 9406，第三方國家關稅 2%）、內陸運輸同吊裝。</p></div>
+        <div class="mh-step reveal"><b>STEP 04</b><h3>現場落地</h3><p>基礎、水電接駁、安裝、收邊、驗收。廠方稱 18–78㎡ 現場 4–10 日；英國天氣同場地條件通常會拉長實際工期。</p></div>
+      </div>
+    </section>
+
+    <!-- ================= CONSTRUCTION ================= -->
+    <section class="mh-section mh-section--tight">
+      <p class="mh-kicker reveal">Built, not painted</p>
+      <h2 class="mh-h2 reveal">睇得到嘅外殼，<br />睇唔到嘅<em>構造</em>。</h2>
+      <p class="mh-lead reveal">同廠方規格一致：方管鋼框、夾芯板牆、雙層 Low-E 玻璃。呢啲係耐用度嘅基礎，也係我哋會同你逐項覆核嘅地方。</p>
+      <div class="mh-axo">
+        <div class="mh-axo__stage reveal">
+          <div data-axo-stage aria-label="模組屋構造分解圖"></div>
+          <p class="mh-axo__cap">12.5 × 3.5 × 3.3 m · 40HQ 可裝 1–2 套</p>
+        </div>
+        <div class="mh-layers">
+        <div class="mh-layer reveal"><b>結構框架</b><span>3 mm 方管鋼結構，出廠前焊接、防鏽處理。</span></div>
+        <div class="mh-layer reveal"><b>牆體</b><span>75 mm EPS 或岩棉夾芯板；防火、隔音、保溫一體。</span></div>
+        <div class="mh-layer reveal"><b>玻璃</b><span>6 mm 玻璃 ＋ 12 mm 空氣層（12A）＋ 6 mm 玻璃，雙層 Low-E 強化，鋁合金框。</span></div>
+        <div class="mh-layer reveal"><b>屋頂</b><span>3 mm 鋼板 ＋ 50 mm EPS 保溫。</span></div>
+        <div class="mh-layer reveal"><b>地板</b><span>3 mm 鋼板 ＋ 18 mm 纖維水泥板 ＋ 地毯。</span></div>
+        </div>
+      </div>
+      <div class="mh-callout reveal"><b>英國冬天，保溫要加碼。</b> 75 mm EPS 牆嘅 U 值大約 0.47–0.51 W/m²K，而英格蘭新建住宅 notional 值係 0.18。作為 caravan 唔受 Part L 管，但供暖成本同冷凝風險係真實嘅。我哋報價時會列明保溫升級選項，唔會用「合規」兩個字帶過。</div>
+    </section>
+
+    <!-- ================= SCENES ================= -->
+    <section class="mh-section mh-section--tight">
+      <p class="mh-kicker reveal">Where it works</p>
+      <h2 class="mh-h2 reveal">三種最常見嘅<em>落地方式</em>。</h2>
+      <div class="mh-scenes">
+        <article class="mh-scene mh-scene--1 reveal"><div class="mh-scene__tag">01 · Annexe</div><h3>後園延伸</h3><p>家人同住、工作室、客房。唔動主屋結構，日後可以拆走或搬遷。</p></article>
+        <article class="mh-scene mh-scene--2 reveal"><div class="mh-scene__tag">02 · Retreat</div><h3>度假出租</h3><p>農地、林地、海岸邊嘅 glamping 單位。先做一兩部試市場，再決定加唔加。</p></article>
+        <article class="mh-scene mh-scene--3 reveal"><div class="mh-scene__tag">03 · Staff</div><h3>員工 / 工地宿舍</h3><p>農場、莊園、建築項目嘅臨時住宿。可重複使用，項目完結可以搬去下一個場。</p></article>
+      </div>
+    </section>
+
+    <!-- ================= SCOPE ================= -->
+    <section class="mh-section mh-section--tight">
+      <p class="mh-kicker reveal">Scope</p>
+      <h2 class="mh-h2 reveal">我哋做咩，<br />唔做咩。</h2>
+      <div class="mh-split">
+        <div class="mh-list mh-list--yes reveal"><h3>✓ 我哋負責</h3><ul><li>需求分析、尺寸與法規路線判斷</li><li>平面圖、立面圖、物料與色系設計</li><li>3D 預覽、配置與報價整理</li><li>工廠對接、生產跟進、裝櫃與運輸安排</li><li>英國清關、內陸運輸、吊裝與現場協調</li><li>安裝後驗收清單與保養說明</li></ul></div>
+        <div class="mh-list mh-list--no reveal"><h3>— 我哋唔代替</h3><ul><li>律師、測量師、規劃顧問嘅專業意見</li><li>地主／地方議會嘅規劃許可申請（可轉介）</li><li>地基、水電、排污嘅持牌承辦商工程</li><li>任何未經書面確認嘅認證或測試報告</li></ul></div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="mh-section mh-section--tight">
+      <p class="mh-kicker reveal">Questions</p>
+      <h2 class="mh-h2 reveal">常見問題。</h2>
+      <div class="mh-faq reveal">
+        <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">放喺後園，要唔要規劃許可？</button><div class="mh-faq__a"><p>大多數情況要。Caravan 嘅尺寸豁免只係講「佢喺法律上係咩」，唔等於豁免規劃。少數情況（例如同主屋共用花園、少於 3 部、每年不超過 28 日）可能落入 1960 Act Schedule 1 嘅附帶用途，但每個個案都要向地方議會確認。我哋會幫你整理圖則同尺寸，方便你或顧問去問。</p></div></div>
+        <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">可唔可以全年住人？</button><div class="mh-faq__a"><p>技術上可以，法律上視乎場地。住宅用途、場地牌照、council tax、污水處理都要一併處理。度假出租就要另外看 short-term let 規定（蘇格蘭 2022 年起要牌照；英格蘭 2027 年起有登記制度）。</p></div></div>
+        <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">點運去英國？會唔會好貴？</button><div class="mh-faq__a"><p>40HQ 海運，或平板包裝散件。到英國後屬於 abnormal load，需要低平板拖車、可能護送車同吊車，逐單報價。關稅方面，HS 9406 第三方國家稅率 2%，入口 VAT 20%（可申請 postponed VAT accounting）。正式落單前建議申請 ATaR 確認稅號。</p></div></div>
+        <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">英國冬天保暖夠唔夠？</button><div class="mh-faq__a"><p>標準 75 mm EPS 牆大約 U 0.47–0.51，屋頂 50 mm EPS 大約 0.70–0.76，同英國新建住宅標準有距離。可以加厚牆身、換岩棉、升級玻璃或加地暖。我哋會按你所在地區（海岸、蘇格蘭、內陸）同能源方案計一次運行成本，再決定升級到咩程度。</p></div></div>
+        <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">可唔可以自己設計間隔？</button><div class="mh-faq__a"><p>可以，但受結構同運輸限制。廚房、廁所同濕區位置通常要貼近原有管井；改動越大，圖紙同生產時間越長。我哋會先出兩三個可行方案，連同成本差異一齊給你揀。</p></div></div>
+        <div class="mh-faq__item"><button class="mh-faq__q" aria-expanded="false">保養點計？</button><div class="mh-faq__a"><p>廠方公開資料係結構 10 年、其他部件 1 年，一般只包零件、不包人工。實際條款以合約為準；我哋會要求廠方書面確認，並同你講清楚邊啲項目由邊一方負責。</p></div></div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="mh-cta reveal">
+      <div>
+        <h2>講講你塊地，<br />同你想點用。</h2>
+        <p>唔需要先有完整圖則。話我知位置、用途、大約人數同預算，我哋會回你一個尺寸建議同下一步。</p>
+      </div>
+      <div>
+        <a class="btn" href="mailto:support@studionestir.com?subject=%E6%B5%81%E5%8B%95%E4%BD%8F%E6%89%80%E6%9F%A5%E8%A9%A2&body=%E5%A0%B4%E5%9C%B0%E4%BD%8D%E7%BD%AE%EF%BC%9A%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BA%BA%E6%95%B8%EF%BC%9A%0A%E9%A0%90%E7%AE%97%EF%BC%9A%0A%E6%99%82%E9%96%93%E8%A1%A8%EF%BC%9A">開始查詢 →</a>
+        <small>或直接電郵 <a href="mailto:support@studionestir.com">support@studionestir.com</a></small>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span class="site-footer__brand">NESTIR</span>
+      <span class="site-footer__copy">© 2024 by <b>Astro Journey to Satellite</b>. 一個安放身心、仍保有人類溫度的空間。</span>
+      <a class="site-footer__home" href="mailto:support@studionestir.com">✉ support@studionestir.com</a>
+      <a class="site-footer__home" href="index.html">⌂ HOME</a>
+    </footer>
+
+    <script src="src/nav.js"></script>
+    <script src="src/mobile-homes.js"></script>
+  </body>
+</html>

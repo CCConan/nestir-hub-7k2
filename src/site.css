@@ -73,6 +73,11 @@ img { max-width: 100%; display: block; }
 .site-nav__link:hover { background: rgba(73,101,118,.10); }
 .site-nav__link.is-active { background: rgba(73,101,118,.14); color: var(--brand); }
 .site-nav__link--acct { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: var(--pill); border: 1px solid rgba(20,46,71,.14); color: var(--brand); }
+@media (max-width: 1240px) {
+  .site-nav { gap: 10px; padding: 12px 14px; }
+  .site-nav__link { font-size: 13px; padding: 7px 9px; }
+  .site-nav__brand { font-size: 14px; letter-spacing: .14em; }
+}
 
 /* ---- 沉浸式英雄：另一個空間（SN 淺色氛圍） ---- */
 .site-hero {
@@ -280,7 +285,7 @@ img { max-width: 100%; display: block; }
 /* ---- 手機版導航：漢堡選單 ---- */
 .site-nav__toggle { display: none; }
 
-@media (max-width: 760px) {
+@media (max-width: 980px) {
   .site-nav { padding: 10px 16px; gap: 10px; }
   .site-nav__toggle {
     display: inline-flex; align-items: center; justify-content: center;
