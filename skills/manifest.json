@@ -22,7 +22,7 @@
       "name_en": "Codex Usage Menu",
       "status": "available",
       "version": "1.0.0",
-      "summary": "macOS menu bar 小工具：顯示 Codex 5 小時與每週額度、重設時間，低過 20% 與 10% 出聲音＋彈窗提醒。只讀用量，不做推理。",
+      "summary": "macOS menu bar 小工具：顯示 Codex 5 小時與每週額度、重設時間，≤20% 與 ≤10% 出聲音＋彈窗提醒。只讀用量，不做推理。",
       "tags": ["Codex", "額度", "macOS", "Swift", "Python"],
       "requires": ["macOS 13+", "Xcode Command Line Tools", "Python 3", "已登入的 Codex app 或 CLI"],
       "entry": "main.swift",
