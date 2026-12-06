@@ -4,24 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#E9EAE7" />
-    <title>AI 技能分享 · NESTIR — 我哋每日真係用嘅工具</title>
+    <title>AI 技能與工具分享 · NESTIR — 我哋每日真係用嘅工具</title>
     <!-- seo:start -->
-    <meta name="description" content="NESTIR AI 技能分享 —— 把日常真係用嘅 AI 技能原樣公開：腳本、提示、做法。第一個開放：錄音筆整理（複製、轉文字稿、語音提示，永不刪除錄音筆內檔案）。" />
+    <meta name="description" content="NESTIR AI 技能與工具分享 —— 把日常真係用嘅技能與工具原樣公開：錄音筆整理、Codex 額度選單。下載、改、自己跑，資料留在你自己手上。" />
     <link rel="canonical" href="https://world.studionestir.com/skills.html" />
     <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png" />
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="NESTIR" />
-    <meta property="og:title" content="AI 技能分享 · NESTIR" />
-    <meta property="og:description" content="把日常真係用嘅 AI 技能原樣公開：腳本、提示、做法。第一個開放：錄音筆整理。" />
+    <meta property="og:title" content="AI 技能與工具分享 · NESTIR" />
+    <meta property="og:description" content="把日常真係用嘅技能與工具原樣公開：錄音筆整理、Codex 額度選單。下載、改、自己跑。" />
     <meta property="og:url" content="https://world.studionestir.com/skills.html" />
     <meta property="og:image" content="https://world.studionestir.com/assets/og/og-default.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="AI 技能分享 · NESTIR" />
-    <meta name="twitter:description" content="把日常真係用嘅 AI 技能原樣公開：腳本、提示、做法。" />
+    <meta name="twitter:title" content="AI 技能與工具分享 · NESTIR" />
+    <meta name="twitter:description" content="把日常真係用嘅技能與工具原樣公開：錄音筆整理、Codex 額度選單。" />
     <meta name="twitter:image" content="https://world.studionestir.com/assets/og/og-default.png" />
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "10443b43f35b4bc6a87251984fc93068"}'></script>
     <!-- seo:end -->
@@ -40,13 +40,14 @@
       .skill-panel h4 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
       .skill-panel ul { margin: 0; padding-left: 18px; color: rgba(20,46,71,.72); font-size: 14px; line-height: 1.65; }
       .skill-panel--accent { box-shadow: var(--matte-shadow), inset 0 0 0 1px rgba(204,122,0,.28); }
-      .skill-code { background: #142E47; color: #E9EAE7; border-radius: 18px; padding: 18px 20px; overflow-x: auto; font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 18px 0 6px; }
+      .skill-code { background: #142E47; color: #E9EAE7; border-radius: 18px; padding: 18px 20px; overflow-x: auto; font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 18px 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
       .skill-code .c { color: #9DB2C2; }
       .skill-note { color: rgba(20,46,71,.6); font-size: 13px; margin-top: 10px; }
       .skill-spec { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; font-size: 14px; margin-top: 18px; }
       .skill-spec dt { color: var(--brand); font-weight: 600; }
       .skill-spec dd { margin: 0; color: rgba(20,46,71,.72); }
       .skill-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+      section[id] { scroll-margin-top: 88px; }
       .gb-form { display: grid; gap: 8px; max-width: 820px; margin-top: 26px; }
       .gb-label { font-size: 13px; color: rgba(20,46,71,.62); margin-top: 6px; }
       .gb-input { width: 100%; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(20,46,71,.16); background: #fff; color: var(--ink); font: inherit; font-size: 15px; }
@@ -86,21 +87,21 @@
 
     <section class="section" style="padding-top:70px">
       <div class="section__inner center">
-        <p class="eyebrow">AI · Skills We Use Daily</p>
-        <h1 class="section-title" style="font-size:clamp(40px,6.4vw,70px)">把日常的 AI 技能<br /><em style="color:var(--brand)">交到你手上</em></h1>
-        <p class="lead" style="text-wrap:balance">AI 技能分享 —— 我哋每日真係用嘅工具：腳本、提示、做法，原樣公開。<span style="white-space:nowrap">下載</span>、改、自己跑，資料留在你自己手上。</p>
+        <p class="eyebrow">AI · Skills &amp; Tools We Use Daily</p>
+        <h1 class="section-title" style="font-size:clamp(40px,6.4vw,70px)">把日常的 AI 技能<br /><em style="color:var(--brand)">同工具，交到你手上</em></h1>
+        <p class="lead" style="text-wrap:balance">AI 技能與工具分享 —— 我哋每日真係用嘅工具：腳本、提示、做法，原樣公開。<span style="white-space:nowrap">下載</span>、改、自己跑，資料留在你自己手上。</p>
         <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-          <a class="btn" href="#voice">看第一個技能</a>
-          <a class="btn btn--ghost" href="skills/voice-recorder-transcript.zip" download>直接下載</a>
+          <a class="btn" href="#available">看技能與工具</a>
+          <a class="btn btn--ghost" href="skills/codex-usage-menu.zip" download>下載 Codex 工具</a>
         </div>
       </div>
     </section>
 
-    <section class="section section--warm">
+    <section class="section section--warm" id="available">
       <div class="section__inner">
-        <p class="eyebrow">Available Skills</p>
-        <h2 class="section-title">先開放一個，因為它最常用</h2>
-        <p class="lead">技能會逐個整理、逐個開放。下面標「準備中」的，係已經喺日常用緊、但未整理到可以交給你嘅版本。</p>
+        <p class="eyebrow">Available Skills &amp; Tools</p>
+        <h2 class="section-title">先開放兩個，實用先行</h2>
+        <p class="lead">技能與工具會逐個整理、逐個開放。下面標「準備中」的，係已經喺日常用緊、但未整理到可以交給你嘅版本。</p>
         <div class="card-grid">
           <a class="card" href="#voice">
             <div class="card__media card__media--warm"><span class="card__media-icon">🎙️</span></div>
@@ -109,6 +110,15 @@
               <h3 class="card__title">錄音筆整理</h3>
               <p class="card__excerpt">插上錄音筆，自動複製、轉文字稿，仲會出聲提你「可以拔筆」。公開版永不刪除筆內錄音。</p>
               <span class="card__meta">macOS · Python · 可離線 ASR</span>
+            </div>
+          </a>
+          <a class="card" href="#codex-usage">
+            <div class="card__media card__media--cool"><span class="card__media-icon">📊</span></div>
+            <div class="card__body">
+              <span class="card__kicker">Menu Bar · v1.0.0</span>
+              <h3 class="card__title">Codex 額度選單</h3>
+              <p class="card__excerpt">一眼睇 5 小時／每週額度同重設時間；低過 20%／10% 出聲音＋彈窗。只讀用量，不消耗 tokens。</p>
+              <span class="card__meta">macOS · Swift · Python · 可下載</span>
             </div>
           </a>
           <div class="card">
@@ -206,6 +216,76 @@ python3 transcribe.py --language yue --hotwords "NESTIR,Studio Nestir"</div>
       </div>
     </section>
 
+    <section class="section" id="codex-usage">
+      <div class="section__inner">
+        <p class="eyebrow">Tool 02 · Codex Usage Menu</p>
+        <h2 class="section-title">Codex 額度選單</h2>
+        <p class="lead">一個原生 macOS menu bar 小工具：一眼睇到 Codex 嘅 5 小時同每週額度、重設時間；低過 20% 同 10% 會出聲音＋彈窗提醒。只讀用量，不做推理，不消耗對話 tokens。</p>
+
+        <div class="skill-flow">
+          <div class="skill-step">
+            <span class="skill-step__n">1</span>
+            <div><h4>先確認 Codex 已登入</h4><p>工具會找你電腦上的 Codex app 或 CLI，經官方 app-server 讀取額度；不需要另加 API key。</p></div>
+          </div>
+          <div class="skill-step">
+            <span class="skill-step__n">2</span>
+            <div><h4>解壓，執行安裝器</h4><p><code>./install.sh</code> 會編譯 app、放到 <code>~/Applications</code>，再建立一個 LaunchAgent 令它開機自動啟動。</p></div>
+          </div>
+          <div class="skill-step">
+            <span class="skill-step__n">3</span>
+            <div><h4>Menu bar 出現「Codex …」</h4><p>點一下見到 5 小時／每週兩個窗口、進度條、重設日期同時間；按「立即更新」可手動刷新。</p></div>
+          </div>
+          <div class="skill-step">
+            <span class="skill-step__n">4</span>
+            <div><h4>低額度自動提醒</h4><p>≤20% 橙色、≤10% 紅色；每個門檻只響一次，額度回升超過門檻後才重新武裝。到 0% 會顯示重設時間。</p></div>
+          </div>
+        </div>
+
+        <div class="skill-cols">
+          <div class="skill-panel">
+            <h4>公開版會做</h4>
+            <ul>
+              <li>每 60 秒讀一次 Codex 額度（app-server，不做推理）</li>
+              <li>顯示 5 小時同每週窗口、重設時間</li>
+              <li>≤20%／≤10% 聲音＋anchored popover</li>
+              <li>本地寫一個只含額度與時間的健康紀錄</li>
+            </ul>
+          </div>
+          <div class="skill-panel skill-panel--accent">
+            <h4>公開版刻意不做</h4>
+            <ul>
+              <li>不讀取、不儲存密碼、token 或 <code>auth.json</code></li>
+              <li>不做推理、不發 prompt、不消耗對話額度</li>
+              <li>不連接第三方伺服器</li>
+              <li>不改動 Codex 本身的設定或服務</li>
+            </ul>
+            <p class="skill-note">下載包只含程式碼、安裝器同說明，不含帳號、個人路徑、日誌或 Git 歷史。</p>
+          </div>
+        </div>
+
+        <h3 class="section-title" style="font-size:26px;margin-top:44px">需要什麼</h3>
+        <dl class="skill-spec">
+          <dt>系統</dt><dd>macOS 13 或以上</dd>
+          <dt>Codex</dt><dd>已安裝 Codex app 或 CLI，並已登入</dd>
+          <dt>工具</dt><dd>Xcode Command Line Tools（<code>xcode-select --install</code>）＋ Python 3</dd>
+          <dt>安裝位置</dt><dd><code>~/Applications/Codex Usage.app</code>；LaunchAgent 用 <code>com.studionestir.codex-usage</code></dd>
+        </dl>
+
+        <h3 class="section-title" style="font-size:26px;margin-top:44px">安裝 &amp; 跑</h3>
+        <div class="skill-code"><span class="c"># 解壓後進入資料夾</span>
+cd codex-usage-menu
+chmod +x install.sh
+./install.sh</div>
+        <p class="skill-note">第一次讀取可能需要幾秒；如果顯示 <code>Codex --</code>，先確認 Codex 本身開得正常、已經登入。完整說明、移除方法同疑難排解在 README。</p>
+
+        <div class="skill-actions">
+          <a class="btn" href="skills/codex-usage-menu.zip" download>⬇ 下載工具包（zip）</a>
+          <a class="btn btn--ghost" href="skills/codex-usage-menu/README.md">看完整說明</a>
+          <a class="btn btn--ghost" href="skills/manifest.json">skills/manifest.json</a>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--warm">
       <div class="section__inner">
         <p class="eyebrow">How It's Stored</p>
@@ -215,7 +295,7 @@ python3 transcribe.py --language yue --hotwords "NESTIR,Studio Nestir"</div>
           <div class="skill-panel">
             <h4>現在（零成本）</h4>
             <ul>
-              <li>每個技能一個資料夾：<code>skills/&lt;slug&gt;/</code></li>
+              <li>每個技能／工具一個資料夾：<code>skills/&lt;slug&gt;/</code></li>
               <li>一份 <code>manifest.json</code> 做目錄</li>
               <li>一個 <code>.zip</code> 供一鍵下載</li>
               <li>全部跟網站同一個 git repo，改動有記錄</li>
