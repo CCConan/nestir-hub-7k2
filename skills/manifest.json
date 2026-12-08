@@ -81,7 +81,7 @@
       "name": "資料夾 Emoji 命名",
       "name_en": "Folder Emoji Naming",
       "status": "available",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "summary": "決定資料夾幾時可以加 emoji 前綴、幾時一定唔可以；附掃描工具，預設只報告，唔會改你任何檔名。",
       "tags": [
         "命名",
@@ -97,7 +97,15 @@
       "entry": "emoji_audit.py",
       "docs": "skills/folder-emoji-naming/SKILL.md",
       "download": "skills/folder-emoji-naming.zip",
-      "license": "MIT"
+      "license": "MIT",
+      "gallery": [
+        "assets/skills/folder-emoji-naming/hero.png",
+        "assets/skills/folder-emoji-naming/01-four-gates.png",
+        "assets/skills/folder-emoji-naming/02-audit-run.png",
+        "assets/skills/folder-emoji-naming/03-before-after.png",
+        "assets/skills/folder-emoji-naming/04-vocabulary.png",
+        "assets/skills/folder-emoji-naming/05-pitfalls.png"
+      ]
     }
   ]
 }

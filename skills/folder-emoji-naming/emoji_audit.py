@@ -24,7 +24,8 @@ PREFIX = re.compile(r"^[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF]\s")
 CODE_EXT = {".py", ".js", ".mjs", ".ts", ".sh", ".rb", ".go", ".rs", ".swift",
             ".java", ".php", ".yaml", ".yml", ".json", ".toml", ".ini", ".cfg", ".plist"}
 DOC_EXT = {".md", ".txt", ".pdf", ".docx", ".xlsx", ".csv", ".eml", ".rtf", ".pages", ".numbers",
-           ".jpg", ".jpeg", ".png", ".heic", ".webp", ".gif", ".mp4", ".mov", ".mp3", ".wav", ".m4a"}
+           ".jpg", ".jpeg", ".png", ".heic", ".webp", ".gif", ".mp4", ".mov", ".mp3", ".wav", ".m4a",
+           ".svg", ".ai", ".psd", ".indd", ".eps", ".tiff", ".sketch", ".fig"}
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build",
              "target", "vendor", ".cache", ".next", ".idea", ".DS_Store"}
 

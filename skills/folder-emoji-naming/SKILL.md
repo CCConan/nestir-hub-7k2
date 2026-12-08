@@ -2,7 +2,7 @@
 name: folder-emoji-naming
 description: Decide whether a folder may take an emoji prefix, and rename it without breaking links or automation.
 license: MIT
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Folder Emoji Naming

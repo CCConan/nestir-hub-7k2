@@ -567,6 +567,37 @@
         transition: background .24s ease, transform .24s ease;
       }
       .story-tool:hover .story-tool__cta { background: #F0C98A; transform: translateY(-1px); }
+      /* —— 工具細節：大圖 + 縮圖 + 燈箱 —— */
+      .tool-detail { scroll-margin-top: 92px; margin-top: 64px; padding-top: 44px; border-top: 1px solid rgba(247,243,236,.14); }
+      .tool-detail__h { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500;
+        font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 10px; color: #F7F3EC; }
+      .tool-detail__lede { max-width: 620px; margin: 0 0 28px; font-size: 16px; line-height: 1.8;
+        color: rgba(247,243,236,.72); }
+      .tool-detail__hero { margin: 0 0 18px; }
+      .tool-detail__hero img { width: 100%; height: auto; display: block; border-radius: 18px;
+        border: 1px solid rgba(247,243,236,.18); }
+      .tool-detail__thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+      .tool-detail__thumbs a { display: block; text-decoration: none; color: inherit; }
+      .tool-detail__thumbs img { width: 100%; height: auto; display: block; border-radius: 12px;
+        border: 1px solid rgba(247,243,236,.16); transition: transform .25s ease, border-color .25s ease; }
+      .tool-detail__thumbs a:hover img { transform: translateY(-3px); border-color: rgba(233,179,106,.55); }
+      .tool-detail__cap { display: block; margin-top: 8px; font-size: 13px; line-height: 1.5;
+        color: rgba(247,243,236,.62); }
+      .tool-detail__foot { margin: 26px 0 0; font-size: 15px; color: rgba(247,243,236,.72); }
+      .tool-detail__foot a { color: #E9B36A; text-underline-offset: 3px; }
+      .lightbox-on { overflow: hidden; }
+      .lb { position: fixed; inset: 0; z-index: 999; display: none; place-items: center;
+        background: rgba(8,14,20,.94); padding: 4vmin; cursor: zoom-out; }
+      .lb[open] { display: grid; }
+      .lb img { max-width: 100%; max-height: 88vh; border-radius: 10px;
+        box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+      .lb__cap { margin-top: 14px; text-align: center; font-size: 14px; color: rgba(247,243,236,.72); }
+      .lb__x { position: absolute; top: 18px; right: 22px; font-size: 28px; line-height: 1;
+        color: rgba(247,243,236,.8); background: none; border: 0; cursor: pointer; }
+      @media (max-width: 900px) {
+        .tool-detail__thumbs { grid-template-columns: repeat(2, 1fr); }
+        .tool-detail { margin-top: 46px; padding-top: 34px; }
+      }
       .story-note {
         max-width: 720px;
         margin: 24px 0 0;
@@ -864,6 +895,55 @@
             </a>
           </div>
 
+          <section class="tool-detail" id="folder-emoji-guide" aria-labelledby="folder-emoji-guide-h">
+            <h2 class="tool-detail__h" id="folder-emoji-guide-h">點用 · 六張圖講完</h2>
+            <p class="tool-detail__lede">四條閘、真實輸出、改名前後、詞彙表，同我實測撞過嘅坑。撳任何一張可以放大。</p>
+
+            <figure class="tool-detail__hero">
+              <a href="assets/skills/folder-emoji-naming/hero.png" data-lb
+                 data-cap="資料夾 Emoji 命名 —— 一個 emoji，一眼認出一個資料夾">
+                <img src="assets/skills/folder-emoji-naming/hero.png" width="1200" height="630"
+                     alt="資料夾 Emoji 命名：一個 emoji，一眼認出一個資料夾。" loading="lazy" />
+              </a>
+            </figure>
+
+            <div class="tool-detail__thumbs">
+              <a href="assets/skills/folder-emoji-naming/01-four-gates.png" data-lb
+                 data-cap="01 · 四條閘：全部過才可以加">
+                <img src="assets/skills/folder-emoji-naming/01-four-gates.png" width="1200" height="750"
+                     alt="四條閘：人會開嚟睇、零程式引用、唔會被壓縮去 Windows、唔係 gitignore 精確配對。"
+                     loading="lazy" />
+                <span class="tool-detail__cap">01 · 四條閘</span>
+              </a>
+              <a href="assets/skills/folder-emoji-naming/02-audit-run.png" data-lb
+                 data-cap="02 · 真實輸出：跑一次，逐個資料夾話你知">
+                <img src="assets/skills/folder-emoji-naming/02-audit-run.png" width="1200" height="750"
+                     alt="終端機畫面顯示 emoji_audit.py 的 pass、fail、skip 報告。" loading="lazy" />
+                <span class="tool-detail__cap">02 · 真實輸出</span>
+              </a>
+              <a href="assets/skills/folder-emoji-naming/03-before-after.png" data-lb
+                 data-cap="03 · 前與後：只改過齊四條閘嘅">
+                <img src="assets/skills/folder-emoji-naming/03-before-after.png" width="1200" height="750"
+                     alt="改名前後對照：三個資料夾加上了 emoji，其餘保持原狀。" loading="lazy" />
+                <span class="tool-detail__cap">03 · 前與後</span>
+              </a>
+              <a href="assets/skills/folder-emoji-naming/04-vocabulary.png" data-lb
+                 data-cap="04 · 詞彙表：同類用同一個符號">
+                <img src="assets/skills/folder-emoji-naming/04-vocabulary.png" width="1200" height="750"
+                     alt="十六個 emoji 與對應的資料夾類別。" loading="lazy" />
+                <span class="tool-detail__cap">04 · 詞彙表</span>
+              </a>
+              <a href="assets/skills/folder-emoji-naming/05-pitfalls.png" data-lb
+                 data-cap="05 · 三個實測撞過嘅坑">
+                <img src="assets/skills/folder-emoji-naming/05-pitfalls.png" width="1200" height="750"
+                     alt="三個實測陷阱：前綴匹配失效、zip 亂碼、gitignore 改名失效。" loading="lazy" />
+                <span class="tool-detail__cap">05 · 實測陷阱</span>
+              </a>
+            </div>
+
+            <p class="tool-detail__foot">下載：<a href="skills/folder-emoji-naming.zip" download>folder-emoji-naming.zip</a> · 規則、掃描工具、說明，共 5 個檔。</p>
+          </section>
+
           <p class="story-note">這些工具都是在 Mac 上做的。檔案裡有完整說明；想先了解，寫信給我們：<a href="mailto:support@studionestir.com">support@studionestir.com</a>。</p>
         </div>
       </section>
@@ -880,6 +960,40 @@
       <a class="site-footer__home" href="mailto:support@studionestir.com">✉ support@studionestir.com</a>
       <a class="site-footer__home" href="index.html">⌂ HOME</a>
     </footer>
+  <script>
+    (function () {
+      var box = null, capEl = null, imgEl = null;
+      function close() {
+        if (!box) return;
+        box.removeAttribute('open');
+        document.body.classList.remove('lightbox-on');
+      }
+      function open(href, cap) {
+        if (!box) {
+          box = document.createElement('div');
+          box.className = 'lb';
+          box.innerHTML = '<button class="lb__x" aria-label="關閉">×</button>' +
+                          '<div><img alt=""><p class="lb__cap"></p></div>';
+          document.body.appendChild(box);
+          capEl = box.querySelector('.lb__cap');
+          imgEl = box.querySelector('img');
+          box.addEventListener('click', close);
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+        }
+        imgEl.src = href;
+        imgEl.alt = cap || '';
+        capEl.textContent = cap || '';
+        box.setAttribute('open', '');
+        document.body.classList.add('lightbox-on');
+      }
+      document.querySelectorAll('a[data-lb]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          open(a.getAttribute('href'), a.getAttribute('data-cap'));
+        });
+      });
+    })();
+  </script>
     <script src="src/nav.js" defer></script>
   </body>
 </html>
