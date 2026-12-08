@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>NESTIR 產品小鎮 · 3D 場景</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --ink:#142E47; --muted:#496576; --card:rgba(255,255,255,.9);
+    --accent:#2F6B54; --warm:#B9825A;
+    --shadow:0 10px 30px rgba(20,46,71,.14), 0 2px 6px rgba(20,46,71,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#E9EAE7;color:var(--ink);
+    font-family:"Century Gothic",-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  #app{position:fixed;inset:0}
+  #vignette{position:fixed;inset:0;pointer-events:none;z-index:2;
+    background:radial-gradient(120% 95% at 50% 42%, rgba(0,0,0,0) 55%, rgba(20,46,71,.16) 100%)}
+  canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+  canvas:active{cursor:grabbing}
+
+  .hud{position:fixed;pointer-events:none;z-index:5}
+  #topbar{top:12px;left:12px;right:12px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+  .brand{pointer-events:auto;background:var(--card);backdrop-filter:blur(10px);border:1px solid #fff;
+    border-radius:14px;padding:9px 13px;box-shadow:var(--shadow)}
+  .brand b{font-size:13px;letter-spacing:.04em}
+  .brand span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:.05em}
+  #modes{pointer-events:auto;display:flex;gap:4px;background:var(--card);backdrop-filter:blur(10px);
+    border:1px solid #fff;border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+  #modes button{border:0;background:transparent;border-radius:999px;padding:7px 11px;font-size:11.5px;
+    color:var(--muted);cursor:pointer;font-family:inherit;transition:.18s}
+  #modes button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+  #labels{position:fixed;inset:0;pointer-events:none;z-index:4}
+  .pin{position:absolute;left:0;top:0;transform:translate(-50%,-50%);
+    background:rgba(255,255,255,.94);border-radius:11px;padding:6px 9px;box-shadow:var(--shadow);
+    font-size:11.5px;line-height:1.3;white-space:nowrap;will-change:transform;opacity:0;transition:opacity .3s;
+    border:1px solid rgba(20,46,71,.06)}
+  .pin .k{display:block;font-size:9.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .pin .v{font-weight:700;color:var(--ink)}
+  .pin .tag{display:inline-block;margin-top:3px;font-size:9px;padding:1px 5px;border-radius:999px;
+    background:#EAF1EE;color:#2F6B54;letter-spacing:.02em}
+
+  /* 產品卡 */
+  #panel{position:fixed;right:12px;bottom:12px;width:250px;z-index:6;pointer-events:auto;
+    background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border:1px solid #fff;border-radius:18px;
+    box-shadow:var(--shadow);padding:12px;display:none}
+  #panel.on{display:block}
+  #panel img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#F4F7F7;display:block}
+  #panel h3{margin:9px 0 2px;font-size:15px}
+  #panel .en{font-size:11px;color:var(--muted);letter-spacing:.04em}
+  #panel .meta{margin-top:7px;font-size:10.5px;color:var(--muted)}
+  #panel .meta em{font-style:normal;background:#EAF1EE;color:#2F6B54;padding:1px 6px;border-radius:999px}
+  #panel a{display:block;margin-top:10px;text-align:center;text-decoration:none;background:var(--ink);
+    color:#fff;border-radius:10px;padding:9px;font-size:12px;font-weight:700}
+  #panel .close{position:absolute;top:8px;right:10px;border:0;background:rgba(20,46,71,.06);border-radius:50%;
+    width:24px;height:24px;cursor:pointer;font-size:13px;color:var(--ink);line-height:1}
+
+  #hint{position:fixed;left:12px;bottom:12px;font-size:10.5px;color:#43545f;background:rgba(255,255,255,.82);
+    border-radius:999px;padding:8px 12px;box-shadow:var(--shadow);z-index:5;pointer-events:none}
+  #loading{position:fixed;inset:0;display:grid;place-items:center;background:#E9EAE7;z-index:20;
+    font-size:13px;color:var(--muted);letter-spacing:.08em;transition:opacity .5s}
+  #loading.done{opacity:0;pointer-events:none}
+  @media (max-width:640px){
+    #panel{width:calc(100% - 24px);right:12px}
+    #hint{display:none}
+    .pin{font-size:10px;padding:4px 7px;border-radius:9px}
+    .pin .k{display:none}
+    .pin .tag{display:none}
+    .brand b{font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="vignette"></div>
+<div id="labels"></div>
+
+<div class="hud" id="topbar">
+  <div class="brand"><b>NESTIR 產品小鎮</b><span>ISOMETRIC · 拖曳轉視角</span></div>
+  <div id="modes" role="group" aria-label="場景模式">
+    <button data-mode="day" aria-pressed="true">白天</button>
+    <button data-mode="night" aria-pressed="false">夜晚</button>
+    <button data-mode="rain" aria-pressed="false">雨天</button>
+  </div>
+</div>
+
+<div id="panel" role="dialog" aria-label="產品資料">
+  <button class="close" id="panelClose" aria-label="關閉">×</button>
+  <img id="panelImg" alt="" />
+  <h3 id="panelName">—</h3>
+  <div class="en" id="panelEn"></div>
+  <div class="meta" id="panelMeta"></div>
+  <a id="panelLink" href="#" target="_top" rel="noopener">在 3D Print Shop 睇 →</a>
+</div>
+
+<div id="hint">拖曳 旋轉視角 · 滾輪／雙指 縮放 · 點攤位 睇產品</div>
+<div id="loading">載入場景中…</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/" } }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './vendor/controls/OrbitControls.js';
+import { GLTFLoader } from './vendor/loaders/GLTFLoader.js';
+
+/* ───────── 產品資料（來源標籤跟 printshop 一致：實物相／3D Render／AI 概念圖） ───────── */
+const PRODUCTS = [
+  { slug:'dish-rack',        name:'碟架',            en:'Dish Rack',        src:'實物相',    model:'models/dish-rack.glb' },
+  { slug:'clock-stand',      name:'時鐘架',          en:'Clock Stand',      src:'3D Render', model:'models/clock-stand.glb' },
+  { slug:'magma-vase',       name:'熔岩花瓶',        en:'Magma Vase',       src:'實物相',    model:'models/magma-vase.glb' },
+  { slug:'ams-number-tag',   name:'AMS 編號標籤',    en:'AMS Number Tag',   src:'實物相',    model:'models/ams-number-tag.glb' },
+  { slug:'phone-stand',      name:'手機座',          en:'PHONE Stand',      src:'實物相',    photo:'products/phone-stand.webp' },
+  { slug:'mighty-stand',     name:'Mighty+ 底座',    en:'Vaporizer Stand',  src:'實物相',    photo:'products/mighty-stand.webp' },
+  { slug:'lego-holder',      name:'Lego 手耳機架',   en:'Lego Hand Holder', src:'3D Render', photo:'products/lego-holder.webp' },
+  { slug:'switch2-mouse',    name:'Switch 2 滑鼠外殼', en:'Switch2 Mouse',  src:'實物相',    photo:'products/switch2-mouse.webp' }
+];
+
+/* ───────── renderer / scene ───────── */
+const app = document.getElementById('app');
+const labelLayer = document.getElementById('labels');
+const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const SKY = { day:0xE9EAE7, night:0x16202e, rain:0xaeb9c2 };
+scene.background = new THREE.Color(SKY.day);
+scene.fog = new THREE.Fog(SKY.day, 48, 104);
+
+const NEED_W = 16.6, NEED_H = 12.3;
+const camera = new THREE.OrthographicCamera(-1,1,1,-1,0.1,300);
+function fitCamera(){
+  const aspect = innerWidth/innerHeight;
+  let halfW, halfH;
+  if (aspect >= NEED_W/NEED_H) { halfH = NEED_H; halfW = halfH*aspect; }
+  else { halfW = NEED_W; halfH = halfW/aspect; }
+  camera.left=-halfW; camera.right=halfW; camera.top=halfH; camera.bottom=-halfH;
+  camera.zoom = (aspect < 0.85) ? 1.55 : 1.0;
+  camera.updateProjectionMatrix();
+}
+fitCamera();
+const ISO = new THREE.Vector3(1,0.82,1).normalize();
+camera.position.copy(ISO).multiplyScalar(70);
+camera.lookAt(0,0,0);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0,1.6,0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.enablePan = false;
+controls.minPolarAngle = THREE.MathUtils.degToRad(28);
+controls.maxPolarAngle = THREE.MathUtils.degToRad(74);
+controls.minZoom = 0.55; controls.maxZoom = 3.0;
+controls.rotateSpeed = 0.55; controls.zoomSpeed = 0.8;
+controls.update();
+
+/* ───────── 燈光 ───────── */
+const hemi = new THREE.HemisphereLight(0xffffff, 0xc9d8de, 1.0);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff4e2, 2.45);
+sun.position.set(20, 30, 14);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:100});
+sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
+scene.add(sun);
+const rim = new THREE.DirectionalLight(0x9fc6d8, 0.45);
+rim.position.set(-18,12,-16); scene.add(rim);
+const ambient = new THREE.AmbientLight(0xffffff, 0.18);
+scene.add(ambient);
+
+/* ───────── 材質 ───────── */
+const M = (c,o={}) => new THREE.MeshStandardMaterial({ color:c, roughness:.82, metalness:.02, ...o });
+const MAT = {
+  ground:M(0xE4E8DF,{roughness:.95}), grass:M(0xBACFA8,{roughness:1}),
+  road:M(0xB9C0C4,{roughness:.9}), line:M(0xFAFBF8,{roughness:.9}),
+  stall:M(0xF7F5F0), stallTop:M(0x2F6B54), stallTop2:M(0xB9825A),
+  wood:M(0xC8A97E), metal:M(0x9AA7AE,{metalness:.5,roughness:.45}),
+  trunk:M(0x8A6A4B), leaf:M(0x6FA06A,{roughness:.95}), leaf2:M(0x8FBB7D,{roughness:.95}),
+  glass:new THREE.MeshStandardMaterial({color:0x9EC7D8,roughness:.18,metalness:.15,emissive:0xFFD9A0,emissiveIntensity:0}),
+  plinth:M(0xEFF3F2,{roughness:.6}), plinthTop:M(0xDFE7E4,{roughness:.5}),
+  podium:M(0x2F6B54,{roughness:.62})
+};
+
+const town = new THREE.Group(); scene.add(town);
+const add = (geo, mat, x,y,z, parent=town) => {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(x,y,z); m.castShadow = m.receiveShadow = true; parent.add(m); return m;
+};
+const shadowTex = (() => {
+  const c = document.createElement('canvas'); c.width=c.height=128;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(64,64,3,64,64,62);
+  grd.addColorStop(0,'rgba(18,38,52,0.40)');
+  grd.addColorStop(.5,'rgba(18,38,52,0.17)');
+  grd.addColorStop(1,'rgba(18,38,52,0)');
+  g.fillStyle = grd; g.beginPath(); g.arc(64,64,62,0,Math.PI*2); g.fill();
+  return new THREE.CanvasTexture(c);
+})();
+const shadowMat = new THREE.MeshBasicMaterial({map:shadowTex, transparent:true, depthWrite:false, opacity:.9, toneMapped:false});
+function softShadow(parent, r, x=0, z=0){
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(r*2, r*2), shadowMat);
+  m.rotation.x = -Math.PI/2; m.position.set(x,0.055,z); m.renderOrder = 1;
+  parent.add(m); return m;
+}
+
+/* ───────── 地面 / 道路 ───────── */
+add(new THREE.BoxGeometry(29,0.7,29), MAT.ground, 0,-0.35,0).receiveShadow = true;
+add(new THREE.BoxGeometry(29,0.04,3.0), MAT.road, 0,0.02,0);
+add(new THREE.BoxGeometry(3.0,0.04,29), MAT.road, 0,0.02,0);
+for (let i=-13;i<=13;i+=3.2){
+  add(new THREE.BoxGeometry(1.4,0.02,0.15), MAT.line, i,0.05,0);
+  add(new THREE.BoxGeometry(0.15,0.02,1.4), MAT.line, 0,0.05,i);
+}
+
+/* 中央廣場 + NESTIR 徽章 */
+const plaza = add(new THREE.CylinderGeometry(3.4,3.4,0.1,48), MAT.plinthTop, 0,0.05,0);
+plaza.receiveShadow = true;
+(function medallion(){
+  const S=512, c=document.createElement('canvas'); c.width=c.height=S;
+  const g=c.getContext('2d');
+  g.clearRect(0,0,S,S);
+  g.strokeStyle='#2F6B54'; g.lineWidth=9; g.beginPath(); g.arc(256,256,232,0,Math.PI*2); g.stroke();
+  g.strokeStyle='rgba(47,107,84,.45)'; g.lineWidth=3; g.beginPath(); g.arc(256,256,196,0,Math.PI*2); g.stroke();
+  g.fillStyle='#142E47'; g.textAlign='center'; g.textBaseline='middle';
+  g.font='700 74px "Century Gothic",sans-serif'; g.fillText('NESTIR', 256, 232);
+  g.fillStyle='#496576'; g.font='500 27px "Century Gothic",sans-serif';
+  g.fillText('3D PRINT STUDIO', 256, 292);
+  const tex=new THREE.CanvasTexture(c); tex.colorSpace=THREE.SRGBColorSpace;
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(3.0,64),
+    new THREE.MeshBasicMaterial({map:tex, transparent:true, toneMapped:false, depthWrite:false}));
+  disc.rotation.x=-Math.PI/2; disc.position.y=0.115; disc.renderOrder=2; town.add(disc);
+})();
+
+/* ───────── 樹 / 燈 ───────── */
+function tree(x,z,s=1){
+  const g=new THREE.Group(); g.position.set(x,0,z); g.scale.setScalar(s); town.add(g);
+  softShadow(g,1.45);
+  add(new THREE.CylinderGeometry(.16,.22,1.1,7), MAT.trunk, 0,.55,0, g);
+  add(new THREE.IcosahedronGeometry(.95,0), MAT.leaf, 0,1.75,0, g);
+  add(new THREE.IcosahedronGeometry(.6,0), MAT.leaf2, .4,2.2,.16, g);
+}
+[[-14.5,-3],[-14.8,4.5],[-11,13.5],[0,14.8],[11.5,13.8],[14.6,3.4],[14.2,-4],[-4.5,-14.6],[5.5,14.6],[-13.5,10]].forEach(([x,z],i)=>tree(x,z,.9+(i%3)*.1));
+
+function lamp(x,z){
+  const g=new THREE.Group(); g.position.set(x,0,z); town.add(g);
+  softShadow(g,.55);
+  add(new THREE.CylinderGeometry(.07,.09,3.2,6), MAT.metal, 0,1.6,0, g);
+  const bulb = add(new THREE.SphereGeometry(.17,10,8),
+    new THREE.MeshStandardMaterial({color:0xFFF0CF, emissive:0xFFCF87, emissiveIntensity:.2}), 0,3.3,0, g);
+  const light = new THREE.PointLight(0xFFB877, 0, 16, 1.6); light.position.set(0,3.2,0); g.add(light);
+  return {light, bulb};
+}
+const lamps = [[-3.2,-3.2],[3.2,3.2],[-3.2,3.2],[3.2,-3.2]].map(([x,z])=>lamp(x,z));
+
+/* ───────── 攤位 ───────── */
+const loader = new GLTFLoader();
+const pickables = [];
+const billboards = [];
+
+function makeBillboardTexture(photoPath, label, srcTag){
+  const W=512, H=384;
+  const c = document.createElement('canvas'); c.width=W; c.height=H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#F7F5F0'; g.fillRect(0,0,W,H);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const img = new Image();
+  img.onload = () => {
+    // cover 置中
+    const ir = img.width/img.height, cr = (W-40)/(H-110);
+    let dw = W-40, dh = dw/ir;
+    if (dh > H-110) { dh = H-110; dw = dh*ir; }
+    g.drawImage(img, (W-dw)/2, 24+(H-110-dh)/2, dw, dh);
+    g.fillStyle = '#142E47';
+    g.font = '600 26px "Century Gothic", "PingFang TC", sans-serif';
+    g.fillText(label, 22, H-46);
+    g.fillStyle = '#2F6B54';
+    g.font = '500 17px "Century Gothic", "PingFang TC", sans-serif';
+    g.fillText(srcTag, 22, H-18);
+    g.strokeStyle = 'rgba(20,46,71,.14)'; g.lineWidth = 3; g.strokeRect(1.5,1.5,W-3,H-3);
+    tex.needsUpdate = true;
+  };
+  img.src = photoPath;
+  return tex;
+}
+
+function photoBoard(p){
+  const W=640,H=470, c=document.createElement('canvas'); c.width=W;c.height=H;
+  const g=c.getContext('2d');
+  g.fillStyle='#FFFFFF'; g.fillRect(0,0,W,H);
+  const tex=new THREE.CanvasTexture(c); tex.colorSpace=THREE.SRGBColorSpace;
+  const img=new Image();
+  img.onload=()=>{
+    const pad=18, capH=86;
+    const availW=W-pad*2, availH=H-capH-pad;
+    const ir=img.width/img.height;
+    let dw=availW, dh=dw/ir;
+    if(dh>availH){ dh=availH; dw=dh*ir; }
+    g.fillStyle='#F4F7F7'; g.fillRect(0,0,W,H);
+    g.drawImage(img,(W-dw)/2,pad+(availH-dh)/2,dw,dh);
+    g.fillStyle='#142E47'; g.font='700 34px "PingFang TC","Century Gothic",sans-serif';
+    g.textBaseline='middle'; g.fillText(p.name, pad, H-capH+26);
+    g.fillStyle='#496576'; g.font='500 21px "Century Gothic",sans-serif';
+    g.fillText(p.en, pad, H-capH+58);
+    g.fillStyle='#2F6B54'; g.font='600 19px "PingFang TC",sans-serif';
+    g.fillText(p.src, W-pad-64, H-capH+26);
+    g.strokeStyle='rgba(20,46,71,.16)'; g.lineWidth=4; g.strokeRect(2,2,W-4,H-4);
+    tex.needsUpdate=true;
+  };
+  img.src=p.photo;
+  return tex;
+}
+
+/* 真 3D 模型：開放式展台，產品係主角 */
+function podium(p, x, z){
+  const g=new THREE.Group(); g.position.set(x,0,z); town.add(g);
+  softShadow(g, 2.3);
+  add(new THREE.CylinderGeometry(1.16,1.3,0.28,36), MAT.plinth, 0,0.14,0, g);
+  add(new THREE.CylinderGeometry(0.94,1.02,0.62,36), MAT.podium, 0,0.59,0, g);
+  const ring = add(new THREE.TorusGeometry(1.2,0.035,8,48), MAT.metal, 0,0.28,0, g);
+  ring.rotation.x = Math.PI/2;
+
+  const pivot = new THREE.Group(); pivot.position.set(0,0.92,0); g.add(pivot);
+  loader.load(p.model, gltf => {
+    const obj = gltf.scene;
+    obj.traverse(o => { if (o.isMesh){
+      o.castShadow = true; o.receiveShadow = true;
+      o.material = new THREE.MeshStandardMaterial({ color:0xF2EDE4, roughness:.5, metalness:.06 });
+    }});
+    const box = new THREE.Box3().setFromObject(obj);
+    const size = box.getSize(new THREE.Vector3());
+    const s = 2.65 / Math.max(size.x, size.y, size.z);
+    obj.scale.setScalar(s);
+    const b2 = new THREE.Box3().setFromObject(obj);
+    obj.position.y -= b2.min.y;
+    pivot.add(obj);
+    pivot.userData.spin = 0.22 + Math.random()*0.12;
+    spinning.push(pivot);
+    loaded++;
+    if (loaded === PRODUCTS.filter(q=>q.model).length) finishLoading();
+  }, undefined, err => { console.warn('model fail', p.slug, err); loaded++; });
+
+  const hit = add(new THREE.BoxGeometry(2.9,3.4,2.9), new THREE.MeshBasicMaterial({visible:false}), 0,1.7,0, g);
+  hit.userData.product = p; pickables.push(hit);
+}
+
+/* 產品相看板：細攤位，正面朝向預設鏡頭 */
+function stall(p, x, z){
+  const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y = 0.22; town.add(g);
+  softShadow(g, 3.2);
+  add(new THREE.BoxGeometry(4.6,0.18,3.4), MAT.plinth, 0,0.09,0, g);
+  add(new THREE.BoxGeometry(4.4,3.2,0.16), MAT.stall, 0,1.8,-1.5, g);   // 背板
+  add(new THREE.BoxGeometry(4.0,0.72,0.85), MAT.wood, 0,0.54,1.0, g);   // 櫃枱
+  const c1 = add(new THREE.BoxGeometry(4.9,0.15,1.4), MAT.stallTop2, 0,3.5,0.35, g);
+  c1.rotation.x = -0.1;
+  add(new THREE.BoxGeometry(0.13,3.5,0.13), MAT.metal, -2.2,1.75,0.9, g);
+  add(new THREE.BoxGeometry(0.13,3.5,0.13), MAT.metal,  2.2,1.75,0.9, g);
+
+  const tex = photoBoard(p);
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(3.2,2.35),
+    new THREE.MeshBasicMaterial({map:tex, toneMapped:false}));
+  board.position.set(0,2.15,-1.4); g.add(board);
+  billboards.push(tex);
+
+  const hit = add(new THREE.BoxGeometry(4.6,3.6,3.4), new THREE.MeshBasicMaterial({visible:false}), 0,1.8,0, g);
+  hit.userData.product = p; pickables.push(hit);
+}
+
+/* 小訪客：令場景有生活感 */
+function visitor(x,z,c){
+  const g=new THREE.Group(); g.position.set(x,0,z); town.add(g);
+  softShadow(g,.5);
+  const body=add(new THREE.CapsuleGeometry(.17,.34,4,10), new THREE.MeshStandardMaterial({color:c,roughness:.85}), 0,.52,0, g);
+  add(new THREE.SphereGeometry(.15,14,12), new THREE.MeshStandardMaterial({color:0xF0D2B6,roughness:.8}), 0,.95,0, g);
+  return g;
+}
+
+const spinning = [];
+let loaded = 0;
+
+const NORTH = [-8.6,-2.9,2.9,8.6];
+const SOUTH = [-9.8,-3.3,3.3,9.8];
+const modelProducts = PRODUCTS.filter(p=>p.model);
+const photoProducts = PRODUCTS.filter(p=>!p.model);
+modelProducts.forEach((p,i)=>podium(p, NORTH[i], -6.9));
+photoProducts.forEach((p,i)=>stall(p, SOUTH[i], 7.5));
+visitor(-6.2,-6.2,0x2F6B54); visitor(0.6,-6.4,0xB9825A);
+visitor(-7.4,6.6,0x496576); visitor(4.6,6.4,0x8FBB7D);
+
+/* ───────── HTML 標籤 ───────── */
+const pins = PRODUCTS.map(p => {
+  const el = document.createElement('div');
+  el.className = 'pin';
+  el.innerHTML = `<span class="k">NESTIR · ${p.en}</span><span class="v">${p.name}</span>`
+               + `<span class="tag">${p.src}</span>`;
+  labelLayer.appendChild(el);
+  const isModel = !!p.model;
+  const idx = PRODUCTS.filter(q => !!q.model === isModel).indexOf(p);
+  const pos = new THREE.Vector3(isModel ? NORTH[idx] : SOUTH[idx], isModel ? 3.85 : 4.7, isModel ? -6.9 : 7.5);
+  return { el, pos, product:p };
+});
+
+const v3 = new THREE.Vector3();
+const placed = [];
+function updateLabels(){
+  const w = innerWidth, h = innerHeight;
+  placed.length = 0;
+  pins.forEach(({el,pos}) => {
+    v3.copy(pos).project(camera);
+    const visible = v3.z < 1;
+    el.style.opacity = visible ? '1' : '0';
+    if (!visible) return;
+    const halfW = el.offsetWidth/2 + 6;
+    const x = Math.min(w - halfW, Math.max(halfW, (v3.x*0.5+0.5)*w));
+    let y = (-v3.y*0.5+0.5)*h;
+    const tx = w < 640 ? 104 : 150, ty = w < 640 ? 32 : 52;
+    let guard = 0;
+    while (placed.some(q => Math.abs(q.x-x)<tx && Math.abs(q.y-y)<ty) && guard<8){ y += ty; guard++; }
+    placed.push({x,y});
+    el.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+  });
+}
+
+/* ───────── 點擊 → 產品卡 ───────── */
+const panel = document.getElementById('panel');
+const ray = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+let downAt = null;
+
+function showPanel(p){
+  document.getElementById('panelImg').src = `products/${p.slug}.webp`;
+  document.getElementById('panelImg').alt = `${p.name} ${p.en}`;
+  document.getElementById('panelName').textContent = p.name;
+  document.getElementById('panelEn').textContent = p.en;
+  document.getElementById('panelMeta').innerHTML = `<em>${p.src}</em> · ${p.model ? '3D 模型（實體轉檔）' : '產品相看板'}`;
+  document.getElementById('panelLink').href = `../printshop.html#p-${p.slug}`;
+  panel.classList.add('on');
+}
+document.getElementById('panelClose').addEventListener('click', () => panel.classList.remove('on'));
+
+renderer.domElement.addEventListener('pointerdown', e => { downAt = {x:e.clientX, y:e.clientY}; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!downAt) return;
+  const moved = Math.hypot(e.clientX-downAt.x, e.clientY-downAt.y);
+  downAt = null;
+  if (moved > 6) return;                       // 拖曳唔算點擊
+  ndc.x = (e.clientX/innerWidth)*2 - 1;
+  ndc.y = -(e.clientY/innerHeight)*2 + 1;
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(pickables, true)[0];
+  if (hit){
+    let o = hit.object;
+    while (o && !o.userData.product) o = o.parent;
+    if (o) showPanel(o.userData.product);
+  }
+});
+
+/* ───────── 雨 ───────── */
+const RAIN_N = 1500, DROP = 0.85;
+const rainGeo = new THREE.BufferGeometry();
+const rainPos = new Float32Array(RAIN_N*6);
+for (let i=0;i<RAIN_N;i++){
+  const x=(Math.random()-.5)*38, y=Math.random()*22, z=(Math.random()-.5)*38;
+  rainPos.set([x,y,z,x+.04,y-DROP,z], i*6);
+}
+rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos,3));
+const rain = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({
+  color:0xDCF0FF, transparent:true, opacity:.8, depthWrite:false}));
+rain.visible = false; scene.add(rain);
+
+/* ───────── 模式 ───────── */
+const state = { mode:'day' };
+function setMode(mode){
+  state.mode = mode;
+  const night = mode==='night', wet = mode==='rain';
+  scene.background.set(night?SKY.night:wet?SKY.rain:SKY.day);
+  scene.fog.color.set(night?SKY.night:wet?SKY.rain:SKY.day);
+  scene.fog.near = night?42:48; scene.fog.far = night?84:104;
+  hemi.intensity = night?.62:wet?.85:1.0;
+  hemi.color.set(night?0x8FA7C8:0xffffff);
+  sun.intensity = night?.42:wet?.8:2.45;
+  sun.color.set(night?0xB9CDEF:wet?0xDFE6EA:0xFFF4E2);
+  rim.intensity = night?.35:.45;
+  ambient.intensity = night?.7:.18;
+  renderer.toneMappingExposure = night?1.6:wet?.95:1.05;
+  lamps.forEach(l => { l.light.intensity = night?14:0; l.bulb.material.emissiveIntensity = night?3.2:.2; });
+  rain.visible = wet;
+  document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode===mode)));
+}
+document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+/* ───────── 載入完成 ───────── */
+function finishLoading(){
+  document.getElementById('loading').classList.add('done');
+  window.__ready = true;
+}
+
+/* ───────── 迴圈 ───────── */
+const clock = new THREE.Clock();
+let frames = 0;
+function tick(){
+  const dt = Math.min(clock.getDelta(), .05);
+  if (rain.visible){
+    const p = rainGeo.attributes.position.array;
+    for (let i=0;i<RAIN_N;i++){ const k=i*6;
+      p[k+1]-=dt*19; p[k+4]-=dt*19;
+      if (p[k+1]<0){ p[k+1]=22; p[k+4]=22-DROP; } }
+    rainGeo.attributes.position.needsUpdate = true;
+  }
+  spinning.forEach(o => { o.rotation.y += dt * o.userData.spin; });
+  controls.update();
+  updateLabels();
+  renderer.render(scene, camera);
+  frames++;
+  if (frames === 4 && loaded === 0) finishLoading();   // 冇 3D 模型都唔好卡住
+  requestAnimationFrame(tick);
+}
+tick();
+
+addEventListener('resize', () => { fitCamera(); renderer.setSize(innerWidth, innerHeight); });
+addEventListener('orientationchange', () => setTimeout(fitCamera, 250));
+
+/* 測試 hook */
+window.__scene = {
+  setMode,
+  orbit(deg){
+    const r = Math.hypot(camera.position.x, camera.position.z);
+    const a = THREE.MathUtils.degToRad(deg);
+    camera.position.x = Math.sin(a)*r; camera.position.z = Math.cos(a)*r;
+    camera.lookAt(controls.target); controls.update();
+  },
+  zoomNow: () => camera.zoom,
+  setZoom(z){ camera.zoom = z; camera.updateProjectionMatrix(); },
+  open(slug){ const p = PRODUCTS.find(q=>q.slug===slug); if (p) showPanel(p); return !!p; },
+  info: () => ({
+    mode: state.mode, products: PRODUCTS.length, models: spinning.length,
+    loadedModels: loaded, pickables: pickables.length,
+    rainOn: rain.visible, zoom:+camera.zoom.toFixed(2),
+    azimuthDeg: +(THREE.MathUtils.radToDeg(Math.atan2(camera.position.x, camera.position.z)).toFixed(1)),
+    panelOpen: panel.classList.contains('on')
+  })
+};
+</script>
+</body>
+</html>

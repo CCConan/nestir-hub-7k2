@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>產品小鎮 · NESTIR</title>
+<meta name="description" content="NESTIR 產品小鎮：等角 3D 小鎮，把 3D 打印產品放上攤位。可以拖曳轉視角、切換白天夜晚雨天、點產品睇資料。" />
+<link rel="canonical" href="https://world.studionestir.com/scene-town.html" />
+<link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png" />
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="src/site.css?v=20261207-1" />
+<style>
+  /* 產品小鎮專用 */
+  .tw-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 18px}
+  .tw-tab{border:1px solid rgba(20,46,71,.18);background:#fff;color:#496576;border-radius:999px;
+    padding:9px 16px;font:inherit;font-size:13.5px;cursor:pointer;transition:.18s}
+  .tw-tab:hover{border-color:rgba(20,46,71,.35)}
+  .tw-tab[aria-selected="true"]{background:#142E47;border-color:#142E47;color:#fff}
+  .tw-panel[hidden]{display:none}
+  .tw-stage{position:relative;border-radius:20px;overflow:hidden;background:#E9EAE7;
+    box-shadow:0 18px 50px rgba(20,46,71,.14),0 2px 8px rgba(20,46,71,.06);border:1px solid rgba(255,255,255,.7)}
+  .tw-stage iframe{display:block;width:100%;height:min(70vh,660px);border:0;background:#E9EAE7}
+  .tw-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    margin-top:12px;font-size:12.5px;color:#496576}
+  .tw-tools .hintdot{display:inline-flex;gap:14px;flex-wrap:wrap}
+  .tw-btn{border:1px solid rgba(20,46,71,.16);background:#fff;border-radius:10px;padding:8px 13px;
+    font:inherit;font-size:12.5px;color:#142E47;cursor:pointer;text-decoration:none}
+  .tw-btn:hover{background:#F4F7F7}
+  .tw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+  .tw-card{border:1px solid rgba(20,46,71,.1);border-radius:16px;overflow:hidden;background:#fff;
+    text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:.18s}
+  .tw-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,46,71,.12)}
+  .tw-card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#F4F7F7;display:block}
+  .tw-card__b{padding:12px 13px 14px;display:flex;flex-direction:column;gap:3px}
+  .tw-card__n{font-weight:700;font-size:15px}
+  .tw-card__e{font-size:11.5px;color:#496576;letter-spacing:.03em}
+  .tw-card__m{font-size:11px;color:#2F6B54;margin-top:4px}
+  .tw-card__m i{font-style:normal;background:#EAF1EE;padding:1px 6px;border-radius:999px;margin-right:5px}
+  .tw-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
+  .tw-step{background:#fff;border:1px solid rgba(20,46,71,.09);border-radius:16px;padding:16px 17px}
+  .tw-step b{display:block;font-size:14.5px;margin-bottom:6px}
+  .tw-step p{margin:0;font-size:13px;line-height:1.6;color:#496576}
+  @media (max-width:640px){
+    .tw-stage iframe{height:min(76vh,520px)}
+    .tw-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+    .tw-card__n{font-size:14px}
+    .tw-tabs{gap:5px}
+    .tw-tab{padding:7px 10px;font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+    <nav class="site-nav">
+      <a class="site-nav__brand" href="index.html"><img class="site-nav__logo" src="assets/brand/nestir-wordmark.svg" alt="NESTIR" width="100" height="25" /></a>
+      <div class="site-nav__links" id="siteNavLinks">
+        <a class="site-nav__link" href="index.html">Home</a>
+        <a class="site-nav__link is-active" href="scenes.html">世界場景</a>
+        <a class="site-nav__link" href="story.html">Story</a>
+        <a class="site-nav__link" href="source.html">Source Share</a>
+        <a class="site-nav__link" href="skills.html">AI 技能</a>
+        <a class="site-nav__link" href="myroom.html">My Room</a>
+        <a class="site-nav__link" href="printshop.html">3D Print Shop</a>
+        <a class="site-nav__link" href="mobile-homes.html">流動住所</a>
+        <a class="site-nav__link" href="wealth.html">全智言</a>
+        <a class="site-nav__link" href="words.html">Words</a>
+        <a class="site-nav__link" href="account.html">帳戶</a>
+      </div>
+      <button class="site-nav__toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="siteNavLinks">☰</button>
+    </nav>
+
+    <section class="section" style="padding-top:70px">
+      <div class="section__inner">
+        <p class="eyebrow">World Scenes · Side Lab</p>
+        <h1 class="section-title" style="font-size:clamp(34px,5.6vw,58px)">產品小鎮</h1>
+        <p class="lead" style="max-width:700px">把 3D 打印產品放進一座等角小鎮：拖曳轉視角、切換白天／夜晚／雨天，點任何一個攤位就見到產品資料。四件產品係真實 STL／3MF 轉出嚟嘅 3D 模型，另外四件用實物相看板。</p>
+
+        <div class="tw-tabs" role="tablist" aria-label="產品小鎮分頁">
+          <button class="tw-tab" role="tab" id="tab-town" aria-controls="panel-town" aria-selected="true">① 3D 小鎮</button>
+          <button class="tw-tab" role="tab" id="tab-products" aria-controls="panel-products" aria-selected="false">② 產品一覽（8）</button>
+          <button class="tw-tab" role="tab" id="tab-how" aria-controls="panel-how" aria-selected="false">③ 玩法與規格</button>
+        </div>
+
+        <div class="tw-panel" id="panel-town" role="tabpanel" aria-labelledby="tab-town">
+          <div class="tw-stage" id="twStage">
+            <iframe id="townFrame" src="town/index.html" title="NESTIR 產品小鎮 3D 場景"
+              allow="fullscreen"></iframe>
+          </div>
+          <div class="tw-tools">
+            <span class="hintdot">
+              <span>🖱️ 拖曳＝轉視角</span>
+              <span>🔍 滾輪／雙指＝縮放</span>
+              <span>👆 點攤位＝睇產品</span>
+            </span>
+            <span>
+              <button class="tw-btn" id="fsBtn" type="button">⛶ 全螢幕</button>
+              <a class="tw-btn" href="town/index.html" target="_blank" rel="noopener">↗ 獨立開啟</a>
+            </span>
+          </div>
+        </div>
+
+        <div class="tw-panel" id="panel-products" role="tabpanel" aria-labelledby="tab-products" hidden>
+          <div class="tw-grid">
+            <a class="tw-card" href="printshop.html#p-dish-rack"><img src="assets/products/dish-rack/01.webp" alt="碟架 Dish Rack" loading="lazy" /><span class="tw-card__b"><span class="tw-card__n">碟架</span><span class="tw-card__e">DISH RACK</span><span class="tw-card__m"><i>3D 模型</i>實物相</span></span></a>
+            <a class="tw-card" href="printshop.html#p-clock-stand"><img src="assets/products/clock-stand/01.webp" alt="時鐘架 Clock Stand" loading="lazy" /><span class="tw-card__b"><span class="tw-card__n">時鐘架</span><span class="tw-card__e">CLOCK STAND</span><span class="tw-card__m"><i>3D 模型</i>3D Render</span></span></a>
+            <a class="tw-card" href="printshop.html#p-magma-vase"><img src="assets/products/magma-vase/01.webp" alt="熔岩花瓶 Magma Vase" loading="lazy" /><span class="tw-card__b"><span class="tw-card__n">熔岩花瓶</span><span class="tw-card__e">MAGMA VASE</span><span class="tw-card__m"><i>3D 模型</i>實物相</span></span></a>
+            <a class="tw-card" href="printshop.html#p-ams-number-tag"><img src="assets/products/ams-number-tag/01.webp" alt="AMS 編號標籤" loading="lazy" /><span class="tw-card__b"><span class="tw-card__n">AMS 編號標籤</span><span class="tw-card__e">AMS NUMBER TAG</span><span class="tw-card__m"><i>3D 模型</i>實物相</span></span></a>
+            <a class="tw-card" href="printshop.html#p-phone-stand"><img src="assets/products/phone-stand/01.webp" alt="手機座 PHONE Stand" loading="lazy" /><span class="tw-card__b"><span class="tw-card__n">手機座</span><span class="tw-card__e">PHONE STAND</span><span class="tw-card__m"><i>相看板</i>實物相</span></span></a>
+            <a class="tw-card" href="printshop.html#p-mighty-stand"><img src="assets/products/mighty-stand/01.webp" alt="Mighty+ 底座" loading="lazy" /><span class="tw-card__b"><span class="tw-card__n">Mighty+ 底座</span><span class="tw-card__e">VAPORIZER STAND</span><span class="tw-card__m"><i>相看板</i>實物相</span></span></a>
+            <a class="tw-card" href="printshop.html#p-lego-holder"><img src="assets/products/lego-holder/01.webp" alt="Lego 手耳機架" loading="lazy" /><span class="tw-card__b"><span class="tw-card__n">Lego 手耳機架</span><span class="tw-card__e">LEGO HAND HOLDER</span><span class="tw-card__m"><i>相看板</i>3D Render</span></span></a>
+            <a class="tw-card" href="printshop.html#p-switch2-mouse"><img src="assets/products/switch2-mouse/01.webp" alt="Switch 2 滑鼠外殼" loading="lazy" /><span class="tw-card__b"><span class="tw-card__n">Switch 2 滑鼠外殼</span><span class="tw-card__e">SWITCH2 MOUSE</span><span class="tw-card__m"><i>相看板</i>實物相</span></span></a>
+          </div>
+        </div>
+
+        <div class="tw-panel" id="panel-how" role="tabpanel" aria-labelledby="tab-how" hidden>
+          <div class="tw-steps">
+            <div class="tw-step"><b>拖曳轉視角</b><p>場景用正交相機（OrthographicCamera），所以轉嘅時候保持等角透視，唔會出現廣角變形。垂直角度鎖喺 28°–74°，避免穿地。</p></div>
+            <div class="tw-step"><b>點產品睇資料</b><p>每個攤位有一個透明 hit box，射線打中之後開產品卡；卡入面嘅連結直接跳去 3D Print Shop 對應產品。</p></div>
+            <div class="tw-step"><b>真模型 vs 看板</b><p>碟架、時鐘架、熔岩花瓶、AMS 編號標籤：由 3MF／STL 減面轉 GLB，喺場景入面真 3D 旋轉。其餘四件用實物相看板，之後可以逐件換成模型。</p></div>
+            <div class="tw-step"><b>離線可跑</b><p>three.js r169 同 OrbitControls／GLTFLoader 全部放喺本機 vendor/，冇 CDN、冇 build step。要喺 http:// 開（ES module 喺 file:// 會被 CORS 擋）。</p></div>
+          </div>
+          <table class="prog" style="margin-top:26px">
+            <thead><tr><th>項目</th><th>狀態</th><th>備註</th></tr></thead>
+            <tbody>
+              <tr><td>等角小鎮底座</td><td>✅</td><td>正交相機、道路、樹、街燈、中央徽章</td></tr>
+              <tr><td>產品攤位</td><td>✅</td><td>8 個（4 真模型 + 4 相看板）</td></tr>
+              <tr><td>日夜／雨天</td><td>✅</td><td>燈光、霧、雨絲、街燈發光</td></tr>
+              <tr><td>點擊產品卡</td><td>✅</td><td>連去 printshop.html#p-&lt;slug&gt;</td></tr>
+              <tr><td>流動版</td><td>✅</td><td>自動 fit、標籤避讓、可拖曳</td></tr>
+              <tr><td>其餘 17 件產品</td><td>⏳</td><td>逐步由相看板換成真模型</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span class="site-footer__brand">NESTIR</span>
+      <span class="site-footer__copy">© 2024 by <b>Astro Journey to Satellite</b>. 一個安放身心、仍保有人類溫度的空間。</span>
+      <a class="site-footer__home" href="mailto:support@studionestir.com">✉ support@studionestir.com</a>
+      <a class="site-footer__home" href="index.html">⌂ HOME</a>
+    </footer>
+
+    <script src="src/nav.js" defer></script>
+    <script>
+      (function(){
+        const tabs = [...document.querySelectorAll('.tw-tab')];
+        const panels = { 'tab-town':'panel-town', 'tab-products':'panel-products', 'tab-how':'panel-how' };
+        function select(id){
+          tabs.forEach(t => t.setAttribute('aria-selected', String(t.id === id)));
+          Object.entries(panels).forEach(([t, p]) => {
+            document.getElementById(p).hidden = (t !== id);
+          });
+          history.replaceState(null, '', '#' + id.replace('tab-',''));
+        }
+        tabs.forEach(t => t.addEventListener('click', () => select(t.id)));
+        const hash = location.hash.replace('#','');
+        const map = { town:'tab-town', products:'tab-products', how:'tab-how' };
+        if (map[hash]) select(map[hash]);
+
+        document.getElementById('fsBtn').addEventListener('click', () => {
+          const el = document.getElementById('twStage');
+          if (document.fullscreenElement) document.exitFullscreen();
+          else el.requestFullscreen?.();
+        });
+      })();
+    </script>
+  </body>
+</html>
