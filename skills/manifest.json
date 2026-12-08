@@ -99,12 +99,12 @@
       "download": "skills/folder-emoji-naming.zip",
       "license": "MIT",
       "gallery": [
-        "assets/skills/folder-emoji-naming/hero.png",
-        "assets/skills/folder-emoji-naming/01-four-gates.png",
-        "assets/skills/folder-emoji-naming/02-audit-run.png",
-        "assets/skills/folder-emoji-naming/03-before-after.png",
-        "assets/skills/folder-emoji-naming/04-vocabulary.png",
-        "assets/skills/folder-emoji-naming/05-pitfalls.png"
+        "assets/skills/folder-emoji-naming/hero.webp",
+        "assets/skills/folder-emoji-naming/01-four-gates.webp",
+        "assets/skills/folder-emoji-naming/02-audit-run.webp",
+        "assets/skills/folder-emoji-naming/03-before-after.webp",
+        "assets/skills/folder-emoji-naming/04-vocabulary.webp",
+        "assets/skills/folder-emoji-naming/05-pitfalls.webp"
       ]
     }
   ]

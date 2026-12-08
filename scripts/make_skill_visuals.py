@@ -330,16 +330,36 @@ def shoot(html_text: str, out: Path, width: int, height: int, jpeg: bool = False
         browser.close()
 
 
+
+def to_webp(png_path: Path, target_width: int, quality: int = 92) -> Path:
+    """Downscale a 2x render and store it as WebP; the PNG is removed."""
+    from PIL import Image
+
+    im = Image.open(png_path).convert("RGB")
+    if im.width > target_width:
+        im = im.resize((target_width, round(im.height * target_width / im.width)), Image.LANCZOS)
+    out = png_path.with_suffix(".webp")
+    im.save(out, quality=quality, method=6)
+    png_path.unlink()
+    return out
+
+
 def main() -> None:
     audit_output = Path("/tmp/audit-output.txt")
     if not audit_output.exists():
         sys.exit("run emoji_audit.py first and save to /tmp/audit-output.txt")
 
-    shoot(slide_gates(), OUT / "01-four-gates.png", 1200, 750)
-    shoot(slide_terminal(audit_output.read_text()), OUT / "02-audit-run.png", 1200, 750)
-    shoot(slide_before_after(), OUT / "03-before-after.png", 1200, 750)
-    shoot(slide_vocabulary(), OUT / "04-vocabulary.png", 1200, 750)
-    shoot(slide_traps(), OUT / "05-pitfalls.png", 1200, 750)
+    slides = [
+        ("01-four-gates.png", slide_gates()),
+        ("02-audit-run.png", slide_terminal(audit_output.read_text())),
+        ("03-before-after.png", slide_before_after()),
+        ("04-vocabulary.png", slide_vocabulary()),
+        ("05-pitfalls.png", slide_traps()),
+    ]
+    for name, markup in slides:
+        target = OUT / name
+        shoot(markup, target, 1200, 750)
+        to_webp(target, 1500)
 
     shoot(
         banner("資料夾 Emoji 命名",
@@ -347,6 +367,7 @@ def main() -> None:
                "Folder Emoji Naming · Free · MIT", True),
         OUT / "hero.png", 1200, 630,
     )
+    to_webp(OUT / "hero.png", 2000)
     shoot(
         banner("有些工具，<br>應該安靜地留在手邊。",
                "幾個我們每日真係用嘅工具，安靜地留在手邊。",
