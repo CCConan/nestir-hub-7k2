@@ -75,6 +75,29 @@
       "docs": "skills/progress-bubbles/README.md",
       "download": "skills/progress-bubbles.zip",
       "license": "MIT"
+    },
+    {
+      "slug": "folder-emoji-naming",
+      "name": "資料夾 Emoji 命名",
+      "name_en": "Folder Emoji Naming",
+      "status": "available",
+      "version": "1.0.0",
+      "summary": "決定資料夾幾時可以加 emoji 前綴、幾時一定唔可以；附掃描工具，預設只報告，唔會改你任何檔名。",
+      "tags": [
+        "命名",
+        "檔案整理",
+        "macOS",
+        "Python",
+        "AI 技能"
+      ],
+      "requires": [
+        "Python 3.9+",
+        "macOS / Linux"
+      ],
+      "entry": "emoji_audit.py",
+      "docs": "skills/folder-emoji-naming/SKILL.md",
+      "download": "skills/folder-emoji-naming.zip",
+      "license": "MIT"
     }
   ]
 }
