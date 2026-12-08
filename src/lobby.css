@@ -13,6 +13,9 @@
 
 * { box-sizing: border-box; }
 
+/* 全站禁斜體（Conan 硬規則） */
+em, i, cite, dfn { font-style: normal; }
+
 html, body {
   margin: 0;
   height: 100%;
