@@ -2,7 +2,7 @@
 name: folder-emoji-naming
 description: Decide whether a folder may take an emoji prefix, and rename it without breaking links or automation.
 license: MIT
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Folder Emoji Naming
@@ -10,6 +10,21 @@ version: 1.1.0
 A folder name may start with **one emoji and a space** — `📊 Reports`, `🎨 Brand Assets`, `🧾 Invoices`. It makes a directory tree readable at a glance in Finder, Explorer or `ls`.
 
 The prefix is **opt-in**. Never sweep a whole tree and rename everything.
+
+---
+
+## 0. What this does **not** cover
+
+Naming *formats* are a different convention — `中文_English.md`, `snake_case`,
+`2026-12-08` suffixes, ticket prefixes. Those answer *"what is this file?"*;
+this skill answers *"can I spot this folder at a glance?"*.
+
+Keep the two separate:
+
+- This skill never renames files or changes their format.
+- A naming-format convention never adds emoji.
+- If your own naming convention is personal (your language, your habits), don't
+  water it down to ship it — publish the folder rule, keep the file rule private.
 
 ---
 

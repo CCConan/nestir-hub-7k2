@@ -69,6 +69,11 @@ Old Drafts       fail     referenced by build.py
 - **Git 顯示**：`git config --global core.quotepath false`，否則非 ASCII 路徑會變 `"\360\237..."`
 - **寫 script 唔好寫死路徑**：由 parent 掃 `os.listdir()` 再 match
 
+## 唔關呢個包事
+
+檔案**命名格式**（例如 `中文_English.md`、`snake_case`、日期後綴）係另一條規矩，答「呢個檔係咩」。
+本包只答「開 Finder 時認唔認得出呢個資料夾」。兩者獨立：本包唔會改你任何檔名格式，命名格式規矩亦唔會加 emoji。
+
 ## 界線
 
 呢個包唔會幫你改任何檔名，除非你明確加 `--apply`。`--apply` 亦只會處理過齊四條閘嘅資料夾，其餘一律跳過。
