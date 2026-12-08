@@ -1,0 +1,168 @@
+diff --git a/agent/display.py b/agent/display.py
+--- a/agent/display.py
++++ b/agent/display.py
+@@ -582,6 +582,42 @@
+ def verb_drops_preview(tool_name: str) -> bool:
+     """Whether the verb should render alone, without the argument preview."""
+     return tool_name in _TOOL_VERBS_NO_PREVIEW
++
++
++# Emoji per tool for the end-of-turn progress summary line (build_progress_summary).
++_SUMMARY_TOOL_EMOJI = {
++    "read_file": "📖", "search_files": "🔍", "write_file": "✍️", "patch": "✍️",
++    "terminal": "⚙️", "execute_code": "🧪", "process_manage": "⚙️",
++    "web_search": "🌐", "web_extract": "🌐", "browser_exec": "🌐",
++    "skill_view": "📚", "skills_list": "📚", "delegate_task": "🤖",
++    "vision_analyze": "👁️", "memory": "🧠", "session_search": "🗂️",
++    "todo_list": "📋", "discord": "💬", "cronjob_manage": "⏰",
++    "tool_search": "🔧", "tool_call": "🔧", "text_to_speech": "🔊", "clarify": "❓",
++}
++
++
++def build_progress_summary(tool_counts: dict | None, max_groups: int = 6) -> str | None:
++    """One compact end-of-turn tool-count line: ``✅完成 📖讀取×5 ⚙️執行×3``.
++
++    owner directive (2026-12-08): zero spaces inside a group, one space between groups
++    (replaces the ``·`` separator), shortest possible text. Groups merge by display
++    verb so ten ``read_file`` calls render as one ``讀取×10``.
++    """
++    if not tool_counts:
++        return None
++    groups: dict[str, list] = {}  # verb → [emoji, count]
++    for tool_name, count in tool_counts.items():
++        name = str(tool_name or "")
++        verb = (_tool_verb(name) or name.rsplit("__", 1)[-1]).removesuffix("中")
++        if not verb:
++            continue
++        emoji = _SUMMARY_TOOL_EMOJI.get(name) or get_tool_emoji(name, default="🛠️")
++        entry = groups.setdefault(verb, [emoji, 0])
++        entry[1] += int(count or 0)
++    if not groups:
++        return None
++    ranked = sorted(groups.items(), key=lambda kv: kv[1][1], reverse=True)[:max_groups]
++    return " ".join(["✅完成"] + [f"{emoji}{verb}×{n}" for verb, (emoji, n) in ranked])
+ 
+ 
+ def build_status_phrase(tool_name: str, args: dict | None, max_len: int = 49) -> str | None:
+diff --git a/gateway/display_config.py b/gateway/display_config.py
+--- a/gateway/display_config.py
++++ b/gateway/display_config.py
+@@ -29,6 +29,9 @@
+     # Delete tool-progress / "⏳ Working" bubbles after a SUCCESSFUL final response where deletion is
+     # supported (Telegram); failed runs keep them as breadcrumbs.
+     "cleanup_progress": False,
++    # With cleanup_progress: keep the LAST bubble and edit it into one compact tool-count line
++    # (✅完成 📖讀取×5 …) instead of deleting everything; a 60s second sweep still removes stragglers.
++    "progress_summary": False,
+     # Working-state text on text-rendering indicators (Slack assistant status): "full"/true = verb +
+     # argument preview, "verb" = verb only (keeps paths out of shared channels), "off"/false = static.
+     "live_status": "full",
+@@ -209,6 +212,7 @@
+     "busy_steer_ack_enabled": _norm_bool,
+     "thinking_progress": _norm_bool,
+     "cleanup_progress": _norm_cleanup_progress,
++    "progress_summary": _norm_bool,
+     "live_status": _norm_tristate("full", "off", {"full", "verb", "off"}, extra_truthy={"all"}),
+     "tool_progress_grouping": _norm_choice(("accumulate", "separate")),
+     "reasoning_style": _norm_choice(("code", "blockquote", "subtext")),
+diff --git a/gateway/run_turn.py b/gateway/run_turn.py
+--- a/gateway/run_turn.py
++++ b/gateway/run_turn.py
+@@ -3094,11 +3094,23 @@
+         ):
+             _cleanup_progress = False
+             _cleanup_adapter = None
++        # Summary mode: edit the LAST cleaned-up bubble into one compact tool-count line
++        # (display progress_summary, owner directive 2026-12-08). Meaningless without cleanup.
++        _progress_summary = bool(
++            _cleanup_progress
++            and disp.resolve_display_setting(disp.user_config, disp.platform_key, "progress_summary")
++        )
++        with suppress(Exception):
++            logger.info(
++                "progress gate: cleanup=%s summary=%s platform=%s",
++                _cleanup_progress, _progress_summary, disp.platform_key,
++            )
+ 
+         # The one-slot progress/holder containers shared with the callbacks are TurnContext defaults.
+         turn_ctx = TurnContext(
+             source=source, message=message, AIAgent=AIAgent, session_key=session_key,
+             run_generation=run_generation, _cleanup_progress=_cleanup_progress,
++            _progress_summary=_progress_summary,
+             _run_still_current=self._run_still_current_fn(session_key, run_generation),
+             progress_queue=queue.Queue() if disp.needs_progress_queue else None,
+             _voice_ack_guild=_voice_ack_guild, _voice_ack_loop=asyncio.get_running_loop(),
+@@ -4177,9 +4189,46 @@
+ 
+         def _cleanup_temp_bubbles() -> None:
+             async def _delete_all() -> None:
++                # Summary mode (owner directive 2026-12-08): the newest bubble survives as one
++                # compact tool-count line, e.g. `✅完成 📖讀取×5 ⚙️執行×3`.
++                _summary = None
++                if turn_ctx._progress_summary:
++                    with suppress(Exception):
++                        from agent.display import build_progress_summary
++                        _summary = build_progress_summary(dict(turn_ctx._tool_counts))
++                with suppress(Exception):
++                    logger.info(
++                        "progress cleanup fired: counts=%s summary=%r snapshot_ids=%s",
++                        dict(turn_ctx._tool_counts), _summary, list(_ids_snapshot),
++                    )
++                _keep = None
++                if _summary and getattr(type(_cleanup_adapter), "edit_message", None) is not None:
++                    with suppress(Exception):
++                        _res = await _cleanup_adapter.edit_message(
++                            chat_id=_chat_id_snapshot, message_id=_ids_snapshot[-1], content=_summary,
++                        )
++                        if getattr(_res, "success", False):
++                            _keep = _ids_snapshot[-1]
+                 for _mid in _ids_snapshot:
++                    if _mid == _keep:
++                        continue
+                     with suppress(Exception):
+-                        await _cleanup_adapter.delete_message(_chat_id_snapshot, _mid)
++                        if await _cleanup_adapter.delete_message(_chat_id_snapshot, _mid) is False:
++                            logger.info("Temp bubble delete failed: chat=%s msg=%s", _chat_id_snapshot, _mid)
++                if _summary and _keep is None:
++                    # Edit fallback: bubbles gone, post the one-line summary instead.
++                    with suppress(Exception):
++                        await _cleanup_adapter.send(chat_id=_chat_id_snapshot, content=_summary)
++                with suppress(Exception):
++                    logger.info("progress cleanup done: kept=%s summary=%r", _keep, _summary)
++                # Second sweep (owner directive 2026-12-08): a bubble delivered AFTER the final answer
++                # races the snapshot and used to survive forever. Give it 60s to settle, then remove.
++                await asyncio.sleep(60)
++                _known = set(_ids_snapshot)
++                for _late_mid in [m for m in list(turn_ctx._cleanup_msg_ids) if m not in _known]:
++                    with suppress(Exception):
++                        if await _cleanup_adapter.delete_message(_chat_id_snapshot, _late_mid) is False:
++                            logger.info("Late bubble delete failed: chat=%s msg=%s", _chat_id_snapshot, _late_mid)
+             with suppress(Exception):
+                 safe_schedule_threadsafe(
+                     _delete_all(), _loop_snapshot, logger=logger,
+diff --git a/gateway/run_turn_runner.py b/gateway/run_turn_runner.py
+--- a/gateway/run_turn_runner.py
++++ b/gateway/run_turn_runner.py
+@@ -133,6 +133,10 @@
+             self._progress_subagent_notice(preview, kwargs)
+             return
+         self._progress_live_status(event_type, tool_name, args)
++        # Per-turn tool tallies for the end-of-turn summary line (display progress_summary).
++        # Counted regardless of tool_progress mode; consumed only when a summary is rendered.
++        if event_type == "tool.started" and tool_name and tool_name != "_thinking":
++            ctx._tool_counts[tool_name] = ctx._tool_counts.get(tool_name, 0) + 1
+         # "log" mode: append tool.started lines to the log queue, silent in chat. Handled before
+         # the progress_queue guard because log mode runs without a chat progress queue.
+         if ctx.log_queue is not None and event_type == "tool.started" and tool_name and tool_name != "_thinking":
+diff --git a/gateway/turn_context.py b/gateway/turn_context.py
+--- a/gateway/turn_context.py
++++ b/gateway/turn_context.py
+@@ -38,6 +38,8 @@
+     _LONG_TOOL_THRESHOLD_S: float = 30.0
+     _cleanup_progress: bool = False
+     _cleanup_msg_ids: list[str] = field(default_factory=list)
++    _progress_summary: bool = False  # end-of-turn: replace bubbles with one compact count line
++    _tool_counts: dict = field(default_factory=dict)  # tool_name → uses this turn (summary source)
+     _progress_metadata: Optional[dict] = None
+     _progress_reply_to: Optional[Any] = None
+     message: Optional[str] = None  # the only rebindable field

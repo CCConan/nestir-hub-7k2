@@ -1,0 +1,32 @@
+{
+  "name": "progress-bubbles",
+  "display_name": "工具進度氣泡完成撮要",
+  "version": "1.0.0",
+  "description": "Hermes Agent component: turn-end tool-count summary line (e.g. ✅完成 📖讀取×5 ⚙️執行×3) replacing the last Discord/Telegram progress bubble, plus a 60-second late-bubble sweep that stops orphaned '讀取中/執行中' bubbles from lingering.",
+  "license": "MIT",
+  "built_for_hermes": "0.21.7",
+  "tested_on": "Hermes Agent v0.21.7+514 (2026.9.24), macOS 26.3",
+  "files_patched": [
+    "agent/display.py",
+    "gateway/display_config.py",
+    "gateway/run_turn.py",
+    "gateway/run_turn_runner.py",
+    "gateway/turn_context.py"
+  ],
+  "config_keys": [
+    {
+      "key": "display.platforms.<platform>.progress_summary",
+      "default": false,
+      "note": "只喺 cleanup_progress: true 嘅平台先有意義；建議只開喺 Discord"
+    }
+  ],
+  "entry": {
+    "install": "install.sh",
+    "uninstall": "uninstall.sh",
+    "verify": "verify.sh",
+    "patch": "patch/progress-bubbles.patch"
+  },
+  "no_network": true,
+  "collects_data": false,
+  "requires_restart": true
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "skills": [
     {
       "slug": "voice-recorder-transcript",
@@ -9,8 +9,19 @@
       "status": "available",
       "version": "1.0.0",
       "summary": "插上錄音筆，自動複製錄音、轉成文字稿，並用語音提示幾時可以拔筆。公開版永不刪除錄音筆內檔案。",
-      "tags": ["語音", "轉錄", "macOS", "Python", "隱私"],
-      "requires": ["macOS", "Python 3.9+", "ffmpeg", "OpenAI 相容 ASR 端點"],
+      "tags": [
+        "語音",
+        "轉錄",
+        "macOS",
+        "Python",
+        "隱私"
+      ],
+      "requires": [
+        "macOS",
+        "Python 3.9+",
+        "ffmpeg",
+        "OpenAI 相容 ASR 端點"
+      ],
       "entry": "transcribe.py",
       "docs": "skills/voice-recorder-transcript/SKILL.md",
       "download": "skills/voice-recorder-transcript.zip",
@@ -23,11 +34,46 @@
       "status": "available",
       "version": "1.0.0",
       "summary": "macOS menu bar 小工具：顯示 Codex 5 小時與每週額度、重設時間，≤20% 與 ≤10% 出聲音＋彈窗提醒。只讀用量，不做推理。",
-      "tags": ["Codex", "額度", "macOS", "Swift", "Python"],
-      "requires": ["macOS 13+", "Xcode Command Line Tools", "Python 3", "已登入的 Codex app 或 CLI"],
+      "tags": [
+        "Codex",
+        "額度",
+        "macOS",
+        "Swift",
+        "Python"
+      ],
+      "requires": [
+        "macOS 13+",
+        "Xcode Command Line Tools",
+        "Python 3",
+        "已登入的 Codex app 或 CLI"
+      ],
       "entry": "main.swift",
       "docs": "skills/codex-usage-menu/README.md",
       "download": "skills/codex-usage-menu.zip",
+      "license": "MIT"
+    },
+    {
+      "slug": "progress-bubbles",
+      "name": "進度氣泡撮要",
+      "name_en": "Progress Bubbles Summary",
+      "status": "available",
+      "version": "1.0.0",
+      "summary": "Hermes Agent 顯示組件：一輪對話完成後，把 Discord／Telegram 嘅工具進度氣泡收成一行 emoji 撮要（✅完成 📖讀取×5 ⚙️執行×3），並喺 60 秒後補刪殘留氣泡，唔會再有『讀取中』孤兒訊息。",
+      "tags": [
+        "Hermes",
+        "Discord",
+        "顯示",
+        "清理",
+        "Python"
+      ],
+      "requires": [
+        "Hermes Agent v0.21.7",
+        "macOS 或 Linux",
+        "Python 3.11+"
+      ],
+      "entry": "install.sh",
+      "docs": "skills/progress-bubbles/README.md",
+      "download": "skills/progress-bubbles.zip",
       "license": "MIT"
     }
   ]
