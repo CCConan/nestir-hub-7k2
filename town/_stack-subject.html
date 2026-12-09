@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/loaders/GLTFLoader.js';
 
-const url = new URL(location.href).searchParams.get('m') || 'models/dish-rack.glb';
+const url = new URL(location.href).searchParams.get('m') || '../assets/models-glb/dish-rack.glb';
 const renderer = new THREE.WebGLRenderer({antialias:false, preserveDrawingBuffer:true});
 renderer.setPixelRatio(1);
 renderer.setSize(512,512,false);
