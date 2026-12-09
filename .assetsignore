@@ -5,3 +5,4 @@ package.json
 .assets_ignore
 .assetsignore
 .DS_Store
+src/DEV-SSOT.md

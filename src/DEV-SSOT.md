@@ -1,0 +1,164 @@
+# DEV SSOT — NESTIR 網頁入口（world.studionestir.com）
+
+> **這是什麼**：呢個 project 嘅「唯一開發真相檔」（Single Source of Truth）。
+> **能力**：任何人（或 AI）隔幾個月返嚟，只讀呢一份就可以接手；重要決定、現狀、靈感都寫喺度。
+> **為何喺度**：Conan 要求每個項目都必須有開發 SSOT，防止進度斷層、防止重複摸索。
+
+| 項目 | 值 |
+|---|---|
+| 最後更新 | 2026-12-09 |
+| 維護 | Conan ＋ Nana（Hermes） |
+| Repo／部署根 | `~/Developer/Software/NESTIR 網頁入口/web`（repo root ＝ 被服務嘅目錄） |
+| Live | `https://world.studionestir.com/` |
+| 部署 | Cloudflare Worker `gateway`（`workers/gateway`，`npx wrangler@4 deploy`） |
+
+---
+
+## 0. 復工 5 步（隔幾耐都照做）
+
+1. `cd "~/Developer/Software/NESTIR 網頁入口/web" && git status && git log --oneline -10`
+2. 讀本檔 §2 現狀 ＋ §6 未完成 → 對照 `git status`，分清邊啲係自己、邊啲係其他 AI 未 commit 嘅工作（**唔好覆蓋**）
+3. 本地起 server：`npm run dev`（`python3 -m http.server 4173`）
+4. 改完必跑：Playwright 截圖 ＋ 檢查 `pageerror`（見 §5）
+5. 部署前確認 gate 狀態（§3）→ `cd workers/gateway && npx --yes wrangler@4 deploy`
+
+---
+
+## 1. 一句話定位
+
+NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）、3D／像素實驗場、產品目錄、故事頁。
+目標：把 3D 打印產品（Studio Nestir）同世界觀包裝成一個可探索嘅網頁空間。
+
+---
+
+## 2. 現狀快照（2026-12-09）
+
+### 頁面地圖
+
+| 類型 | 檔案 |
+|---|---|
+| 入口 | `index.html`、`lobby.html`（`lobby.bundle.js` 由 esbuild 出）、`myroom.html` |
+| 場景系列 | `scenes.html`（總覽）＋ `scene-town.html`、`scene-cafe.html`、`scene-garden.html`、`scene-hut.html`、`scene-street.html` |
+| 小鎮 3D | `town/index.html`（three.js 等角小鎮，8 攤位：4 真 GLB＋4 實物相看板） |
+| 產品／商店 | `printshop.html`、`shop/`、`receipt.html` |
+| 其他 | `missionrelay.html`、`wealth.html`、`words.html`、`story.html`、`pixel-lab.html`、`first-light.html`、`account.html`、`skills.html`、`source.html`、`mobile-homes.html` |
+| 資源 | `assets/`（含 `assets/products/<slug>/01.webp`、`assets/scenes/product-town.jpg`）、`src/`、`scripts/` |
+
+### 技術事實
+
+- **零 build step**：全部 HTML 直接 served；只有 `lobby.bundle.js` 用 esbuild（`npm run build:lobby`）。
+- **零 CDN**：three.js 等全部放本地 `town/vendor/`（`three.module.js` r169、`OrbitControls`、`GLTFLoader`、`BufferGeometryUtils`）。
+- `package.json` 只有 `vgpu` 一個 dep ＋ esbuild（dev）。
+- `.assetsignore`：`node_modules`、`.git`、`package.json`、`.gitignore`、`.DS_Store`（部署時剔走）。
+- `.gitignore`：`node_modules/`、`cafe-chico-source`、`*.log`、**`README.md`** ← 注意 README 係故意唔入 git。
+
+### 最近完成（2026-12）
+
+| 日期 | 事項 | 證據 |
+|---|---|---|
+| 12-09 | 產品小鎮上線：`scene-town.html` ＋ `town/`（4 GLB 由 3MF／STL 轉、減面至 ≤15k）＋ `scenes.html` teaser | commit `436ff61`、worker Version `47d9cfbc` |
+| 12-09 | `town/index.html` 加 `renderViews()`（正交四視圖匯出）＋ `_stack-subject.html`（單件四視圖 renderer）→ sprite-stacking A/B 工具 | **未 commit**（見 §6） |
+| 12-09 | 瀏覽器實測：拖拽 azimuth `109.3°`、`pageerror 0`、pin 點擊開產品卡成功 | `~/.hermes/cache/scratch/town-click.py` |
+
+---
+
+## 3. 部署與 Gate（最重要嘅營運知識）
+
+- 服務係 **Cloudflare Worker** `gateway`（`workers/gateway/src/index.js`），不是 Pages 直傳。
+- 部署指令：`cd workers/gateway && npx --yes wrangler@4 deploy`（版本號會印出，例：`47d9cfbc`）。
+- **Gate**：`workers/gateway/wrangler.toml` 有 `GATE_ENABLED`／`GATE_KEY`。
+  - 現時 `GATE_ENABLED=1` → 全站 403「整理中」，要 `?gate=<key>` 入 cookie 才可瀏覽。
+  - ⚠️ **`GATE_KEY` 嘅值唔准寫入任何文件、截圖、commit**（只可喺 wrangler.toml 本身）。
+  - 決定未拍板：**保持現狀**（整理中）定 **關閘**（`GATE_ENABLED=0` 再 deploy）→ 見 §7 待決。
+- 部署後驗收：`curl -I https://world.studionestir.com/scene-town.html` 應該 200（或 403 代表 gate 生效）。
+
+---
+
+## 4. 關鍵決策記錄（ADR 式）
+
+| 日期 | 決策 | 理由 |
+|---|---|---|
+| 2026-12 | 產品小鎮放 `web/town/` ＋ `scene-town.html`，不另開 repo | 同站同 gate、同 deploy 流程；避免多一套基建 |
+| 2026-12 | 8 攤位＝4 真 GLB（碟架／時鐘架／熔岩花瓶／AMS 標籤）＋4 實物相看板（手機座／Mighty+ 底座／Lego 耳機架／Switch 2 外殼） | 部分產品無合適 3D 檔或轉檔成本高；相看板保住產品真實感 |
+| 2026-12 | three.js 全本地 vendored、零 CDN | 離線可跑、唔受 CDN 中斷影響、gate 內都可載入 |
+| 2026-12 | iframe 移除 `sandbox`，只留 `allow="fullscreen"` | sandbox 令 Three canvas 唔穩定 |
+| 2026-12 | 產品相看板 640×470、`NEED_W/H` 16.6/12.3、地面 29 | 經 vision 覆核調到字清、模型夠大、唔切邊 |
+
+---
+
+## 5. 驗證方法（唔可以靠肉眼自述）
+
+- 本地：`python3 -m http.server 4173`（或 `npm run dev`）
+- Playwright（Chrome channel）截圖 → `vision_analyze` 覆核版面
+- 互動測試：拖拽前後讀 `camera.azimuth`／`panelOpen`（`town/index.html` 有 `window.__scene` 測試鉤子）
+- 必看：`pageerror` 要係 `0`；console warning 只接受 deprecation 類
+- 部署後：`curl -I` ＋ 真頁面截圖（gate 內要帶 cookie）
+
+---
+
+## 6. 未完成／進行中（2026-12-09 狀態）
+
+| 項目 | 狀態 | 下一步 |
+|---|---|---|
+| `town/index.html` `renderViews()` patch | 已改、**未 commit** | 確認無影響主場景後 commit |
+| `town/_stack-subject.html` | 新檔、**未 commit** | 同上（A/B 工具） |
+| Sprite-stacking A/B 對比 | 只做到像素 sheet（`sheet_town_x3.png`、`sheet_dish_x3.png`） | 未跑 `views_to_slices.py`＋`render_strip.py`，未拼三路對比圖 |
+| Gate 決定 | 全站 403 中 | 等 Conan：保持 or 關閘（§7） |
+| 像素風網頁插圖 | 概念層面確認可行 | 見 §8 靈感筆記；未實作任何頁面 |
+
+---
+
+## 7. 待決問題（Open Questions）
+
+1. **Gate**：正式對外之前，要唔要開閘？開之前要唔要先補 404／robots／sitemap？
+2. 產品小鎮要唔要加更多產品（現時 8 件；`printshop.html` 有完整清單）？
+3. 手機版小鎮 pin 仍然偏密（已 clamp，但 8 件都出現）；要唔要分組？
+
+---
+
+## 8. 💡 靈感／筆記（Ideas Parking Lot）
+
+> 規則：任何「唔想即刻做但唔想唔記得」嘅念頭寫喺呢度，帶日期。做完就搬去 §4 或刪。
+
+### 2026-12-09 · 像素風產品插圖（來自 Ink Studio 研究）
+
+- **問題**：Ink Studio 出嘅係「有像素效果嘅 3D 檔」定「一堆平面圖」？
+- **答案（已核實）**：**平面圖（PNG raster）**。
+  - `render` → 1 張 PNG（900×620，約 60–650 ms／張）
+  - `turn --n 8` → 一張 2400×840 嘅 PNG，內含 8 個角度
+  - 輸入才係 3D（GLB／STL／3MF／SDF／深度圖）；CLI 冇 splat／mesh 匯出指令（help 全文搜過）
+- **對網頁插圖嘅三條路線**：
+  1. **靜態插圖**：直接用 PNG／WebP → 最便宜，適合 banner、產品卡、故事頁插圖。
+  2. **轉盤插圖**：8–36 角度 sprite sheet ＋ JS 按滑鼠／捲動換 frame → 睇落似 3D，實際只係圖（舊 sprite-stacking 路線）。
+  3. **真 3D**：保留 GLB ＋ three.js 像素化 shader → 可自由轉、可實時改光；成本最高（即係 `town/` 已經做緊嘅事）。
+- **素材位置**：`~/.hermes/workspace/materials/素材包合集_Assets-Collection/像素藝術真3D相機自由_Ink-Studio-Pixel-Splat-2026-12/`
+  （`demo/asset-nestir-*` 有 4 件產品嘅單張＋8 角度轉盤，可直接試排版）
+- **建議**：先用路線 1 出 2–3 張測試 banner（零風險），睇世界觀啱唔啱，再決定要唔要做轉盤互動。
+
+### 2026-12-09 · 其他
+
+- 遊戲資產生產線研究（`GameFactory-3A`）有個「三層合約 UI→Mechanic→runtime」概念，同網頁嘅「頁面→資料→渲染」可以類比；將來如果網頁有多個互動場景，可以參考佢嘅 `mechanic_contract.json` 做法。
+
+---
+
+## 9. 重要檔案索引
+
+| 作用 | 路徑 |
+|---|---|
+| 小鎮 3D 主體 | `town/index.html`（496 行＋`renderViews()`） |
+| 小鎮模型 | `town/models/{dish-rack,clock-stand,magma-vase,ams-number-tag}.glb` |
+| 小鎮產品相 | `town/products/*.webp`（8 張，由 `assets/products/<slug>/01.webp` 複製） |
+| three.js vendor | `town/vendor/{three.module.js,controls/,loaders/,utils/}` |
+| 正式頁 | `scene-town.html`（三個 tab：3D／產品／玩法） |
+| 入口 teaser | `scenes.html`（產品小鎮卡＋進度表第 ⑧ 列） |
+| 部署 | `../workers/gateway/`（`src/index.js`、`wrangler.toml`） |
+| 截圖證據 | `~/.hermes/cache/scratch/shots-final/`（暫存，會過期） |
+
+---
+
+## 10. 文件紀律
+
+- 呢份 SSOT 係**唯一**進度真相；其他散落筆記唔算數。
+- 每次完成一件事 → 更新 §2；每個決定 → 加 §4 一行；每個未做念頭 → §8。
+- 唔放 credential、唔放 gate key、唔放客戶私隱。
+- 大型改動前先 `git commit` checkpoint；改完即刻 commit（唔好留未提交工作過夜）。
