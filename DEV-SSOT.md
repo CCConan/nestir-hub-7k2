@@ -8,7 +8,9 @@
 |---|---|
 | 最後更新 | 2026-12-09 |
 | 維護 | Conan ＋ Nana（Hermes） |
-| Repo／部署根 | `~/Developer/Software/NESTIR 網頁入口/web`（repo root ＝ 被服務嘅目錄） |
+| Repo／部署根 | `~/Developer/Software/NESTIR 網頁入口/web`（獨立 git repo；`web/` 被父層 repo ignore） |
+| 本檔位置 | `web/DEV-SSOT.md`（已列入 `.assetsignore` → 唔對外 serve） |
+| 模板 | `web/DEV-SSOT-TEMPLATE.md`（新項目複製改名即用） |
 | Live | `https://world.studionestir.com/` |
 | 部署 | Cloudflare Worker `gateway`（`workers/gateway`，`npx wrangler@4 deploy`） |
 
@@ -57,7 +59,9 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 | 日期 | 事項 | 證據 |
 |---|---|---|
 | 12-09 | 產品小鎮上線：`scene-town.html` ＋ `town/`（4 GLB 由 3MF／STL 轉、減面至 ≤15k）＋ `scenes.html` teaser | commit `436ff61`、worker Version `47d9cfbc` |
-| 12-09 | `town/index.html` 加 `renderViews()`（正交四視圖匯出）＋ `_stack-subject.html`（單件四視圖 renderer）→ sprite-stacking A/B 工具 | **未 commit**（見 §6） |
+| 12-09 | `town/index.html` 加 `renderViews()`（正交四視圖匯出）＋ `_stack-subject.html`（單件四視圖 renderer）→ sprite-stacking A/B 工具 | commit `acfdaec` |
+| 12-09 | 開發 SSOT 建立（10 節）＋移到 repo 根＋模板 `DEV-SSOT-TEMPLATE.md` | commit `8788bc3`、`4597470`、本檔 |
+| 12-09 | 熔岩花瓶三路線實測：灰 GLB → 頂點色上色 → 靜態／12 角度轉盤／可互動真 3D 全部成功 | pack `3D資產藝術像素化相機自由_…/06-magma-vase-3-routes.md`、`demo/asset-magma-*` |
 | 12-09 | 瀏覽器實測：拖拽 azimuth `109.3°`、`pageerror 0`、pin 點擊開產品卡成功 | `~/.hermes/cache/scratch/town-click.py` |
 
 ---
@@ -83,6 +87,10 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 | 2026-12 | three.js 全本地 vendored、零 CDN | 離線可跑、唔受 CDN 中斷影響、gate 內都可載入 |
 | 2026-12 | iframe 移除 `sandbox`，只留 `allow="fullscreen"` | sandbox 令 Three canvas 唔穩定 |
 | 2026-12 | 產品相看板 640×470、`NEED_W/H` 16.6/12.3、地面 29 | 經 vision 覆核調到字清、模型夠大、唔切邊 |
+| 2026-12-09 | SSOT 由 `web/src/` 移到 repo 根 `web/DEV-SSOT.md` | 「一開 repo 就見到」；`src/` 只放程式碼；兩種位置都已在 `.assetsignore`，一樣唔對外 |
+| 2026-12-09 | SSOT 模板通用化（10 節）＋另存 `DEV-SSOT-TEMPLATE.md` | Conan 要管理大量項目；一次定模板，之後每個新項目複製即用，格式統一 |
+| 2026-12-09 | 3D 檔本身無色 → 用 `trimesh` 寫頂點色／PBR baseColor 後製，唔改 renderer | 一次上色，所有 renderer（Ink Studio／three.js／Blender）通用；毋須 UV |
+| 2026-12-09 | 「新項目」定義：有新 repo 或新生產目標才算；同一網站加頁面唔算 | 太寬會濫開檔、太窄會斷記錄；界線＝可否獨立交付 |
 
 ---
 
@@ -100,11 +108,12 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 
 | 項目 | 狀態 | 下一步 |
 |---|---|---|
-| `town/index.html` `renderViews()` patch | 已改、**未 commit** | 確認無影響主場景後 commit |
-| `town/_stack-subject.html` | 新檔、**未 commit** | 同上（A/B 工具） |
+| `town/index.html` `renderViews()` patch | ✅ 已 commit `acfdaec` | — |
+| `town/_stack-subject.html` | ✅ 已 commit `acfdaec` | — |
 | Sprite-stacking A/B 對比 | 只做到像素 sheet（`sheet_town_x3.png`、`sheet_dish_x3.png`） | 未跑 `views_to_slices.py`＋`render_strip.py`，未拼三路對比圖 |
 | Gate 決定 | 全站 403 中 | 等 Conan：保持 or 關閘（§7） |
-| 像素風網頁插圖 | 概念層面確認可行 | 見 §8 靈感筆記；未實作任何頁面 |
+| 像素風網頁插圖 | ✅ 三路線已實測（靜態／轉盤／真 3D） | 揀一兩件產品正式入頁；見 pack `06-magma-vase-3-routes.md` |
+| SSOT 模板試行 | ✅ 模板已建 | 下一個新項目開工時複製，驗證夠唔夠用 |
 
 ---
 
@@ -135,6 +144,13 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
   （`demo/asset-nestir-*` 有 4 件產品嘅單張＋8 角度轉盤，可直接試排版）
 - **建議**：先用路線 1 出 2–3 張測試 banner（零風險），睇世界觀啱唔啱，再決定要唔要做轉盤互動。
 
+### 2026-12-09 · 三路線已用熔岩花瓶驗證（唔再係概念）
+
+- 原始 GLB 無色 → `trimesh` 寫 4 段熔岩漸變頂點色 → 三條路線全部出到成品。
+- 靜態 296 ms／900×620；轉盤 12 角度 2400×1260；真 3D 網頁 `pageerror 0`、拖曳真轉到（azimuth 0.670 → −2.176）。
+- 成品同可跑 demo：pack `demo/asset-magma-*`、`demo/interactive-magma-vase/`；一頁說明 `06-magma-vase-3-routes.md`。
+- 結論：**「灰模 → 上色 → 三種成品」已打通**，日後任何產品換 GLB 即可重用。
+
 ### 2026-12-09 · 其他
 
 - 遊戲資產生產線研究（`GameFactory-3A`）有個「三層合約 UI→Mechanic→runtime」概念，同網頁嘅「頁面→資料→渲染」可以類比；將來如果網頁有多個互動場景，可以參考佢嘅 `mechanic_contract.json` 做法。
@@ -152,6 +168,7 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 | 正式頁 | `scene-town.html`（三個 tab：3D／產品／玩法） |
 | 入口 teaser | `scenes.html`（產品小鎮卡＋進度表第 ⑧ 列） |
 | 部署 | `../workers/gateway/`（`src/index.js`、`wrangler.toml`） |
+| 開發 SSOT | `DEV-SSOT.md`（本檔）｜模板 `DEV-SSOT-TEMPLATE.md` |
 | 截圖證據 | `~/.hermes/cache/scratch/shots-final/`（暫存，會過期） |
 
 ---
@@ -162,3 +179,4 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 - 每次完成一件事 → 更新 §2；每個決定 → 加 §4 一行；每個未做念頭 → §8。
 - 唔放 credential、唔放 gate key、唔放客戶私隱。
 - 大型改動前先 `git commit` checkpoint；改完即刻 commit（唔好留未提交工作過夜）。
+- 新項目開工：複製 `DEV-SSOT-TEMPLATE.md` 改名 `DEV-SSOT.md`（跨項目母本：`~/.hermes/workspace/templates/dev-ssot-template.md`）。
