@@ -543,6 +543,51 @@ window.__scene = {
   zoomNow: () => camera.zoom,
   setZoom(z){ camera.zoom = z; camera.updateProjectionMatrix(); },
   open(slug){ const p = PRODUCTS.find(q=>q.slug===slug); if (p) showPanel(p); return !!p; },
+  renderViews(size = 512){
+    const cam = new THREE.OrthographicCamera(-1,1,1,-1,0.1,240);
+    const half = 15.2;
+    Object.assign(cam, {left:-half, right:half, top:half, bottom:-half});
+    cam.updateProjectionMatrix();
+    const bg = scene.background.getHex();
+    const fog = scene.fog.color.getHex();
+    const oldW = renderer.domElement.width, oldH = renderer.domElement.height;
+    scene.background.set(0xffffff); scene.fog.color.set(0xffffff);
+    const views = {
+      top:   { pos:[0,80,0],  up:[0,0,-1] },
+      side:  { pos:[80,0,0],  up:[0,1,0]  },
+      front: { pos:[0,0,80],  up:[0,1,0]  },
+      back:  { pos:[0,0,-80], up:[0,1,0]  }
+    };
+    const out = {};
+    // 平坦上色（像素化用）：關陰影、關霧，材質換成純色
+    const savedMats = [];
+    const savedShadow = renderer.shadowMap.enabled;
+    renderer.shadowMap.enabled = false;
+    scene.traverse(o => {
+      if (o.isMesh && o.material && o.material.color){
+        const m = o.material;
+        if (m.map) return;                    // 保留有貼圖嘅看板
+        const flat = new THREE.MeshBasicMaterial({ color: m.color.clone(), side: m.side, transparent: m.transparent, opacity: m.opacity });
+        savedMats.push([o, m]); o.material = flat;
+      }
+      if (o.isLineSegments) o.visible = false; // 雨絲
+    });
+    renderer.setSize(size, size, false);
+    for (const k of Object.keys(views)){
+      const v = views[k];
+      cam.position.set(...v.pos); cam.up.set(...v.up); cam.lookAt(0,1.4,0);
+      renderer.render(scene, cam);
+      out[k] = renderer.domElement.toDataURL('image/png');
+    }
+    savedMats.forEach(([o, m]) => { o.material.dispose?.(); o.material = m; });
+    renderer.shadowMap.enabled = savedShadow;
+    scene.traverse(o => { if (o.isLineSegments) o.visible = rain.visible; });
+    scene.background.set(bg); scene.fog.color.set(fog);
+    renderer.setSize(innerWidth, innerHeight, true);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.render(scene, camera);
+    return out;
+  },
   info: () => ({
     mode: state.mode, products: PRODUCTS.length, models: spinning.length,
     loadedModels: loaded, pickables: pickables.length,

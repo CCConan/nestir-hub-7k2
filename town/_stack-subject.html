@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>stack subject views</title>
+<style>html,body{margin:0;background:#fff}</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from './vendor/loaders/GLTFLoader.js';
+
+const url = new URL(location.href).searchParams.get('m') || 'models/dish-rack.glb';
+const renderer = new THREE.WebGLRenderer({antialias:false, preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);
+renderer.setSize(512,512,false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xffffff);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8dee2, 1.25));
+const d1 = new THREE.DirectionalLight(0xffffff, 2.2); d1.position.set(6,10,7); scene.add(d1);
+const d2 = new THREE.DirectionalLight(0xdfe9f2, 0.6); d2.position.set(-7,4,-6); scene.add(d2);
+
+const loader = new GLTFLoader();
+loader.load(url, gltf => {
+  const obj = gltf.scene;
+  obj.traverse(o => { if (o.isMesh) o.material = new THREE.MeshStandardMaterial({color:0xEDE7DE, roughness:.6, metalness:.04}); });
+  const box = new THREE.Box3().setFromObject(obj);
+  const c = box.getCenter(new THREE.Vector3());
+  obj.position.sub(c);
+  scene.add(obj);
+  window.__obj = obj;
+  window.__ready = true;
+}, undefined, e => { window.__err = String(e); });
+
+window.__views = (size=256) => {
+  const obj = window.__obj;
+  const box = new THREE.Box3().setFromObject(obj);
+  const size3 = box.getSize(new THREE.Vector3());
+  const half = Math.max(size3.x, size3.y, size3.z) * 0.62;
+  const cam = new THREE.OrthographicCamera(-half,half,half,-half,0.01,500);
+  const views = { top:{pos:[0,half*12,0],up:[0,0,-1]}, side:{pos:[half*12,0,0],up:[0,1,0]},
+                  front:{pos:[0,0,half*12],up:[0,1,0]}, back:{pos:[0,0,-half*12],up:[0,1,0]} };
+  const out = {};
+  renderer.setSize(size,size,false);
+  for (const k of Object.keys(views)){
+    cam.position.set(...views[k].pos); cam.up.set(...views[k].up); cam.lookAt(0,0,0);
+    renderer.render(scene, cam);
+    out[k] = renderer.domElement.toDataURL('image/png');
+  }
+  return out;
+};
+</script>
+</body></html>
