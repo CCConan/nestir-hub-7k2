@@ -44,7 +44,7 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 | 小鎮 3D | `town/index.html`（three.js 等角小鎮，8 攤位：4 真 GLB＋4 實物相看板） |
 | 產品／商店 | `printshop.html`、`shop/`、`receipt.html` |
 | 其他 | `missionrelay.html`、`wealth.html`、`words.html`、`story.html`、`pixel-lab.html`、`first-light.html`、`account.html`、`skills.html`、`source.html`、`mobile-homes.html` |
-| 資源 | `assets/`（含 `assets/products/<slug>/01.webp`、`assets/scenes/product-town.jpg`）、`src/`、`scripts/` |
+| 資源 | `assets/`（含 `assets/products/<slug>/01.webp`、`assets/scenes/product-town.jpg`、`assets/models-glb/`、`assets/vase/`）、`src/`、`scripts/` |
 
 ### 技術事實
 
@@ -61,6 +61,7 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 | 12-09 | 產品小鎮上線：`scene-town.html` ＋ `town/`（4 GLB 由 3MF／STL 轉、減面至 ≤15k）＋ `scenes.html` teaser | commit `436ff61`、worker Version `47d9cfbc` |
 | 12-09 | `town/index.html` 加 `renderViews()`（正交四視圖匯出）＋ `_stack-subject.html`（單件四視圖 renderer）→ sprite-stacking A/B 工具 | commit `acfdaec` |
 | 12-09 | 開發 SSOT 建立（10 節）＋移到 repo 根＋模板 `DEV-SSOT-TEMPLATE.md` | commit `8788bc3`、`4597470`、本檔 |
+| 12-09 | 首頁加「熔岩花瓶 360°」展示區（`vase-spot`）：透明背景 VP9 WebM（180 幀、7.5s 無縫循環、953KB）＋動態 WebP 後備，WebM 唔支援時自動切換；IntersectionObserver 延遲載入 | `src/vase-spin.js`、`assets/vase/magma-vase-spin.webm` |
 | 12-09 | GLB 集中：4 件小鎮模型＋熔岩花瓶上色版移入 `assets/models-glb/`，`town/index.html` 同 `_stack-subject.html` 路徑已改，本地 4/4 載入 200、`pageerror 0` | `assets/models-glb/README.md` |
 | 12-09 | 熔岩花瓶三路線實測：灰 GLB → 頂點色上色 → 靜態／12 角度轉盤／可互動真 3D 全部成功 | pack `3D資產藝術像素化相機自由_…/06-magma-vase-3-routes.md`、`demo/asset-magma-*` |
 | 12-09 | 瀏覽器實測：拖拽 azimuth `109.3°`、`pageerror 0`、pin 點擊開產品卡成功 | `~/.hermes/cache/scratch/town-click.py` |
@@ -165,6 +166,7 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 |---|---|
 | 小鎮 3D 主體 | `town/index.html`（496 行＋`renderViews()`） |
 | 小鎮模型 | `assets/models-glb/{dish-rack,clock-stand,magma-vase,ams-number-tag}.glb`（集中資料夾，含 README） |
+| 首頁花瓶動畫 | `assets/vase/{magma-vase-spin.webm,magma-vase-spin.webp,poster.png}`＋`src/vase-spin.js`（WebM VP9 alpha 主、動態 WebP 後備） |
 | 小鎮產品相 | `town/products/*.webp`（8 張，由 `assets/products/<slug>/01.webp` 複製） |
 | three.js vendor | `town/vendor/{three.module.js,controls/,loaders/,utils/}` |
 | 正式頁 | `scene-town.html`（三個 tab：3D／產品／玩法） |

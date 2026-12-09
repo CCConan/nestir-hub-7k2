@@ -494,3 +494,53 @@ em, i, cite, dfn { font-style: normal; }
 @media (prefers-reduced-motion: reduce) {
   .first-light__toggle { transition: none; }
 }
+
+/* ── 熔岩花瓶 360° 展示（首頁） ───────────────────────────── */
+.vase-spot { padding: clamp(48px, 6vw, 84px) 0; }
+.vase-spot__inner {
+  display: grid;
+  grid-template-columns: minmax(240px, 400px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.vase-spot__media { position: relative; display: flex; justify-content: center; }
+.vase-spot__media::before {
+  content: "";
+  position: absolute;
+  inset: 10% 8% 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 58%, rgba(255, 138, 60, .26), rgba(255, 138, 60, 0) 68%);
+  filter: blur(20px);
+  z-index: 0;
+}
+.vase-spot__art {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 24px rgba(20, 46, 71, .16));
+  animation: vaseFloat 7s ease-in-out infinite;
+}
+@keyframes vaseFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+.vase-spot__body .lead { max-width: 460px; }
+.vase-spot__note {
+  margin: 14px 0 22px;
+  font-size: 13px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(20, 46, 71, .45);
+}
+@media (max-width: 820px) {
+  .vase-spot__inner { grid-template-columns: 1fr; gap: 18px; text-align: center; }
+  .vase-spot__media { order: -1; }
+  .vase-spot__body .lead { margin-left: auto; margin-right: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vase-spot__art { animation: none; }
+}
+.vase-spot__art[hidden] { display: none; }

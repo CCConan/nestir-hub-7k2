@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="src/site.css?v=20261208-2" />
+    <link rel="stylesheet" href="src/site.css?v=20261209-1" />
   <!-- seo-jsonld -->
     <script type="application/ld+json">
     {
@@ -110,6 +110,26 @@
       </div>
     </section>
 
+    <section class="section vase-spot">
+      <div class="section__inner vase-spot__inner">
+        <div class="vase-spot__media" data-vase-spin>
+          <video class="vase-spot__art" width="640" height="494" poster="assets/vase/poster.png"
+                 data-src="assets/vase/magma-vase-spin.webm" autoplay loop muted playsinline
+                 preload="none" aria-label="熔岩花瓶 360 度旋轉展示"></video>
+          <noscript><img class="vase-spot__art" src="assets/vase/poster.png" width="640" height="494" alt="熔岩花瓶" /></noscript>
+          <img class="vase-spot__art" data-vase-fallback data-src="assets/vase/magma-vase-spin.webp"
+               width="640" height="494" alt="熔岩花瓶 360 度旋轉" loading="lazy" hidden />
+        </div>
+        <div class="vase-spot__body">
+          <p class="eyebrow">Print Shop · Magma Vase</p>
+          <h2 class="section-title">一件會慢慢轉的作品</h2>
+          <p class="lead">熔岩花瓶，自家設計、自家打印。由熔岩流向冷卻，一層一層疊成現在的樣子——360 度慢慢轉，看得見每一道紋理。</p>
+          <p class="vase-spot__note">Designed &amp; printed in-house</p>
+          <a class="btn btn--ghost" href="printshop.html">看 3D 打印作品</a>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--warm">
       <div class="section__inner center">
         <p class="eyebrow">My Room</p>
@@ -175,5 +195,6 @@
     </footer>
     <script type="module" src="src/hero-shader.js"></script>
       <script src="src/nav.js" defer></script>
+      <script src="src/vase-spin.js" defer></script>
   </body>
 </html>
