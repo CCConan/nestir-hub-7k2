@@ -126,12 +126,12 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 - **答案（已核實）**：**平面圖（PNG raster）**。
   - `render` → 1 張 PNG（900×620，約 60–650 ms／張）
   - `turn --n 8` → 一張 2400×840 嘅 PNG，內含 8 個角度
-  - 輸入才係 3D（GLB／STL／3MF／SDF／深度圖）；CLI 冇 splat／mesh 匯出指令（help 全文搜過）
+  - 輸入才係 3D：**直接支援 `.obj`／`.gltf`／`.glb`**；`.3mf`／`.stl` 唔支援，要先轉（pack 內附 `scripts/to-glb.py`，實測 3MF→GLB 167 ms 成功）。
 - **對網頁插圖嘅三條路線**：
   1. **靜態插圖**：直接用 PNG／WebP → 最便宜，適合 banner、產品卡、故事頁插圖。
   2. **轉盤插圖**：8–36 角度 sprite sheet ＋ JS 按滑鼠／捲動換 frame → 睇落似 3D，實際只係圖（舊 sprite-stacking 路線）。
   3. **真 3D**：保留 GLB ＋ three.js 像素化 shader → 可自由轉、可實時改光；成本最高（即係 `town/` 已經做緊嘅事）。
-- **素材位置**：`~/.hermes/workspace/materials/素材包合集_Assets-Collection/像素藝術真3D相機自由_Ink-Studio-Pixel-Splat-2026-12/`
+- **素材位置**：`~/.hermes/workspace/materials/素材包合集_Assets-Collection/3D資產藝術像素化相機自由_Ink-Studio-Pixel-Splat-2026-12/`
   （`demo/asset-nestir-*` 有 4 件產品嘅單張＋8 角度轉盤，可直接試排版）
 - **建議**：先用路線 1 出 2–3 張測試 banner（零風險），睇世界觀啱唔啱，再決定要唔要做轉盤互動。
 
