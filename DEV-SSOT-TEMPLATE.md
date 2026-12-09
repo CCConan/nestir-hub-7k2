@@ -125,4 +125,5 @@
 - 每次完成一件事 → 更新 §2；每個決定 → 加 §4 一行；每個未做念頭 → §8。
 - 唔放 credential、唔放 key、唔放客戶私隱。
 - 大型改動前先 `git commit` checkpoint；改完即刻 commit。
-- 本模板來源：`~/.hermes/workspace/templates/dev-ssot-template.md`（新項目複製一份改名 `DEV-SSOT.md` 即可）。
+- 本模板來源：`~/.hermes/workspace/templates/開發進度唯一真相檔模板_DEV-SSOT-Template.md`（新項目複製一份改名 `DEV-SSOT.md` 即可）。
+- 十節係固定骨架；額外章節（glossary 等）加在 §10 之後，唔插入中間、唔重新編號。

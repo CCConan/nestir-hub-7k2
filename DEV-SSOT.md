@@ -91,6 +91,7 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 | 2026-12-09 | SSOT 模板通用化（10 節）＋另存 `DEV-SSOT-TEMPLATE.md` | Conan 要管理大量項目；一次定模板，之後每個新項目複製即用，格式統一 |
 | 2026-12-09 | 3D 檔本身無色 → 用 `trimesh` 寫頂點色／PBR baseColor 後製，唔改 renderer | 一次上色，所有 renderer（Ink Studio／three.js／Blender）通用；毋須 UV |
 | 2026-12-09 | 「新項目」定義：有新 repo 或新生產目標才算；同一網站加頁面唔算 | 太寬會濫開檔、太窄會斷記錄；界線＝可否獨立交付 |
+| 2026-12-09 | 所有 3D 資產一律先轉 **GLB**（置中／最長邊 1.35／≤15k 面／Z-up→Y-up） | 單一檔最穩、三家 renderer 直讀；避免 OBJ＋MTL、glTF＋BIN 漏檔 |
 
 ---
 
@@ -179,4 +180,5 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 - 每次完成一件事 → 更新 §2；每個決定 → 加 §4 一行；每個未做念頭 → §8。
 - 唔放 credential、唔放 gate key、唔放客戶私隱。
 - 大型改動前先 `git commit` checkpoint；改完即刻 commit（唔好留未提交工作過夜）。
-- 新項目開工：複製 `DEV-SSOT-TEMPLATE.md` 改名 `DEV-SSOT.md`（跨項目母本：`~/.hermes/workspace/templates/dev-ssot-template.md`）。
+- 新項目開工：複製 `DEV-SSOT-TEMPLATE.md` 改名 `DEV-SSOT.md`（跨項目母本：`~/.hermes/workspace/templates/開發進度唯一真相檔模板_DEV-SSOT-Template.md`）。
+- 十節係固定骨架；項目真係需要額外章節（例如 glossary）加在 §10 之後，唔好插入中間、唔好重新編號。
