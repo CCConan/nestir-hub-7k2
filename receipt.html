@@ -24,6 +24,7 @@
     <meta name="twitter:description" content="單據夾 SN —— 拍一張相，AI 即時讀出商戶、日期、金額，自動整理你的單據。" />
     <meta name="twitter:image" content="https://world.studionestir.com/assets/og/og-default.png" />
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "10443b43f35b4bc6a87251984fc93068"}'></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <!-- seo:end -->
     <link rel="stylesheet" href="src/portal.css?v=20260901-2" />
     <style>
@@ -131,6 +132,13 @@
       }
       .rc-text::placeholder { color: var(--portal-muted); }
       .rc-category { margin-top: 6px; font-size: 30px; font-weight: 750; letter-spacing: -.02em; }
+      .rc-consent {
+        margin-top: 18px; padding: 14px 16px; border-radius: 14px;
+        background: rgba(215,220,221,.35); border: 1px solid rgba(20,46,71,.10);
+      }
+      .rc-consent__text { margin: 0 0 10px; color: var(--portal-muted); font-size: 12.5px; line-height: 1.75; }
+      .rc-consent__text strong { color: var(--portal-ink); font-weight: 700; }
+      .rc-consent .cf-turnstile { display: block; min-height: 65px; }
       .rc-status {
         margin: 30px 0 0; padding-top: 16px; border-top: 1px solid rgba(20,46,71,.10);
         color: var(--portal-muted); font-size: 12.5px; line-height: 1.7;
@@ -176,6 +184,11 @@
             <div class="rc-preview__file" id="previewName"></div>
             <div id="previewInfo"></div>
           </div>
+        </div>
+
+        <div class="rc-consent">
+          <p class="rc-consent__text">🔒 <strong>私隱提示</strong>：你選擇的單據圖片會即時傳送到我們的雲端服務，再交予 AI 供應商（Cloudflare Workers AI／OpenRouter／Google Gemini）辨識。我們不在伺服器儲存原圖或辨識結果；結果只回傳到你的瀏覽器。單據可能含個人資料，請自行判斷是否上傳。</p>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGqAwz4rXgHWncbD" data-theme="light" data-language="zh-hk" data-size="normal"></div>
         </div>
 
         <div class="rc-actions" id="actions">
@@ -365,11 +378,12 @@
       async function runRequest(payload) {
         setError("");
         let response;
+        const turnstileToken = document.querySelector('[name="cf-turnstile-response"]')?.value || "";
         try {
           const res = await fetch(ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
+            body: JSON.stringify({ ...payload, ...(turnstileToken ? { turnstile_token: turnstileToken } : {}) }),
           });
           setProgress("驗證與整理結果…", 64);
           response = await res.json();
@@ -383,11 +397,14 @@
               invalid_json: "請求格式錯誤。",
               request_too_large: "請求超過允許大小。",
               rate_limited: "目前請求過多，請稍後再試。",
+              daily_cap_reached: "今日分析額度已用完，請明日再試。",
+              turnstile_failed: "人機驗證失敗，請重新驗證後再試。",
               unauthorized: "未授權，請提供正確的存取 token。",
               analysis_unavailable: "分析服務暫時不可用，請稍後再試。",
               classification_unavailable: "分類服務暫時不可用，請稍後再試。",
             }[code] || ("分析失敗：HTTP " + res.status);
             setError(msg + (response && response.primary_error ? "（" + esc(response.primary_error) + "）" : ""));
+            if (code === "turnstile_failed" && window.turnstile) window.turnstile.reset();
             return;
           }
         } catch (err) {
@@ -449,12 +466,8 @@
         try {
           const res = await fetch(STATUS_URL);
           const h = await res.json();
-          const budget = h.cloudflare_ai_budget;
-          const budgetText = budget ? ("雲端 AI 額度 " + (budget.remaining_neurons ?? "—") + " / " + (budget.limit_neurons ?? "—")) : "";
-          statusEl.innerHTML = '<span class="rc-status__ok">●</span> 雲端服務連線正常 · 主路由 <strong>' + esc(h.primary_route || "—") +
-            '</strong> · 模型 <strong>' + esc(h.cloudflare_ai_model || h.primary_route || "—") + '</strong>' +
-            (h.fallback_routes && h.fallback_routes.length ? ' · fallback ' + esc(h.fallback_routes.join(" → ")) : "") +
-            (budgetText ? ' · ' + esc(budgetText) : '') + ' · <span class="rc-status__ok">線上</span>';
+          if (h.status !== "ok") throw new Error("bad_status");
+          statusEl.innerHTML = '<span class="rc-status__ok">●</span> 雲端服務連線正常 · <span class="rc-status__ok">線上</span>';
         } catch (e) {
           statusEl.innerHTML = '<span class="rc-status__bad">●</span> 無法連線雲端服務：' + esc(STATUS_URL);
         }
