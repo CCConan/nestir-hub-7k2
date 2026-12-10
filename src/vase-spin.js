@@ -44,5 +44,17 @@ document.querySelectorAll('[data-vase-spin]').forEach(root => {
     compare.forEach(v => { try { v.currentTime = 0; } catch (e) {} });
     const plays = compare.map(v => v.play());
     plays.forEach(p => p && p.catch && p.catch(() => {}));
+    // 播放中持續校正，避免網絡緩衝造成兩條片走位
+    const leader = compare[0];
+    setInterval(() => {
+      if (compare.some(v => v.paused || v.seeking)) return;
+      const dur = leader.duration || 7.5;
+      compare.forEach(v => {
+        if (v === leader) return;
+        let diff = Math.abs(v.currentTime - leader.currentTime);
+        diff = Math.min(diff, Math.abs(dur - diff));
+        if (diff > 0.12) { try { v.currentTime = leader.currentTime; } catch (e) {} }
+      });
+    }, 1500);
   });
 })();
