@@ -33,23 +33,29 @@ document.querySelectorAll('[data-vase-spin]').forEach(root => {
   }
 });
 
-// 比較區多條片同步：以「正在播」嘅一條做基準，其餘對齊
+// 比較區多條片同步：一條做基準，其餘用播放速度微調（唔頻繁 seek，避免卡格）
 (() => {
   const vids = [...document.querySelectorAll('.vase-spot__compare video')];
   if (vids.length < 2) return;
   const duration = () => (vids.find(v => v.duration) || {}).duration || 7.5;
-  const leader = () => vids.find(v => !v.paused && v.readyState >= 2 && v.currentTime > 0.05);
-  const align = v => {
+  const leader = () => vids.find(v => !v.paused && v.readyState >= 2);
+  const sync = () => {
     const lead = leader();
-    if (!lead || lead === v) return;
-    const d = duration();
-    let diff = Math.abs(v.currentTime - lead.currentTime);
-    diff = Math.min(diff, Math.abs(d - diff));
-    if (diff > 0.12) { try { v.currentTime = lead.currentTime; } catch (e) {} }
+    vids.forEach(v => {
+      if (!lead || v === lead || v.paused || v.readyState < 2) { v.playbackRate = 1; return; }
+      const d = duration();
+      let diff = v.currentTime - lead.currentTime;
+      if (diff > d / 2) diff -= d;
+      if (diff < -d / 2) diff += d;
+      if (Math.abs(diff) > 0.5) {
+        try { v.currentTime = lead.currentTime; } catch (e) {}
+        v.playbackRate = 1;
+      } else if (Math.abs(diff) > 0.05) {
+        v.playbackRate = diff > 0 ? 0.94 : 1.06;   // 追前／等後，唔跳格
+      } else {
+        v.playbackRate = 1;
+      }
+    });
   };
-  vids.forEach(v => v.addEventListener('playing', () => align(v)));
-  setInterval(() => {
-    if (vids.some(v => v.paused || v.seeking)) return;
-    vids.forEach(align);
-  }, 1500);
+  setInterval(sync, 700);
 })();
