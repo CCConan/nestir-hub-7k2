@@ -1,6 +1,6 @@
 // 熔岩花瓶 360° 循環動畫 — 透明背景
 // WebM（VP9 + alpha）為主；唔支援 VP9 時退回動態 WebP。
-// 支援多個 [data-vase-spin] 區塊（平滑版＋像素化版比較）。
+// 每個 [data-vase-spin] 一張卡；比較區左邊固定平滑版，右邊由按鈕切換效果。
 document.querySelectorAll('[data-vase-spin]').forEach(root => {
   const video = root.querySelector('video');
   const fallback = root.querySelector('img[data-vase-fallback]');
@@ -33,29 +33,72 @@ document.querySelectorAll('[data-vase-spin]').forEach(root => {
   }
 });
 
-// 比較區多條片同步：一條做基準，其餘用播放速度微調（唔頻繁 seek，避免卡格）
+// 效果切換 + 兩條片同步（左邊做基準，右邊用播放速度微調，唔頻繁 seek）
 (() => {
-  const vids = [...document.querySelectorAll('.vase-spot__compare video')];
-  if (vids.length < 2) return;
-  const duration = () => (vids.find(v => v.duration) || {}).duration || 7.5;
-  const leader = () => vids.find(v => !v.paused && v.readyState >= 2);
-  const sync = () => {
-    const lead = leader();
-    vids.forEach(v => {
-      if (!lead || v === lead || v.paused || v.readyState < 2) { v.playbackRate = 1; return; }
-      const d = duration();
-      let diff = v.currentTime - lead.currentTime;
-      if (diff > d / 2) diff -= d;
-      if (diff < -d / 2) diff += d;
-      if (Math.abs(diff) > 0.5) {
-        try { v.currentTime = lead.currentTime; } catch (e) {}
-        v.playbackRate = 1;
-      } else if (Math.abs(diff) > 0.05) {
-        v.playbackRate = diff > 0 ? 0.94 : 1.06;   // 追前／等後，唔跳格
-      } else {
-        v.playbackRate = 1;
-      }
-    });
+  const refCard = document.querySelector('#vaseRef');
+  const altCard = document.querySelector('#vaseAlt');
+  const btns = [...document.querySelectorAll('.vase-switch__btn')];
+  if (!refCard || !altCard || !btns.length) return;
+
+  const ref = refCard.querySelector('video');
+  const alt = altCard.querySelector('video');
+  const altImg = altCard.querySelector('img[data-vase-fallback]');
+  const title = document.querySelector('#vaseAltTitle');
+  const sub = document.querySelector('#vaseAltSub');
+  const selected = btns.find(b => b.getAttribute('aria-selected') === 'true') || btns[0];
+  let key = selected.dataset.key;
+
+  const url = (k, ext) => `assets/vase/magma-vase-spin${k === 'smooth' ? '' : '-' + k}.${ext}`;
+
+  const pick = btn => {
+    key = btn.dataset.key;
+    btns.forEach(x => x.setAttribute('aria-selected', String(x === btn)));
+    if (title) title.textContent = btn.textContent.trim();
+    if (sub) sub.textContent = btn.dataset.sub || '';
+
+    if (altImg) altImg.dataset.src = url(key, 'webp');
+    if (!alt) {
+      if (altImg) { altImg.src = altImg.dataset.src; }
+      return;
+    }
+    alt.pause();
+    alt.playbackRate = 1;
+    alt.src = url(key, 'webm');
+    alt.load();
+    alt.addEventListener('canplay', () => {
+      // 由頭同步起播（唔依賴 byte-range seek，兩個都歸零）
+      try { alt.currentTime = 0; } catch (e) {}
+      try { if (ref) ref.currentTime = 0; } catch (e) {}
+      const pa = alt.play();
+      if (pa && pa.catch) pa.catch(() => {});
+      if (ref) { const pr = ref.play(); if (pr && pr.catch) pr.catch(() => {}); }
+    }, { once: true });
   };
-  setInterval(sync, 700);
+
+  btns.forEach(b => b.addEventListener('click', () => { if (b.dataset.key !== key) pick(b); }));
+
+  const wrap = (a, b, d) => {
+    let x = a - b;
+    if (x > d / 2) x -= d;
+    if (x < -d / 2) x += d;
+    return x;
+  };
+  const dur = () => (ref && ref.duration) || 7.5;
+
+  setInterval(() => {
+    if (!ref || !alt || !alt.src) return;
+    if (ref.paused || alt.paused || ref.readyState < 2 || alt.readyState < 2) {
+      if (alt) alt.playbackRate = 1;
+      return;
+    }
+    const diff = wrap(alt.currentTime, ref.currentTime, dur());
+    if (Math.abs(diff) > 0.5) {
+      try { alt.currentTime = ref.currentTime; } catch (e) {}
+      alt.playbackRate = 1;
+    } else if (Math.abs(diff) > 0.05) {
+      alt.playbackRate = diff > 0 ? 0.94 : 1.06;
+    } else {
+      alt.playbackRate = 1;
+    }
+  }, 600);
 })();
