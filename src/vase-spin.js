@@ -27,34 +27,29 @@ document.querySelectorAll('[data-vase-spin]').forEach(root => {
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((entries, obs) => {
       entries.forEach(e => { if (e.isIntersecting) { load(); obs.disconnect(); } });
-    }, { rootMargin: '200px' }).observe(video);
+    }, { rootMargin: '400px' }).observe(video);
   } else {
     load();
   }
 });
 
-// 比較區兩條片同步：同時歸零再播，逐格對得住
+// 比較區多條片同步：以「正在播」嘅一條做基準，其餘對齊
 (() => {
-  const compare = [...document.querySelectorAll('.vase-spot__compare video')];
-  if (compare.length < 2) return;
-  Promise.all(compare.map(v => v.readyState >= 2
-    ? Promise.resolve()
-    : new Promise(res => { v.addEventListener('loadeddata', res, { once: true }); })
-  )).then(() => {
-    compare.forEach(v => { try { v.currentTime = 0; } catch (e) {} });
-    const plays = compare.map(v => v.play());
-    plays.forEach(p => p && p.catch && p.catch(() => {}));
-    // 播放中持續校正，避免網絡緩衝造成兩條片走位
-    const leader = compare[0];
-    setInterval(() => {
-      if (compare.some(v => v.paused || v.seeking)) return;
-      const dur = leader.duration || 7.5;
-      compare.forEach(v => {
-        if (v === leader) return;
-        let diff = Math.abs(v.currentTime - leader.currentTime);
-        diff = Math.min(diff, Math.abs(dur - diff));
-        if (diff > 0.12) { try { v.currentTime = leader.currentTime; } catch (e) {} }
-      });
-    }, 1500);
-  });
+  const vids = [...document.querySelectorAll('.vase-spot__compare video')];
+  if (vids.length < 2) return;
+  const duration = () => (vids.find(v => v.duration) || {}).duration || 7.5;
+  const leader = () => vids.find(v => !v.paused && v.readyState >= 2 && v.currentTime > 0.05);
+  const align = v => {
+    const lead = leader();
+    if (!lead || lead === v) return;
+    const d = duration();
+    let diff = Math.abs(v.currentTime - lead.currentTime);
+    diff = Math.min(diff, Math.abs(d - diff));
+    if (diff > 0.12) { try { v.currentTime = lead.currentTime; } catch (e) {} }
+  };
+  vids.forEach(v => v.addEventListener('playing', () => align(v)));
+  setInterval(() => {
+    if (vids.some(v => v.paused || v.seeking)) return;
+    vids.forEach(align);
+  }, 1500);
 })();

@@ -61,6 +61,7 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 | 12-09 | 產品小鎮上線：`scene-town.html` ＋ `town/`（4 GLB 由 3MF／STL 轉、減面至 ≤15k）＋ `scenes.html` teaser | commit `436ff61`、worker Version `47d9cfbc` |
 | 12-09 | `town/index.html` 加 `renderViews()`（正交四視圖匯出）＋ `_stack-subject.html`（單件四視圖 renderer）→ sprite-stacking A/B 工具 | commit `acfdaec` |
 | 12-09 | 開發 SSOT 建立（10 節）＋移到 repo 根＋模板 `DEV-SSOT-TEMPLATE.md` | commit `8788bc3`、`4597470`、本檔 |
+| 12-10 | 首頁比較區擴充成 **6 款效果畫廊**（3 欄／手機單欄）：平滑 3D、像素化、線稿、層紋、雙色、熔岩發光；全部同一相機、同一 180 幀、透明背景 VP9 WebM＋動態 WebP 後備；同步以「正在播」一條做基準，遲載入嘅自動對齊 | `assets/vase/magma-vase-spin-{wire,layer,duo,glow}.webm`、`src/vase-spin.js` |
 | 12-10 | 首頁加「平滑 3D vs 像素化」比較卡（同角度同時播放、自動同步）：像素版 = 180×180 低解像 render → 4× 最近鄰 → 48 色調色板 → 二值 alpha；WebM 268KB | `assets/vase/magma-vase-spin-pixel.webm` |
 | 12-09 | 首頁加「熔岩花瓶 360°」展示區（`vase-spot`）：透明背景 VP9 WebM（180 幀、7.5s 無縫循環、953KB）＋動態 WebP 後備，WebM 唔支援時自動切換；IntersectionObserver 延遲載入 | `src/vase-spin.js`、`assets/vase/magma-vase-spin.webm` |
 | 12-09 | GLB 集中：4 件小鎮模型＋熔岩花瓶上色版移入 `assets/models-glb/`，`town/index.html` 同 `_stack-subject.html` 路徑已改，本地 4/4 載入 200、`pageerror 0` | `assets/models-glb/README.md` |
@@ -169,6 +170,7 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 | 小鎮模型 | `assets/models-glb/{dish-rack,clock-stand,magma-vase,ams-number-tag}.glb`（集中資料夾，含 README） |
 | 首頁花瓶動畫 | `assets/vase/{magma-vase-spin.webm,magma-vase-spin.webp,poster.png}`＋`src/vase-spin.js`（WebM VP9 alpha 主、動態 WebP 後備） |
 | 像素化版 | `assets/vase/{magma-vase-spin-pixel.webm,magma-vase-spin-pixel.webp,poster-pixel.png}`（48 色、4× 像素格、同一鏡頭） |
+| 效果畫廊其餘 4 款 | `assets/vase/magma-vase-spin-{wire,layer,duo,glow}.{webm,webp}`＋`*-poster.png`（線稿＝EdgesGeometry 34°；層紋＝每 4px 暗線；雙色＝亮度映射兩隻墨；發光＝暖色 screen blend） |
 | 小鎮產品相 | `town/products/*.webp`（8 張，由 `assets/products/<slug>/01.webp` 複製） |
 | three.js vendor | `town/vendor/{three.module.js,controls/,loaders/,utils/}` |
 | 正式頁 | `scene-town.html`（三個 tab：3D／產品／玩法） |
