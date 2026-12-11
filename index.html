@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="src/site.css?v=20261210-2" />
+    <link rel="stylesheet" href="src/site.css?v=20261210-3" />
   <!-- seo-jsonld -->
     <script type="application/ld+json">
     {
@@ -129,33 +129,66 @@
         </div>
       </div>
       <div class="section__inner vase-spot__compare">
-        <figure class="vase-card" data-vase-spin id="vaseRef">
+        <figure class="vase-card" data-vase-spin>
           <div class="vase-card__art">
             <video class="vase-card__media" width="640" height="494" poster="assets/vase/poster.png"
-                   data-src="assets/vase/magma-vase-spin.webm" autoplay loop muted playsinline preload="none"
-                   aria-label="熔岩花瓶 平滑 3D 渲染，360 度旋轉"></video>
+                   data-src="assets/vase/magma-vase-spin-card.webm" autoplay loop muted playsinline preload="none"
+                   aria-label="熔岩花瓶 平滑 3D，360 度旋轉"></video>
             <img class="vase-card__media" data-vase-fallback data-src="assets/vase/magma-vase-spin.webp"
-                 width="640" height="494" alt="熔岩花瓶 平滑 3D 渲染，360 度旋轉" hidden />
+                 width="640" height="494" alt="熔岩花瓶 平滑 3D，360 度旋轉" hidden />
           </div>
           <figcaption><b>平滑 3D</b><span>原始網格 · 連續光影</span></figcaption>
         </figure>
-        <figure class="vase-card" data-vase-spin id="vaseAlt">
+        <figure class="vase-card" data-vase-spin>
           <div class="vase-card__art">
             <video class="vase-card__media" width="680" height="524" poster="assets/vase/poster-pixel.png"
-                   data-key="pixel" data-src="assets/vase/magma-vase-spin-pixel.webm" autoplay loop muted playsinline preload="none"
-                   aria-label="熔岩花瓶 像素化渲染，360 度旋轉"></video>
-            <img class="vase-card__media" data-vase-fallback data-key="pixel" data-src="assets/vase/magma-vase-spin-pixel.webp"
-                 width="680" height="524" alt="熔岩花瓶 像素化渲染，360 度旋轉" hidden />
+                   data-src="assets/vase/magma-vase-spin-pixel.webm" autoplay loop muted playsinline preload="none"
+                   aria-label="熔岩花瓶 像素化，360 度旋轉"></video>
+            <img class="vase-card__media" data-vase-fallback data-src="assets/vase/magma-vase-spin-pixel.webp"
+                 width="680" height="524" alt="熔岩花瓶 像素化，360 度旋轉" hidden />
           </div>
-          <figcaption><b id="vaseAltTitle">像素化</b><span id="vaseAltSub">48 色 · 硬邊像素格</span></figcaption>
+          <figcaption><b>像素化</b><span>48 色 · 硬邊像素格</span></figcaption>
         </figure>
-      </div>
-      <div class="section__inner vase-switch" role="tablist" aria-label="選擇花瓶渲染效果">
-        <button class="vase-switch__btn" role="tab" data-key="pixel" data-sub="48 色 · 硬邊像素格" aria-selected="true">像素化</button>
-        <button class="vase-switch__btn" role="tab" data-key="wire" data-sub="摺線結構 · 工業繪圖感" aria-selected="false">線稿</button>
-        <button class="vase-switch__btn" role="tab" data-key="layer" data-sub="打印層線 · 手感厚度" aria-selected="false">層紋</button>
-        <button class="vase-switch__btn" role="tab" data-key="duo" data-sub="兩隻墨 · 絲網印刷" aria-selected="false">雙色</button>
-        <button class="vase-switch__btn" role="tab" data-key="glow" data-sub="暖光自發 · 餘溫感" aria-selected="false">熔岩發光</button>
+        <figure class="vase-card" data-vase-spin>
+          <div class="vase-card__art">
+            <video class="vase-card__media" width="640" height="494" poster="assets/vase/magma-vase-spin-wire-poster.png"
+                   data-src="assets/vase/magma-vase-spin-wire.webm" autoplay loop muted playsinline preload="none"
+                   aria-label="熔岩花瓶 線稿，360 度旋轉"></video>
+            <img class="vase-card__media" data-vase-fallback data-src="assets/vase/magma-vase-spin-wire.webp"
+                 width="640" height="494" alt="熔岩花瓶 線稿，360 度旋轉" hidden />
+          </div>
+          <figcaption><b>線稿</b><span>摺線結構 · 工業繪圖感</span></figcaption>
+        </figure>
+        <figure class="vase-card" data-vase-spin>
+          <div class="vase-card__art">
+            <video class="vase-card__media" width="640" height="494" poster="assets/vase/magma-vase-spin-layer-poster.png"
+                   data-src="assets/vase/magma-vase-spin-layer.webm" autoplay loop muted playsinline preload="none"
+                   aria-label="熔岩花瓶 層紋，360 度旋轉"></video>
+            <img class="vase-card__media" data-vase-fallback data-src="assets/vase/magma-vase-spin-layer.webp"
+                 width="640" height="494" alt="熔岩花瓶 層紋，360 度旋轉" hidden />
+          </div>
+          <figcaption><b>層紋</b><span>打印層線 · 手感厚度</span></figcaption>
+        </figure>
+        <figure class="vase-card" data-vase-spin>
+          <div class="vase-card__art">
+            <video class="vase-card__media" width="640" height="494" poster="assets/vase/magma-vase-spin-duo-poster.png"
+                   data-src="assets/vase/magma-vase-spin-duo.webm" autoplay loop muted playsinline preload="none"
+                   aria-label="熔岩花瓶 雙色，360 度旋轉"></video>
+            <img class="vase-card__media" data-vase-fallback data-src="assets/vase/magma-vase-spin-duo.webp"
+                 width="640" height="494" alt="熔岩花瓶 雙色，360 度旋轉" hidden />
+          </div>
+          <figcaption><b>雙色</b><span>兩隻墨 · 絲網印刷</span></figcaption>
+        </figure>
+        <figure class="vase-card" data-vase-spin>
+          <div class="vase-card__art">
+            <video class="vase-card__media" width="640" height="494" poster="assets/vase/magma-vase-spin-glow-poster.png"
+                   data-src="assets/vase/magma-vase-spin-glow.webm" autoplay loop muted playsinline preload="none"
+                   aria-label="熔岩花瓶 熔岩發光，360 度旋轉"></video>
+            <img class="vase-card__media" data-vase-fallback data-src="assets/vase/magma-vase-spin-glow.webp"
+                 width="640" height="494" alt="熔岩花瓶 熔岩發光，360 度旋轉" hidden />
+          </div>
+          <figcaption><b>熔岩發光</b><span>暖光自發 · 餘溫感</span></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -224,6 +257,6 @@
     </footer>
     <script type="module" src="src/hero-shader.js"></script>
       <script src="src/nav.js" defer></script>
-      <script src="src/vase-spin.js?v=20261210-3" defer></script>
+      <script src="src/vase-spin.js?v=20261211-1" defer></script>
   </body>
 </html>

@@ -61,7 +61,7 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 | 12-09 | 產品小鎮上線：`scene-town.html` ＋ `town/`（4 GLB 由 3MF／STL 轉、減面至 ≤15k）＋ `scenes.html` teaser | commit `436ff61`、worker Version `47d9cfbc` |
 | 12-09 | `town/index.html` 加 `renderViews()`（正交四視圖匯出）＋ `_stack-subject.html`（單件四視圖 renderer）→ sprite-stacking A/B 工具 | commit `acfdaec` |
 | 12-09 | 開發 SSOT 建立（10 節）＋移到 repo 根＋模板 `DEV-SSOT-TEMPLATE.md` | commit `8788bc3`、`4597470`、本檔 |
-| 12-10 | 首頁比較區改成 **效果切換器**：左卡固定「平滑 3D」做基準，右卡 5 款可選（像素化／線稿／層紋／雙色／熔岩發光），下面膠囊按鈕切換；同一相機、同一 180 幀、透明背景；切換時兩片歸零同步起播，之後用 playbackRate 微調（只同時播 2 條片，避免 6 條一齊 decode 卡住） | `assets/vase/magma-vase-spin-{wire,layer,duo,glow}.webm`、`src/vase-spin.js` |
+| 12-10 | 首頁比較區改成 **6 張卡並列**（平滑 3D／像素化／線稿／層紋／雙色／熔岩發光），逐張排隊載入、同一時間只開一條 stream，全部對齊同一時間軸（基準片 + playbackRate 微調，完整下載才 seek）；每條 480 闊 crf34（268–538KB）減低 decode 同頻寬壓力 | `assets/vase/magma-vase-spin-{wire,layer,duo,glow}.webm`、`src/vase-spin.js` |
 | 12-10 | 首頁加「平滑 3D vs 像素化」比較卡（同角度同時播放、自動同步）：像素版 = 180×180 低解像 render → 4× 最近鄰 → 48 色調色板 → 二值 alpha；WebM 268KB | `assets/vase/magma-vase-spin-pixel.webm` |
 | 12-09 | 首頁加「熔岩花瓶 360°」展示區（`vase-spot`）：透明背景 VP9 WebM（180 幀、7.5s 無縫循環、953KB）＋動態 WebP 後備，WebM 唔支援時自動切換；IntersectionObserver 延遲載入 | `src/vase-spin.js`、`assets/vase/magma-vase-spin.webm` |
 | 12-09 | GLB 集中：4 件小鎮模型＋熔岩花瓶上色版移入 `assets/models-glb/`，`town/index.html` 同 `_stack-subject.html` 路徑已改，本地 4/4 載入 200、`pageerror 0` | `assets/models-glb/README.md` |
