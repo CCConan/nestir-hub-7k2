@@ -588,3 +588,9 @@ em, i, cite, dfn { font-style: normal; }
 @media (max-width: 560px) {
   .vase-spot__compare { grid-template-columns: 1fr; }
   
+/* 首頁 → 影像實驗室 的入口 */
+.vase-spot__more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(16px, 3vw, 28px);
+}
