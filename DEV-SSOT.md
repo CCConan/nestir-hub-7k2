@@ -189,3 +189,18 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 - 大型改動前先 `git commit` checkpoint；改完即刻 commit（唔好留未提交工作過夜）。
 - 新項目開工：複製 `DEV-SSOT-TEMPLATE.md` 改名 `DEV-SSOT.md`（跨項目母本：`~/.hermes/workspace/templates/開發進度唯一真相檔模板_DEV-SSOT-Template.md`）。
 - 十節係固定骨架；項目真係需要額外章節（例如 glossary）加在 §10 之後，唔好插入中間、唔好重新編號。
+
+### 首頁花瓶：12 款「不同技術」（2026-12-11）
+
+在原本同一管線的 6 款效果之上，追加 6 款由素材包記錄的不同工具／資料表示：
+
+| 卡 | 技術 | 來源／工具 |
+|---|---|---|
+| 像素 splat | CLI 逐角度 render（180 次 `--camera-orbit`） | `3D資產藝術像素化相機自由_Ink-Studio-Pixel-Splat-2026-12` |
+| 漫畫網點 | MangaScreen `finish()`（OpenCV，45° 網點） | `漫畫網點轉換_MangaScreen-ComfyUI-2026-12`（本機節點直接 import） |
+| 法線重打光 | 法線 pass + 旋轉光源 Lambert（albedo 保留） | `像素藝術動態立體光影_SpriteFusion-Normal-Map-2026-10-21` |
+| 體素方塊 | trimesh voxelized → InstancedMesh | `體素建模_Goxel-Voxel-Editor-2026-12`（同資料表示） |
+| 熱成像 | 亮度→鐵虹色階 | 後製（無包，參考熱像儀色階） |
+| 剪紙分層 | 分位數切層＋投影＋描邊 | 後製 |
+
+全部 12 張卡並列、逐張排隊載入、同一絕對時鐘同步（實測 12 條誤差 < 0.1 秒）。
