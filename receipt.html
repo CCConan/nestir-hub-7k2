@@ -138,6 +138,8 @@
       }
       .rc-consent__text { margin: 0 0 10px; color: var(--portal-muted); font-size: 12.5px; line-height: 1.75; }
       .rc-consent__text strong { color: var(--portal-ink); font-weight: 700; }
+      .rc-consent__link { color: var(--portal-ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+      .rc-consent__link:hover { color: #496576; }
       .rc-consent .cf-turnstile { display: block; width: 300px; max-width: 100%; min-height: 65px; overflow: visible; }
       .rc-status {
         margin: 30px 0 0; padding-top: 16px; border-top: 1px solid rgba(20,46,71,.10);
@@ -187,7 +189,7 @@
         </div>
 
         <div class="rc-consent">
-          <p class="rc-consent__text">🔒 <strong>私隱提示</strong>：你選擇的單據圖片會即時傳送到我們的雲端服務，再交予 AI 供應商（Cloudflare Workers AI／OpenRouter／Google Gemini）辨識。我們不在伺服器儲存原圖或辨識結果；結果只回傳到你的瀏覽器。單據可能含個人資料，請自行判斷是否上傳。</p>
+          <p class="rc-consent__text">🔒 <strong>私隱提示</strong>：你選擇的單據圖片會即時傳送到我們的雲端服務，再交予 AI 供應商（Cloudflare Workers AI／OpenRouter／Google Gemini）辨識。我們不在伺服器儲存原圖或辨識結果；結果只回傳到你的瀏覽器。單據可能含個人資料，請自行判斷是否上傳。<a class="rc-consent__link" href="privacy.html">詳見私隱政策</a></p>
           <div class="cf-turnstile" data-sitekey="0x4AAAAAAGqAwz4rXgHWncbD" data-theme="light" data-language="zh-hk" data-size="normal"></div>
         </div>
 
