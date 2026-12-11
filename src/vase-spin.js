@@ -79,15 +79,15 @@ document.querySelectorAll('[data-vase-spin]').forEach(root => {
     return x;
   };
 
+  // 用同一個絕對時鐘做目標（全部片長 7.5s），避免互相追導致來回跳
+  const LOOP = 7.5;
   setInterval(() => {
-    const lead = vids.find(v => !v.paused && ready(v));
-    if (!lead) return;
+    const target = (Date.now() / 1000) % LOOP;
     vids.forEach(v => {
-      if (v === lead || v.paused || !ready(v)) { v.playbackRate = 1; return; }
-      const d = dur(lead);
-      const diff = wrap(v.currentTime, lead.currentTime, d);
+      if (v.paused || !ready(v)) { v.playbackRate = 1; return; }
+      const diff = wrap(v.currentTime, target, LOOP);
       if (Math.abs(diff) > 0.5 && canSeek(v)) {
-        try { v.currentTime = lead.currentTime; } catch (e) {}
+        try { v.currentTime = target; } catch (e) {}
         v.playbackRate = 1;
       } else if (Math.abs(diff) > 0.06) {
         v.playbackRate = diff > 0 ? 0.94 : 1.06;
