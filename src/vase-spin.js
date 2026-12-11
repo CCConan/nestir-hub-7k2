@@ -97,3 +97,62 @@ document.querySelectorAll('[data-vase-spin]').forEach(root => {
     });
   }, 600);
 })();
+
+// ── 防卡死：某條片唔行就自動轉細版（320 闊），再唔行就停播顯示封面 ──────
+(() => {
+  const vids = [...document.querySelectorAll('.vase-spot__compare video')];
+  if (!vids.length) return;
+  const state = new WeakMap();   // v -> {t, since, level}
+  const LOOP = 7.5;
+
+  const downgrade = (v, level) => {
+    const base = v.dataset.src || '';
+    if (!base) return false;
+    if (level === 1) {
+      const sm = base.replace(/\.webm$/, '-sm.webm');
+      if (v.dataset.smTried) return false;
+      v.dataset.smTried = '1';
+      const target = (Date.now() / 1000) % LOOP;
+      v.src = sm;
+      v.load();
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+      v.addEventListener('loadeddata', () => {
+        try { v.currentTime = target; } catch (e) {}
+        const q = v.play();
+        if (q && q.catch) q.catch(() => {});
+      }, { once: true });
+      return true;
+    }
+    return false;
+  };
+
+  window.setInterval(() => {
+    const target = (Date.now() / 1000) % LOOP;
+    vids.forEach(v => {
+      if (v.hidden) return;
+      const st = state.get(v) || { t: -1, since: 0, level: 0 };
+      const t = v.currentTime;
+      const moving = Math.abs(t - st.t) > 0.01;
+      if (!moving && !v.paused && v.readyState >= 2) {
+        if (!st.since) st.since = Date.now();
+        const stuckFor = Date.now() - st.since;
+        if (stuckFor > 2200 && st.level === 0) {
+          st.level = 1;
+          st.since = 0;
+          downgrade(v, 1);
+        }
+      } else {
+        st.since = 0;
+        st.t = t;
+      }
+      // 自動播放被擋 → 交回播放，並對齊時鐘
+      if (v.paused && v.readyState >= 2) {
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+        try { v.currentTime = target; } catch (e) {}
+      }
+      state.set(v, st);
+    });
+  }, 1000);
+})();
