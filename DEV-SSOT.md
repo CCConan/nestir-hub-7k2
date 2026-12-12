@@ -212,7 +212,10 @@ NESTIR 嘅**世界入口網站**：靜態 HTML＋少量 JS（無 build step）�
 - 每張相 13 個效果卡：立體擺動、2.5D 推進、像素化、線稿、層紋、雙色、熔岩發光、像素 splat、漫畫網點、法線重打光、體素方塊、熱成像、剪紙分層。
 - 生成腳本：`~/.hermes/cache/scratch/scenelab/gen_scene_effects.py`（每效果 72 幀 = 3 秒 @24fps，W=520）。
 - 輸出：`assets/lab/<相>-<效果>.webm`（520 闊、VP9、crf36、yuv420p、無 alpha）＋ `-poster.jpg`；原圖 `-original.jpg` 720 闊。
-- 播放：`src/image-lab.js` — 最多 3 條並行載入、IntersectionObserver（rootMargin 300px）入畫面才播、離開暫停；實測桌面同時 ~11 條播放、26 條 ready、無 pageerror。
+- **結構（2026-12-11 改）**：總覽 `image-lab.html` **只放海報 `<img>`，零 video**；每款效果各自一頁 `lab/<相>-<效果>.html`（共 28 頁，含 2 張原圖），一頁只播一條片。原因：26 條片同頁太卡。
+- 生成器：`dev/gen_image_lab.py` — 由總覽頁解析每張卡（名／說明／aspect／poster／video），出 28 個詳情頁並重寫總覽卡做 `<a>` + 海報；改內容後重跑即可。
+- 詳情頁：大影片（autoplay loop muted playsinline preload=auto）＋效果說明＋上／下一款＋返回實驗室；相對路徑 `../`。
+- 舊 `src/image-lab.js`（3 條並行＋IntersectionObserver）已不再被引用，保留作備份。
 - 手機：390px 單欄，caption 15px／13px。
 - 漫畫網點：輸入先做 2–98% 自動色階，再 `MS.finish(rgb, 140, 0.80, 0.50, ...)`，暗相／亮相共用同一組參數。
 - 首頁入口：`index.html` nav「影像實驗室」＋畫廊下方按鈕。
