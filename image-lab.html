@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#F5F2EC" />
-    <title>影像實驗室 · Image Lab — NESTIR</title>
-    <meta name="description" content="NESTIR 影像實驗室：把首頁花瓶畫廊的十二款技術再加「立體擺動」（像素化、線稿、漫畫網點、法線重打光、體素、熱成像、剪紙分層…）套用在兩張相片上，全部做成循環動畫。" />
+    <title>效果展示 · Image Lab — NESTIR</title>
+    <meta name="description" content="NESTIR 效果展示：把首頁花瓶畫廊的十二款技術再加「立體擺動」（像素化、線稿、漫畫網點、法線重打光、體素、熱成像、剪紙分層…）套用在兩張相片上，全部做成循環動畫。" />
     <link rel="canonical" href="https://world.studionestir.com/image-lab.html" />
     <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
     <link rel="stylesheet" href="src/site.css?v=20261210-3" />
@@ -38,6 +38,9 @@
       @media (max-width: 980px) { .lab-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
       @media (max-width: 700px) { .lab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       @media (max-width: 430px) { .lab-grid { grid-template-columns: 1fr; } }
+      .lab-grid--trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      @media (max-width: 700px) { .lab-grid--trio { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 430px) { .lab-grid--trio { grid-template-columns: 1fr; } }
 
       .lab-card {
         display: block; margin: 0; background: #fff; border-radius: 14px; overflow: hidden;
@@ -83,7 +86,7 @@
       <a class="site-nav__link" href="story.html">Story</a>
       <a class="site-nav__link" href="source.html">Source Share</a>
       <a class="site-nav__link" href="skills.html">AI 技能</a>
-      <a class="site-nav__link is-active" href="image-lab.html">影像實驗室</a>
+      <a class="site-nav__link is-active" href="image-lab.html">效果展示</a>
       <a class="site-nav__link" href="myroom.html">My Room</a>
       <a class="site-nav__link" href="printshop.html">3D Print Shop</a>
       <a class="site-nav__link" href="mobile-homes.html">流動住所</a>
@@ -97,10 +100,10 @@
 
     <header class="lab-hero">
       <p class="lab-hero__eyebrow">NESTIR · Image Lab</p>
-      <h1 class="lab-hero__title">十三款技術，<br />用在兩張相</h1>
+      <h1 class="lab-hero__title">十七款技術，<br />用在兩張相</h1>
       <p class="lab-hero__sub">
         首頁花瓶畫廊是同一批 3D 素材；這一頁把它們搬到平面相片上 —— 像素化、線稿、漫畫網點、
-        法線重打光、體素方塊、熱成像、剪紙分層等，每款都做成無縫循環動畫；為了唔卡，總覽只列海報，逐款撳入去先播。
+        法線重打光、體素方塊、熱成像、剪紙分層等，每款都做成無縫循環動畫；新增 ①像素→CRT 四段（參考 @SpriteCook 嘅 reel）②三款效果疊加。為了唔卡，總覽只列海報，逐款撳入去先播。
       </p>
       <p class="lab-hero__note">總覽只放海報，唔會播放；想睇動畫就撳入去，每款各自一頁、一次只播一條片。</p>
     </header>
@@ -117,83 +120,107 @@
           </span>
           <span class="lab-card__cap"><b>原圖</b><span>未加效果</span></span>
         </a>
-        <a class="lab-card" href="lab/abbey-sway.html">
+        <a class="lab-card" href="lab/abbey-sway.html" data-video="assets/lab/abbey-sway.webm">
           <span class="lab-card__art" style="aspect-ratio:520/373">
             <img src="assets/lab/abbey-sway-poster.jpg" alt="立體擺動" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>立體擺動</b><span>相片輕側 · 前後景視差</span></span>
         </a>
-        <a class="lab-card" href="lab/abbey-push.html">
+        <a class="lab-card" href="lab/abbey-push.html" data-video="assets/lab/abbey-push.webm">
           <span class="lab-card__art" style="aspect-ratio:520/373">
             <img src="assets/lab/abbey-push-poster.jpg" alt="2.5D 推進" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>2.5D 推進</b><span>輕微 dolly 來回，似鏡頭呼吸</span></span>
         </a>
-        <a class="lab-card" href="lab/abbey-pixel.html">
+        <a class="lab-card" href="lab/abbey-pixel.html" data-video="assets/lab/abbey-pixel.webm">
           <span class="lab-card__art" style="aspect-ratio:520/373">
             <img src="assets/lab/abbey-pixel-poster.jpg" alt="像素化" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>像素化</b><span>6px 方塊 · 48 色</span></span>
         </a>
-        <a class="lab-card" href="lab/abbey-wire.html">
+        <a class="lab-card" href="lab/abbey-wire.html" data-video="assets/lab/abbey-wire.webm">
           <span class="lab-card__art" style="aspect-ratio:520/373">
             <img src="assets/lab/abbey-wire-poster.jpg" alt="線稿" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>線稿</b><span>邊緣抽線 + 沸騰抖動</span></span>
         </a>
-        <a class="lab-card" href="lab/abbey-layer.html">
+        <a class="lab-card" href="lab/abbey-layer.html" data-video="assets/lab/abbey-layer.webm">
           <span class="lab-card__art" style="aspect-ratio:520/373">
             <img src="assets/lab/abbey-layer-poster.jpg" alt="層紋" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>層紋</b><span>橫向打印紋 + 1px 抖動</span></span>
         </a>
-        <a class="lab-card" href="lab/abbey-duo.html">
+        <a class="lab-card" href="lab/abbey-duo.html" data-video="assets/lab/abbey-duo.webm">
           <span class="lab-card__art" style="aspect-ratio:520/373">
             <img src="assets/lab/abbey-duo-poster.jpg" alt="雙色" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>雙色</b><span>兩隻墨緩慢擺動</span></span>
         </a>
-        <a class="lab-card" href="lab/abbey-glow.html">
+        <a class="lab-card" href="lab/abbey-glow.html" data-video="assets/lab/abbey-glow.webm">
           <span class="lab-card__art" style="aspect-ratio:520/373">
             <img src="assets/lab/abbey-glow-poster.jpg" alt="熔岩發光" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>熔岩發光</b><span>亮部 bloom 脈動</span></span>
         </a>
-        <a class="lab-card" href="lab/abbey-splat.html">
+        <a class="lab-card" href="lab/abbey-splat.html" data-video="assets/lab/abbey-splat.webm">
           <span class="lab-card__art" style="aspect-ratio:520/373">
             <img src="assets/lab/abbey-splat-poster.jpg" alt="像素 splat" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>像素 splat</b><span>9,000 點抖動點描</span></span>
         </a>
-        <a class="lab-card" href="lab/abbey-manga.html">
+        <a class="lab-card" href="lab/abbey-manga.html" data-video="assets/lab/abbey-manga.webm">
           <span class="lab-card__art" style="aspect-ratio:520/373">
             <img src="assets/lab/abbey-manga-poster.jpg" alt="漫畫網點" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>漫畫網點</b><span>MangaScreen · 140 線</span></span>
         </a>
-        <a class="lab-card" href="lab/abbey-relight.html">
+        <a class="lab-card" href="lab/abbey-relight.html" data-video="assets/lab/abbey-relight.webm">
           <span class="lab-card__art" style="aspect-ratio:520/373">
             <img src="assets/lab/abbey-relight-poster.jpg" alt="法線重打光" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>法線重打光</b><span>亮度估法線，光源繞行</span></span>
         </a>
-        <a class="lab-card" href="lab/abbey-voxel.html">
+        <a class="lab-card" href="lab/abbey-voxel.html" data-video="assets/lab/abbey-voxel.webm">
           <span class="lab-card__art" style="aspect-ratio:520/373">
             <img src="assets/lab/abbey-voxel-poster.jpg" alt="體素方塊" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>體素方塊</b><span>12px 方塊 + 深度視差</span></span>
         </a>
-        <a class="lab-card" href="lab/abbey-thermal.html">
+        <a class="lab-card" href="lab/abbey-thermal.html" data-video="assets/lab/abbey-thermal.webm">
           <span class="lab-card__art" style="aspect-ratio:520/373">
             <img src="assets/lab/abbey-thermal-poster.jpg" alt="熱成像" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>熱成像</b><span>亮度→鐵虹色階，掃描相位</span></span>
         </a>
-        <a class="lab-card" href="lab/abbey-papercut.html">
+        <a class="lab-card" href="lab/abbey-papercut.html" data-video="assets/lab/abbey-papercut.webm">
           <span class="lab-card__art" style="aspect-ratio:520/373">
             <img src="assets/lab/abbey-papercut-poster.jpg" alt="剪紙分層" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>剪紙分層</b><span>分位切層 + 視差 + 投影</span></span>
+        </a>
+        <a class="lab-card" href="lab/abbey-crt1.html" data-video="assets/lab/abbey-crt1.webm">
+          <span class="lab-card__art" style="aspect-ratio:520/373">
+            <img src="assets/lab/abbey-crt1-poster.jpg" alt="CRT ① 橫向模糊" loading="lazy" decoding="async" />
+          </span>
+          <span class="lab-card__cap"><b>CRT ① 橫向模糊</b><span>每行左右糊開 · 亮行更闊</span></span>
+        </a>
+        <a class="lab-card" href="lab/abbey-crt2.html" data-video="assets/lab/abbey-crt2.webm">
+          <span class="lab-card__art" style="aspect-ratio:520/373">
+            <img src="assets/lab/abbey-crt2-poster.jpg" alt="CRT ② 掃描線" loading="lazy" decoding="async" />
+          </span>
+          <span class="lab-card__cap"><b>CRT ② 掃描線</b><span>亮位粗、暗位幼</span></span>
+        </a>
+        <a class="lab-card" href="lab/abbey-crt3.html" data-video="assets/lab/abbey-crt3.webm">
+          <span class="lab-card__art" style="aspect-ratio:520/373">
+            <img src="assets/lab/abbey-crt3-poster.jpg" alt="CRT ③ RGB 遮罩" loading="lazy" decoding="async" />
+          </span>
+          <span class="lab-card__cap"><b>CRT ③ RGB 遮罩</b><span>螢光柵紅綠藍直紋</span></span>
+        </a>
+        <a class="lab-card" href="lab/abbey-crt4.html" data-video="assets/lab/abbey-crt4.webm">
+          <span class="lab-card__art" style="aspect-ratio:520/373">
+            <img src="assets/lab/abbey-crt4-poster.jpg" alt="CRT ④ 完成" loading="lazy" decoding="async" />
+          </span>
+          <span class="lab-card__cap"><b>CRT ④ 完成</b><span>加柔和發光 · 90 年代電視</span></span>
         </a>
       </div>
     </section>
@@ -209,90 +236,160 @@
           </span>
           <span class="lab-card__cap"><b>原圖</b><span>未加效果</span></span>
         </a>
-        <a class="lab-card" href="lab/crt-sway.html">
+        <a class="lab-card" href="lab/crt-sway.html" data-video="assets/lab/crt-sway.webm">
           <span class="lab-card__art" style="aspect-ratio:520/780">
             <img src="assets/lab/crt-sway-poster.jpg" alt="立體擺動" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>立體擺動</b><span>相片輕側 · 前後景視差</span></span>
         </a>
-        <a class="lab-card" href="lab/crt-push.html">
+        <a class="lab-card" href="lab/crt-push.html" data-video="assets/lab/crt-push.webm">
           <span class="lab-card__art" style="aspect-ratio:520/780">
             <img src="assets/lab/crt-push-poster.jpg" alt="2.5D 推進" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>2.5D 推進</b><span>輕微 dolly 來回，似鏡頭呼吸</span></span>
         </a>
-        <a class="lab-card" href="lab/crt-pixel.html">
+        <a class="lab-card" href="lab/crt-pixel.html" data-video="assets/lab/crt-pixel.webm">
           <span class="lab-card__art" style="aspect-ratio:520/780">
             <img src="assets/lab/crt-pixel-poster.jpg" alt="像素化" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>像素化</b><span>6px 方塊 · 48 色</span></span>
         </a>
-        <a class="lab-card" href="lab/crt-wire.html">
+        <a class="lab-card" href="lab/crt-wire.html" data-video="assets/lab/crt-wire.webm">
           <span class="lab-card__art" style="aspect-ratio:520/780">
             <img src="assets/lab/crt-wire-poster.jpg" alt="線稿" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>線稿</b><span>邊緣抽線 + 沸騰抖動</span></span>
         </a>
-        <a class="lab-card" href="lab/crt-layer.html">
+        <a class="lab-card" href="lab/crt-layer.html" data-video="assets/lab/crt-layer.webm">
           <span class="lab-card__art" style="aspect-ratio:520/780">
             <img src="assets/lab/crt-layer-poster.jpg" alt="層紋" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>層紋</b><span>橫向打印紋 + 1px 抖動</span></span>
         </a>
-        <a class="lab-card" href="lab/crt-duo.html">
+        <a class="lab-card" href="lab/crt-duo.html" data-video="assets/lab/crt-duo.webm">
           <span class="lab-card__art" style="aspect-ratio:520/780">
             <img src="assets/lab/crt-duo-poster.jpg" alt="雙色" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>雙色</b><span>兩隻墨緩慢擺動</span></span>
         </a>
-        <a class="lab-card" href="lab/crt-glow.html">
+        <a class="lab-card" href="lab/crt-glow.html" data-video="assets/lab/crt-glow.webm">
           <span class="lab-card__art" style="aspect-ratio:520/780">
             <img src="assets/lab/crt-glow-poster.jpg" alt="熔岩發光" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>熔岩發光</b><span>亮部 bloom 脈動</span></span>
         </a>
-        <a class="lab-card" href="lab/crt-splat.html">
+        <a class="lab-card" href="lab/crt-splat.html" data-video="assets/lab/crt-splat.webm">
           <span class="lab-card__art" style="aspect-ratio:520/780">
             <img src="assets/lab/crt-splat-poster.jpg" alt="像素 splat" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>像素 splat</b><span>9,000 點抖動點描</span></span>
         </a>
-        <a class="lab-card" href="lab/crt-manga.html">
+        <a class="lab-card" href="lab/crt-manga.html" data-video="assets/lab/crt-manga.webm">
           <span class="lab-card__art" style="aspect-ratio:520/780">
             <img src="assets/lab/crt-manga-poster.jpg" alt="漫畫網點" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>漫畫網點</b><span>MangaScreen · 140 線</span></span>
         </a>
-        <a class="lab-card" href="lab/crt-relight.html">
+        <a class="lab-card" href="lab/crt-relight.html" data-video="assets/lab/crt-relight.webm">
           <span class="lab-card__art" style="aspect-ratio:520/780">
             <img src="assets/lab/crt-relight-poster.jpg" alt="法線重打光" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>法線重打光</b><span>亮度估法線，光源繞行</span></span>
         </a>
-        <a class="lab-card" href="lab/crt-voxel.html">
+        <a class="lab-card" href="lab/crt-voxel.html" data-video="assets/lab/crt-voxel.webm">
           <span class="lab-card__art" style="aspect-ratio:520/780">
             <img src="assets/lab/crt-voxel-poster.jpg" alt="體素方塊" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>體素方塊</b><span>12px 方塊 + 深度視差</span></span>
         </a>
-        <a class="lab-card" href="lab/crt-thermal.html">
+        <a class="lab-card" href="lab/crt-thermal.html" data-video="assets/lab/crt-thermal.webm">
           <span class="lab-card__art" style="aspect-ratio:520/780">
             <img src="assets/lab/crt-thermal-poster.jpg" alt="熱成像" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>熱成像</b><span>亮度→鐵虹色階，掃描相位</span></span>
         </a>
-        <a class="lab-card" href="lab/crt-papercut.html">
+        <a class="lab-card" href="lab/crt-papercut.html" data-video="assets/lab/crt-papercut.webm">
           <span class="lab-card__art" style="aspect-ratio:520/780">
             <img src="assets/lab/crt-papercut-poster.jpg" alt="剪紙分層" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>剪紙分層</b><span>分位切層 + 視差 + 投影</span></span>
+        </a>
+        <a class="lab-card" href="lab/crt-crt1.html" data-video="assets/lab/crt-crt1.webm">
+          <span class="lab-card__art" style="aspect-ratio:520/780">
+            <img src="assets/lab/crt-crt1-poster.jpg" alt="CRT ① 橫向模糊" loading="lazy" decoding="async" />
+          </span>
+          <span class="lab-card__cap"><b>CRT ① 橫向模糊</b><span>每行左右糊開 · 亮行更闊</span></span>
+        </a>
+        <a class="lab-card" href="lab/crt-crt2.html" data-video="assets/lab/crt-crt2.webm">
+          <span class="lab-card__art" style="aspect-ratio:520/780">
+            <img src="assets/lab/crt-crt2-poster.jpg" alt="CRT ② 掃描線" loading="lazy" decoding="async" />
+          </span>
+          <span class="lab-card__cap"><b>CRT ② 掃描線</b><span>亮位粗、暗位幼</span></span>
+        </a>
+        <a class="lab-card" href="lab/crt-crt3.html" data-video="assets/lab/crt-crt3.webm">
+          <span class="lab-card__art" style="aspect-ratio:520/780">
+            <img src="assets/lab/crt-crt3-poster.jpg" alt="CRT ③ RGB 遮罩" loading="lazy" decoding="async" />
+          </span>
+          <span class="lab-card__cap"><b>CRT ③ RGB 遮罩</b><span>螢光柵紅綠藍直紋</span></span>
+        </a>
+        <a class="lab-card" href="lab/crt-crt4.html" data-video="assets/lab/crt-crt4.webm">
+          <span class="lab-card__art" style="aspect-ratio:520/780">
+            <img src="assets/lab/crt-crt4-poster.jpg" alt="CRT ④ 完成" loading="lazy" decoding="async" />
+          </span>
+          <span class="lab-card__cap"><b>CRT ④ 完成</b><span>加柔和發光 · 90 年代電視</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="lab-section">
+      <div class="lab-section__head">
+        <h2>疊加效果 · 三款同時上</h2>
+        <p>每格 = 3 個動畫效果疊加 · 同一張相 · 3 秒循環</p>
+      </div>
+      <div class="lab-grid lab-grid--trio">
+        <a class="lab-card" href="lab/abbey-combo1.html" data-video="assets/lab/abbey-combo1.webm">
+          <span class="lab-card__art" style="aspect-ratio:4/3">
+            <img src="assets/lab/abbey-combo1-poster.jpg" alt="疊加 A · 廢墟教堂" loading="lazy" decoding="async" />
+          </span>
+          <span class="lab-card__cap"><b>疊加 A · 廢墟教堂</b><span>漫畫網點＋熱成像＋輕微推進</span></span>
+        </a>
+        <a class="lab-card" href="lab/crt-combo1.html" data-video="assets/lab/crt-combo1.webm">
+          <span class="lab-card__art" style="aspect-ratio:4/3">
+            <img src="assets/lab/crt-combo1-poster.jpg" alt="疊加 A · CRT 房間" loading="lazy" decoding="async" />
+          </span>
+          <span class="lab-card__cap"><b>疊加 A · CRT 房間</b><span>漫畫網點＋熱成像＋輕微推進</span></span>
+        </a>
+        <a class="lab-card" href="lab/abbey-combo2.html" data-video="assets/lab/abbey-combo2.webm">
+          <span class="lab-card__art" style="aspect-ratio:4/3">
+            <img src="assets/lab/abbey-combo2-poster.jpg" alt="疊加 B · 廢墟教堂" loading="lazy" decoding="async" />
+          </span>
+          <span class="lab-card__cap"><b>疊加 B · 廢墟教堂</b><span>線稿＋雙色＋熔岩發光</span></span>
+        </a>
+        <a class="lab-card" href="lab/crt-combo2.html" data-video="assets/lab/crt-combo2.webm">
+          <span class="lab-card__art" style="aspect-ratio:4/3">
+            <img src="assets/lab/crt-combo2-poster.jpg" alt="疊加 B · CRT 房間" loading="lazy" decoding="async" />
+          </span>
+          <span class="lab-card__cap"><b>疊加 B · CRT 房間</b><span>線稿＋雙色＋熔岩發光</span></span>
+        </a>
+        <a class="lab-card" href="lab/abbey-combo3.html" data-video="assets/lab/abbey-combo3.webm">
+          <span class="lab-card__art" style="aspect-ratio:4/3">
+            <img src="assets/lab/abbey-combo3-poster.jpg" alt="疊加 C · 廢墟教堂" loading="lazy" decoding="async" />
+          </span>
+          <span class="lab-card__cap"><b>疊加 C · 廢墟教堂</b><span>剪紙分層＋層紋＋深度視差</span></span>
+        </a>
+        <a class="lab-card" href="lab/crt-combo3.html" data-video="assets/lab/crt-combo3.webm">
+          <span class="lab-card__art" style="aspect-ratio:4/3">
+            <img src="assets/lab/crt-combo3-poster.jpg" alt="疊加 C · CRT 房間" loading="lazy" decoding="async" />
+          </span>
+          <span class="lab-card__cap"><b>疊加 C · CRT 房間</b><span>剪紙分層＋層紋＋深度視差</span></span>
         </a>
       </div>
     </section>
 
     <p class="lab-note">
       技術來源：Ink Studio CLI（像素 splat）、ComfyUI MangaScreen（網點）、SpriteFusion 法線重打光、
-      Goxel 式體素資料表示；其餘為自建後製管線。原相由 Conan 提供，只用於 NESTIR 內部示範。
+      Goxel 式體素資料表示；像素→CRT 四步按 @SpriteCook.ai 公開嘅 reel 概念自行重寫（原作者未公開程式碼，
+      本頁唔含佢任何素材）；其餘為自建後製管線。原相由 Conan 提供，只用於 NESTIR 內部示範。
     </p>
 
     <footer class="site-footer">

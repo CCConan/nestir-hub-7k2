@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""重建影像實驗室：
+"""重建效果展示：
 ① 總覽頁 image-lab.html 只放海報（零 video，唔卡）；
 ② 每張效果各自一頁 lab/<相>-<效果>.html，一次只播一條片。
 用法：python3 dev/gen_image_lab.py
@@ -19,7 +19,7 @@ NAV = """    <nav class="site-nav">
       <a class="site-nav__link" href="{p}story.html">Story</a>
       <a class="site-nav__link" href="{p}source.html">Source Share</a>
       <a class="site-nav__link" href="{p}skills.html">AI 技能</a>
-      <a class="site-nav__link is-active" href="{p}image-lab.html">影像實驗室</a>
+      <a class="site-nav__link is-active" href="{p}image-lab.html">效果展示</a>
       <a class="site-nav__link" href="{p}myroom.html">My Room</a>
       <a class="site-nav__link" href="{p}printshop.html">3D Print Shop</a>
       <a class="site-nav__link" href="{p}mobile-homes.html">流動住所</a>
@@ -41,23 +41,33 @@ def parse_hub():
     html = HUB.read_text()
     sections = []
     for sec in re.finditer(
-        r'<h2>(?P<title>[^<]+)</h2>\s*<p>(?P<sub>[^<]+)</p>\s*</div>\s*<div class="lab-grid">(?P<body>.*?)\n      </div>',
+        r'<h2>(?P<title>[^<]+)</h2>\s*<p>(?P<sub>[^<]+)</p>\s*</div>\s*<div class="lab-grid(?P<gcls>[^"]*)">(?P<body>.*?)\n      </div>',
         html, re.S):
         cards = []
-        for fig in re.finditer(r'<figure class="lab-card[^"]*">(?P<fig>.*?)</figure>', sec.group("body"), re.S):
-            body = fig.group("fig")
+        body_all = sec.group("body")
+        # 兩種卡：<figure class="lab-card…">（有 video）同 <a class="lab-card">（海報 tile）
+        for m in re.finditer(
+                r'<figure class="lab-card[^"]*">(?P<fig>.*?)</figure>'
+                r'|<a class="lab-card" href="lab/(?P<aslug>[^"]+)\.html">(?P<anchor>.*?)</a>',
+                body_all, re.S):
+            body = m.group("fig") or m.group("anchor")
             aspect = re.search(r'aspect-ratio:\s*([\d/]+)', body).group(1)
-            name = re.search(r'<figcaption><b>([^<]+)</b>', body).group(1)
+            name = re.search(r'<b>([^<]+)</b>', body).group(1)
             desc = re.search(r'<b>[^<]+</b><span>([^<]+)</span>', body).group(1)
             poster = re.search(r'(?:poster="|src=")(assets/lab/[^"]+?\.(?:jpg|jpeg|png))', body)
             video = re.search(r'data-src="(assets/lab/[^"]+?\.webm)"', body)
-            key = (poster.group(1) if poster else "").split("/")[-1].split("-")[0]
-            slug = (video or poster).group(1).split("/")[-1].rsplit(".", 1)[0]
+            slug = m.group("aslug") or (video or poster).group(1).split("/")[-1].rsplit(".", 1)[0]
+            if m.group("aslug") and not video:
+                cand = f"assets/lab/{slug}.webm"
+                if (WEB / cand).exists():
+                    video = type("_M", (), {"group": staticmethod(lambda i: cand)})()
             cards.append({"name": name, "desc": desc, "aspect": aspect,
                           "poster": poster.group(1) if poster else None,
                           "video": video.group(1) if video else None,
-                          "key": key, "slug": slug})
-        sections.append({"title": sec.group("title"), "sub": sec.group("sub"), "cards": cards})
+                          "key": (poster.group(1) if poster else "").split("/")[-1].split("-")[0],
+                          "slug": slug})
+        sections.append({"title": sec.group("title"), "sub": sec.group("sub"),
+                         "gcls": sec.group("gcls"), "cards": cards})
     return sections
 
 
@@ -67,7 +77,7 @@ PAGE = """<!doctype html>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#F5F2EC" />
-    <title>{name} · {sec_title} — NESTIR 影像實驗室</title>
+    <title>{name} · {sec_title} — NESTIR 效果展示</title>
     <meta name="description" content="{sec_title} 套用「{name}」效果：{desc}。單獨一頁播放，唔會拖慢總覽。" />
     <link rel="canonical" href="https://world.studionestir.com/lab/{slug}.html" />
     <link rel="icon" href="../assets/icons/favicon.ico" sizes="any" />
@@ -92,7 +102,7 @@ PAGE = """<!doctype html>
 {nav}
 
     <main class="fx-wrap">
-      <p class="fx-crumb"><a href="../image-lab.html">影像實驗室</a> / {sec_title} / {name}</p>
+      <p class="fx-crumb"><a href="../image-lab.html">效果展示</a> / {sec_title} / {name}</p>
       <h1 class="fx-title">{name}</h1>
       <p class="fx-sub">{sec_title} · {desc}</p>
       <div class="fx-stage">
@@ -171,18 +181,20 @@ def main():
         tiles = []
         for c in sec["cards"]:
             href = f"lab/{c['slug']}.html"
-            tiles.append(f"""        <a class="lab-card" href="{href}">
-          <span class="lab-card__art" style="aspect-ratio:{c['aspect']}">
+            aspect = "4/3" if "trio" in sec["gcls"] else c["aspect"]
+            dattr = ' data-video="%s"' % c["video"] if c["video"] else ""
+            tiles.append(f"""        <a class="lab-card" href="{href}"{dattr}>
+          <span class="lab-card__art" style="aspect-ratio:{aspect}">
             <img src="{c['poster']}" alt="{c['name']}" loading="lazy" decoding="async" />
           </span>
           <span class="lab-card__cap"><b>{c['name']}</b><span>{c['desc']}</span></span>
         </a>""")
-        body_new.append((sec["title"], sec["sub"], "\n".join(tiles)))
+        body_new.append((sec["title"], sec["sub"], sec["gcls"], "\n".join(tiles)))
 
     html = hub
-    for title, sub, tiles in body_new:
+    for title, sub, gcls, tiles in body_new:
         pat = re.compile(
-            r'(<h2>' + re.escape(title) + r'</h2>\s*<p>[^<]+</p>\s*</div>\s*<div class="lab-grid">)(.*?)(\n      </div>)', re.S)
+            r'(<h2>' + re.escape(title) + r'</h2>\s*<p>[^<]+</p>\s*</div>\s*<div class="lab-grid' + re.escape(gcls) + r'">)(.*?)(\n      </div>)', re.S)
         html = pat.sub(lambda m: m.group(1) + "\n" + tiles + m.group(3), html, count=1)
 
     html = html.replace('<script src="src/image-lab.js?v=20261211-1" defer></script>\n', "")
