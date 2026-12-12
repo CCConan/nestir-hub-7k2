@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F5F2EC" />
+    <title>雙色 · 廢墟教堂 · Romantic ruin — NESTIR 影像實驗室</title>
+    <meta name="description" content="廢墟教堂 · Romantic ruin 套用「雙色」效果：兩隻墨緩慢擺動。單獨一頁播放，唔會拖慢總覽。" />
+    <link rel="canonical" href="https://world.studionestir.com/lab/abbey-duo.html" />
+    <link rel="icon" href="../assets/icons/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="../src/site.css?v=20261210-3" />
+    <style>
+      body { background: #F5F2EC; }
+      .fx-wrap { max-width: 960px; margin: 0 auto; padding: clamp(18px, 4vw, 40px) clamp(14px, 4vw, 28px) 40px; }
+      .fx-crumb { font-size: 12.5px; color: rgba(28,32,38,.5); margin: 0 0 14px; }
+      .fx-crumb a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(28,32,38,.2); }
+      .fx-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(26px, 4.4vw, 44px); margin: 0 0 6px; color: #14181D; }
+      .fx-sub { margin: 0 0 20px; color: rgba(28,32,38,.62); font-size: 14px; }
+      .fx-stage { background: #fff; border-radius: 16px; padding: clamp(8px, 1.4vw, 14px); box-shadow: 0 1px 2px rgba(16,20,26,.06), 0 18px 40px -26px rgba(16,20,26,.4); }
+      .fx-stage video, .fx-stage img { display: block; width: 100%; height: auto; border-radius: 10px; background: #F1EEE7; }
+      .fx-desc { max-width: 60ch; margin: 18px 0 0; color: rgba(28,32,38,.72); line-height: 1.75; }
+      .fx-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 26px; }
+      .fx-nav a { font-size: 14px; color: #14181D; text-decoration: none; border: 1px solid rgba(28,32,38,.16); border-radius: 999px; padding: 9px 16px; }
+      .fx-nav a:hover { background: rgba(28,32,38,.05); }
+      .fx-note { font-size: 12.5px; color: rgba(28,32,38,.5); margin: 22px 0 0; line-height: 1.8; }
+    </style>
+  </head>
+  <body>
+    <nav class="site-nav">
+      <a class="site-nav__brand" href="../index.html"><img class="site-nav__logo" src="../assets/brand/nestir-wordmark.svg" alt="NESTIR" width="100" height="25" /></a>
+      <div class="site-nav__links" id="siteNavLinks">
+      <a class="site-nav__link" href="../index.html">Home</a>
+      <a class="site-nav__link" href="../scenes.html">世界場景</a>
+      <a class="site-nav__link" href="../story.html">Story</a>
+      <a class="site-nav__link" href="../source.html">Source Share</a>
+      <a class="site-nav__link" href="../skills.html">AI 技能</a>
+      <a class="site-nav__link is-active" href="../image-lab.html">影像實驗室</a>
+      <a class="site-nav__link" href="../myroom.html">My Room</a>
+      <a class="site-nav__link" href="../printshop.html">3D Print Shop</a>
+      <a class="site-nav__link" href="../mobile-homes.html">流動住所</a>
+      <a class="site-nav__link" href="../wealth.html">全智言</a>
+      <a class="site-nav__link" href="../words.html">Words</a>
+      <a class="site-nav__link" href="../first-light.html">早期影片</a>
+      <a class="site-nav__link site-nav__link--acct" href="../account.html">帳戶</a>
+      </div>
+      <button class="site-nav__toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="siteNavLinks">☰</button>
+    </nav>
+
+    <main class="fx-wrap">
+      <p class="fx-crumb"><a href="../image-lab.html">影像實驗室</a> / 廢墟教堂 · Romantic ruin / 雙色</p>
+      <h1 class="fx-title">雙色</h1>
+      <p class="fx-sub">廢墟教堂 · Romantic ruin · 兩隻墨緩慢擺動</p>
+      <div class="fx-stage">
+        <video poster="../assets/lab/abbey-duo-poster.jpg" autoplay loop muted playsinline preload="auto"
+               aria-label="雙色，循環動畫">
+          <source src="../assets/lab/abbey-duo.webm" type="video/webm" />
+        </video>
+      </div>
+      <p class="fx-desc">亮度做 gamma 壓縮後映射成兩隻墨色，兩隻墨隨時間緩慢交替，似雙色印刷。</p>
+      <div class="fx-nav">
+        <a href="abbey-layer.html">← 層紋</a>
+        <a href="../image-lab.html">返回實驗室</a>
+        <a href="abbey-glow.html">熔岩發光 →</a>
+      </div>
+      <p class="fx-note">單獨一頁只播一條片（520 闊 · 72 幀 · 24fps · 3 秒循環），總覽頁只放海報，所以唔會卡。</p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p>© <span id="year">2026</span> NESTIR · Studio Nestir</p>
+        <p><a href="../index.html">返回首頁</a></p>
+      </div>
+    </footer>
+    <script src="../src/nav.js?v=20261204-1" defer></script>
+  </body>
+</html>
